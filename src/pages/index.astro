@@ -3,7 +3,6 @@ import MainLayout from "@layouts/MainLayout.astro";
 import Hero from "@components/astro/Hero.astro";
 import FeatureCard from "@components/astro/FeatureCard.astro";
 import CountryCard from "@components/astro/CountryCard.astro";
-import EmailCapture from "@components/astro/EmailCapture.astro";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -86,7 +85,7 @@ const features = [
     <h2 class="text-2xl sm:text-3xl font-bold text-navy text-center mb-10">
       Where are you taking your exam?
     </h2>
-    <div class="max-w-2xl mx-auto space-y-6">
+    <div class="max-w-2xl mx-auto">
       <CountryCard
         flag="mx"
         country="Mexico"
@@ -95,7 +94,6 @@ const features = [
         questionCount={103}
         highlights={["Practice exams", "Test-day mode", "Flashcards", "Road signs", "Audio"]}
       />
-      <EmailCapture />
     </div>
   </section>
 

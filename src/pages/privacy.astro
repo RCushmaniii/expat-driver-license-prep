@@ -1,10 +1,12 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
+
+const link = "text-navy-light underline hover:text-navy";
 ---
 
 <MainLayout
   title="Privacy Policy | ExpatDrive"
-  description="ExpatDrive privacy policy. Your study data stays on your device."
+  description="What ExpatDrive stores on your device, what reaches our service providers, and how to exercise your rights."
 >
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <h1 class="text-3xl sm:text-4xl font-bold text-navy mb-6">Privacy Policy</h1>
@@ -12,64 +14,124 @@ import MainLayout from "@layouts/MainLayout.astro";
 
     <div class="space-y-6 text-text-primary leading-relaxed">
       <h2 class="text-xl font-bold text-navy">Summary</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>There are no accounts. Your study progress is saved in your own browser, not on our servers.</li>
+        <li>We receive your name and email only if you send us a message through the contact form.</li>
+        <li>Running the site involves some technical data (such as your IP address and browser type) and error reports, handled by the service providers listed below.</li>
+        <li>We do not sell your data, show ads, or use tracking cookies.</li>
+      </ul>
+
+      <h2 class="text-xl font-bold text-navy mt-8">Who runs ExpatDrive</h2>
       <p>
-        ExpatDrive does not collect, store, or transmit any personal data. All study progress is stored
-        locally in your browser using localStorage. We don't use cookies for tracking, don't require
-        accounts, and don't sell or share your personal data. We do collect anonymous, aggregated usage
-        analytics (no cookies, no individual-user tracking) to understand which pages are most useful.
+        ExpatDrive is operated by CushLabs AI Services, based in Guadalajara, Jalisco, Mexico. For any
+        privacy question or request, use the <a href="/contact" class={link}>contact page</a>.
       </p>
 
-      <h2 class="text-xl font-bold text-navy mt-8">What data is stored</h2>
-      <p>
-        ExpatDrive stores the following data locally in your browser:
-      </p>
+      <h2 class="text-xl font-bold text-navy mt-8">What stays on your device</h2>
+      <p>These are stored in your browser's localStorage and never sent to us:</p>
       <ul class="list-disc pl-6 space-y-2">
         <li>Practice exam scores and history, and an unfinished exam so you can resume it</li>
         <li>Which questions you last answered wrong (for the "fix my mistakes" mode)</li>
-        <li>Spaced repetition card scheduling data</li>
-        <li>Vocabulary drill progress</li>
+        <li>Flashcard scheduling data and vocabulary drill progress</li>
         <li>Your display language and voice settings</li>
       </ul>
       <p>
-        This data stays on your device. It is stored in your browser's localStorage and can be
-        cleared at any time through the Progress page or by clearing your browser data. If you use
-        "Copy transfer code" or "Download backup file" on the Progress page, the code or file is
-        created in your browser and goes only where you send it; it is never uploaded to us.
+        You can erase this data at any time on the Progress page or by clearing your browser data. If
+        you use "Copy transfer code" or "Download backup file," the code or file is created in your
+        browser and goes only where you send it. It is never uploaded to us.
       </p>
 
-      <h2 class="text-xl font-bold text-navy mt-8">Analytics and tracking</h2>
-      <p>
-        We do not use Google Analytics, Facebook Pixel, or any tracking tool that profiles individual
-        users. We use Vercel Web Analytics, a privacy-respecting, cookie-free analytics service that
-        records anonymous, aggregated page views and visitor counts. It does not use cookies, does not
-        track you across sites, and does not build a profile of you as an individual. See
-        <a href="https://vercel.com/docs/analytics/privacy-policy" class="text-navy-light underline hover:text-navy" target="_blank" rel="noopener noreferrer">Vercel Web Analytics privacy</a>.
-      </p>
-
-      <h2 class="text-xl font-bold text-navy mt-8">Third-party services</h2>
-      <p>
-        ExpatDrive uses the following third-party services:
-      </p>
-      <ul class="list-disc pl-6 space-y-2">
-        <li><strong>Vercel</strong> — for hosting. Vercel processes standard HTTP request data (IP address, user agent) as part of serving the website. See <a href="https://vercel.com/legal/privacy-policy" class="text-navy-light underline hover:text-navy" target="_blank" rel="noopener noreferrer">Vercel's privacy policy</a>.</li>
-        <li><strong>Vercel Web Analytics</strong> — for anonymous, aggregated usage statistics (page views, visitor counts). Cookie-free and does not track or profile individual users. See <a href="https://vercel.com/docs/analytics/privacy-policy" class="text-navy-light underline hover:text-navy" target="_blank" rel="noopener noreferrer">Vercel Web Analytics privacy</a>.</li>
+      <h2 class="text-xl font-bold text-navy mt-8">What reaches us or our service providers</h2>
+      <ul class="list-disc pl-6 space-y-3">
+        <li>
+          <strong>Contact form.</strong> Your name, email, subject and message are sent through
+          Formspree and delivered to us by email. We use them only to reply, and we keep them until
+          we delete the message.
+        </li>
+        <li>
+          <strong>Visiting the site.</strong> Like any website, our host (Vercel) receives standard
+          request data such as your IP address, browser type and the page requested, in order to
+          serve the page and protect it from abuse.
+        </li>
+        <li>
+          <strong>Usage statistics.</strong> Vercel Web Analytics counts page views and visitors in
+          aggregate. It uses no cookies and does not follow you across sites.
+        </li>
+        <li>
+          <strong>AI explanations and readiness analysis.</strong> When you ask for one, the question,
+          its answer options and the answer you chose, or your scores and accuracy by topic, are sent
+          to Anthropic to write the response. Nothing that identifies you is included.
+        </li>
+        <li>
+          <strong>Pronunciation audio.</strong> When you play audio, the Spanish study text (for example,
+          a vocabulary word) is sent to Microsoft Azure to generate speech. Only text from the site's
+          own study material is accepted. The audio is cached so it can be reused for everyone.
+        </li>
+        <li>
+          <strong>Limits on AI and audio requests.</strong> To prevent abuse, we count requests per IP
+          address in Upstash Redis. These counters are deleted automatically within about two hours.
+        </li>
+        <li>
+          <strong>Error reports.</strong> If something breaks, Sentry receives a report with technical
+          details such as the page, browser and error. When an error occurs, it can also include a
+          short recording of how the page changed, with all on-screen text, form entries and images
+          hidden.
+        </li>
       </ul>
 
-      <h2 class="text-xl font-bold text-navy mt-8">Children's privacy</h2>
+      <h2 class="text-xl font-bold text-navy mt-8">Service providers</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li><strong>Vercel Inc.</strong>: hosting and usage statistics. <a href="https://vercel.com/legal/privacy-policy" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a> · <a href="https://vercel.com/docs/analytics/privacy-policy" class={link} target="_blank" rel="noopener noreferrer">Web Analytics privacy</a></li>
+        <li><strong>Formspree, Inc.</strong>: contact form delivery. <a href="https://formspree.io/legal/privacy-policy" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
+        <li><strong>Anthropic, PBC</strong>: AI explanations and readiness analysis. <a href="https://www.anthropic.com/legal/privacy" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
+        <li><strong>Microsoft Corporation</strong> (Azure AI Speech): pronunciation audio. <a href="https://privacy.microsoft.com/privacystatement" class={link} target="_blank" rel="noopener noreferrer">Privacy statement</a></li>
+        <li><strong>Upstash, Inc.</strong>: request limits. <a href="https://upstash.com/trust/privacy.pdf" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
+        <li><strong>Functional Software, Inc.</strong> (Sentry): error reports. <a href="https://sentry.io/privacy/" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
+      </ul>
       <p>
-        ExpatDrive does not knowingly collect data from children under 13. The service is intended for
-        adults preparing for driver's license exams.
+        These providers are based in the United States, so the data described above is processed there.
+      </p>
+
+      <h2 class="text-xl font-bold text-navy mt-8">Why we use this data</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>To reply to your messages</li>
+        <li>To serve the site, generate the AI and audio features you ask for, and prevent abuse</li>
+        <li>To find and fix errors</li>
+        <li>To understand which pages are useful, in aggregate</li>
+      </ul>
+      <p>We do not use your data for advertising, profiling, or sale to anyone.</p>
+
+      <h2 class="text-xl font-bold text-navy mt-8">Your rights (ARCO)</h2>
+      <p>
+        Under Mexico's Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP),
+        you can ask to <strong>access</strong>, <strong>rectify</strong> or <strong>cancel</strong>
+        (delete) the personal data we hold about you, or <strong>oppose</strong> its use. You can also
+        withdraw your consent. Send your request through the <a href="/contact" class={link}>contact
+        page</a> and tell us which email you used. In practice, the only personal data we hold is
+        contact-form messages; everything else on this page is either on your own device or not linked
+        to you.
+      </p>
+
+      <h2 class="text-xl font-bold text-navy mt-8">Children</h2>
+      <p>
+        ExpatDrive is for adults preparing for a driver's license exam. We do not knowingly collect
+        data from children under 13.
+      </p>
+
+      <h2 class="text-xl font-bold text-navy mt-8">Security</h2>
+      <p>
+        The site is served only over HTTPS, and the AI and audio services accept only bounded,
+        validated input. No system is completely secure, but we keep what we collect to a minimum.
       </p>
 
       <h2 class="text-xl font-bold text-navy mt-8">Changes to this policy</h2>
       <p>
-        If we make material changes to this privacy policy, we will update the "Last updated" date above.
-        Continued use of the site after changes constitutes acceptance of the updated policy.
+        When this policy changes, we update the date at the top of this page.
       </p>
 
       <h2 class="text-xl font-bold text-navy mt-8">Contact</h2>
       <p>
-        Questions about this privacy policy? <a href="/contact" class="text-navy-light underline hover:text-navy">Contact us</a>.
+        Questions or requests about your data: <a href="/contact" class={link}>contact us</a>.
       </p>
     </div>
   </div>
