@@ -1,6 +1,7 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
 import ProgressDashboard from "@components/react/ProgressDashboard";
+import ProgressBackup from "@components/react/ProgressBackup";
 ---
 
 <MainLayout
@@ -12,10 +13,14 @@ import ProgressDashboard from "@components/react/ProgressDashboard";
     <div class="mb-6">
       <h1 class="text-2xl sm:text-3xl font-bold text-navy">Study Progress</h1>
       <p class="text-text-secondary mt-1">
-        All data is stored locally in your browser.
+        Saved in this browser on this device. <a href="#backup" class="underline underline-offset-2 hover:text-navy">Move it to another device</a>
       </p>
     </div>
 
     <ProgressDashboard client:idle />
+
+    <div class="mt-8">
+      <ProgressBackup client:idle />
+    </div>
   </div>
 </MainLayout>

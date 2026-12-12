@@ -5,15 +5,25 @@ interface Props {
   icon: string;
   title: string;
   description: string;
+  href: string;
+  cta: string;
 }
 
-const { icon, title, description } = Astro.props;
+const { icon, title, description, href, cta } = Astro.props;
 ---
 
-<div class="card text-center sm:text-left">
-  <div class="mb-3 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-navy/5">
+<a
+  href={href}
+  class="card group flex flex-col text-center sm:text-left hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+>
+  <div
+    class="mb-3 mx-auto sm:mx-0 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-navy/5 group-hover:bg-navy/10 transition-colors"
+  >
     <Icon name={icon} size="w-5 h-5" class="text-navy" />
   </div>
   <h3 class="text-lg font-semibold text-navy">{title}</h3>
   <p class="mt-2 text-sm text-text-secondary leading-relaxed">{description}</p>
-</div>
+  <span class="mt-auto pt-4 text-sm font-semibold text-navy group-hover:underline underline-offset-4">
+    {cta} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span>
+  </span>
+</a>

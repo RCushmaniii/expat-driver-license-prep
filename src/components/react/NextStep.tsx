@@ -89,6 +89,13 @@ export default function NextStep() {
           ))}
         </ul>
       )}
+
+      <p className="mt-4 pt-3 border-t border-border text-xs text-text-muted">
+        Your progress is saved on this device.{" "}
+        <a href="/progress#backup" className="font-medium text-navy-light underline underline-offset-2 hover:text-navy">
+          Move it to another device
+        </a>
+      </p>
     </section>
   );
 }
