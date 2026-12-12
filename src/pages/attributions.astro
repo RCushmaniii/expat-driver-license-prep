@@ -1,144 +1,125 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
 import Breadcrumb from "@components/astro/Breadcrumb.astro";
-import fs from "node:fs";
-import path from "node:path";
-import harvested from "../../public/data/jalisco/harvested-signs.json";
+import signs from "../../content/countries/mexico/jalisco/sign-metadata.json";
+import credits from "../../content/countries/mexico/jalisco/sign-credits.json";
 
 const breadcrumbs = [{ label: "Attributions" }];
+const link = "text-navy-light underline hover:text-navy";
 
-// Credit only images the site actually serves. The harvest recorded some files as
-// .png that are stored as .svg (and vice versa), so resolve the file on disk.
-const publicDir = path.join(process.cwd(), "public");
-const onDisk = (p: string) => fs.existsSync(path.join(publicDir, p));
-const resolveFile = (p: string) =>
-  [p, p.replace(/\.png$/, ".svg"), p.replace(/\.svg$/, ".png")].find(onDisk) ?? null;
-const harvestedSigns = harvested
-  .map((s) => ({ ...s, file: resolveFile(s.localPath) }))
-  .filter((s): s is typeof s & { file: string } => s.file !== null);
+// Every image the site serves, with the exact Commons file it was made from.
+// sign-credits.json was built by matching each served image against Commons
+// renders, with author and license read from Commons (checked 2026-12-12).
+// content-quality.test.ts fails if a served sign has no credit.
+const creditById = new Map(credits.map((c) => [c.id, c]));
+const rows = signs.map((s) => ({ sign: s, credit: creditById.get(s.id)! }));
 
-// Signs served from Wikimedia Commons files marked public domain (checked 2026-12-12).
-const publicDomainCodes = [
-  "SP-16", "SP-18", "SP-20", "SP-21", "SP-24", "SP-27", "SP-31", "SP-32", "SP-35", "SP-39", "SP-41",
-  "SR-15", "SR-24", "SR-29", "SR-30", "SR-31", "SR-33",
-].filter((code) => onDisk(`signs/${code}.svg`));
+const groups = [
+  {
+    key: "cc",
+    title: "Creative Commons Attribution-ShareAlike 3.0",
+    note: "These images are by Amateria1121 on Wikimedia Commons, used under CC BY-SA 3.0. They are shown unchanged, apart from their size.",
+    licenseLink: "https://creativecommons.org/licenses/by-sa/3.0/",
+    match: (license: string) => license.startsWith("CC BY-SA"),
+  },
+  {
+    key: "pd",
+    title: "Public domain",
+    note: "Official Mexican government designs, drawn as SVG by the Wikimedia Commons contributors named below. No attribution is required; we credit them anyway.",
+    licenseLink: null,
+    match: (license: string) => license === "Public domain",
+  },
+  {
+    key: "own",
+    title: "Drawn for ExpatDrive",
+    note: "Hand signals drawn for this site.",
+    licenseLink: null,
+    match: (license: string) => license === "Created for ExpatDrive",
+  },
+].map((g) => ({ ...g, rows: rows.filter((r) => g.match(r.credit.license)) }));
 
-// Group signs by category for organized display
-const categories = new Map<string, typeof harvestedSigns>();
-for (const sign of harvestedSigns) {
-  const cat = sign.nomCategory || "other";
-  if (!categories.has(cat)) categories.set(cat, []);
-  categories.get(cat)!.push(sign);
-}
-
-const categoryNames: Record<string, string> = {
-  warning: "Warning Signs (SP — Preventivas)",
-  "construction-warning": "Construction Warning Signs (Protección en obras)",
-  restrictive: "Regulatory Signs (SR — Restrictivas)",
-  prohibitive: "Prohibitive Signs (SR — Prohibitivas)",
-  informational: "Informational Signs",
-  other: "Other",
-};
+// Commons author fields read "Original: … Vector: Name"; show the person who drew the file.
+const shortAuthor = (a: string) => a.match(/(?:Vector|Vectorization):\s*(.+)$/)?.[1]?.trim() ?? a;
 ---
 
 <MainLayout
   title="Attributions | ExpatDrive"
   description="Image attributions and licenses for road sign graphics used on ExpatDrive."
 >
-  <!-- Image sources: see /attributions -->
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb items={breadcrumbs} />
 
     <h1 class="text-2xl sm:text-3xl font-bold text-navy mb-4">Attributions</h1>
 
-    <div class="card mb-6">
-      <p class="text-text-secondary text-sm">
-        Road sign images on this site are sourced from{" "}
-        <a href="https://commons.wikimedia.org/wiki/Category:SVG_road_signs_in_Mexico"
-          class="text-navy hover:underline" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>{" "}
-        and are licensed under the{" "}
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-          class="text-navy hover:underline" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a>{" "}
-        license, unless listed below as public domain.
+    <div class="card mb-8">
+      <p class="text-text-secondary text-sm leading-relaxed">
+        Road sign images come from{" "}
+        <a href="https://commons.wikimedia.org/wiki/Category:SVG_road_signs_of_Mexico" class={link} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+        Each image below links to the exact file it comes from, with its author and license. The sign designs
+        themselves are official Mexican road signs.
       </p>
     </div>
 
-    {harvestedSigns.length === 0 ? (
-      <p class="text-text-muted">No harvested sign images yet.</p>
-    ) : (
-      [...categories.entries()].map(([cat, signs]) => (
-        <div class="mb-8">
-          <h2 class="text-lg font-semibold text-navy mb-3">
-            {categoryNames[cat] || cat}
-            <span class="text-text-muted font-normal text-sm ml-2">({signs.length})</span>
-          </h2>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm border-collapse">
-              <thead>
-                <tr class="border-b border-border text-left text-text-muted text-xs uppercase tracking-wider">
-                  <th class="py-2 pr-4">Code</th>
-                  <th class="py-2 pr-4">Sign</th>
-                  <th class="py-2 pr-4">Source</th>
-                  <th class="py-2">License</th>
-                </tr>
-              </thead>
-              <tbody>
-                {signs.map((sign: any) => (
-                  <tr class="border-b border-border/50">
-                    <td class="py-2 pr-4 font-mono text-navy">{sign.code}</td>
-                    <td class="py-2 pr-4">
-                      <img
-                        src={`/${sign.file}`}
-                        alt={`Sign ${sign.code}`}
-                        class="w-8 h-8 object-contain"
-                        loading="lazy"
-                      />
-                    </td>
-                    <td class="py-2 pr-4">
-                      <a
-                        href={sign.sourceUrl}
-                        class="text-navy hover:underline text-xs"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Wikimedia Commons
-                      </a>
-                    </td>
-                    <td class="py-2 text-text-muted text-xs">{sign.license}</td>
+    {
+      groups
+        .filter((g) => g.rows.length > 0)
+        .map((g) => (
+          <section class="mb-10">
+            <h2 class="text-lg font-semibold text-navy">
+              {g.title}
+              <span class="text-text-muted font-normal text-sm ml-2">({g.rows.length})</span>
+            </h2>
+            <p class="text-sm text-text-secondary mt-1 mb-3">
+              {g.note}
+              {g.licenseLink && (
+                <>
+                  {" "}
+                  <a href={g.licenseLink} class={link} target="_blank" rel="noopener noreferrer">
+                    License text
+                  </a>
+                  .
+                </>
+              )}
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm border-collapse">
+                <thead>
+                  <tr class="border-b border-border text-left text-text-muted text-xs uppercase tracking-wider">
+                    <th class="py-2 pr-4">Sign</th>
+                    <th class="py-2 pr-4">Name</th>
+                    <th class="py-2 pr-4">Source file</th>
+                    <th class="py-2">Author</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ))
-    )}
-
-    {publicDomainCodes.length > 0 && (
-      <div class="mb-8">
-        <h2 class="text-lg font-semibold text-navy mb-3">
-          Public domain signs
-          <span class="text-text-muted font-normal text-sm ml-2">({publicDomainCodes.length})</span>
-        </h2>
-        <p class="text-sm text-text-secondary mb-3">
-          These files are marked public domain on Wikimedia Commons. No attribution is required; we credit them anyway.
-        </p>
-        <ul class="flex flex-wrap gap-2">
-          {publicDomainCodes.map((code) => (
-            <li>
-              <a
-                href={`https://commons.wikimedia.org/wiki/File:MX_road_sign_${code}.svg`}
-                class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-white px-2.5 py-1.5 text-xs text-navy hover:border-navy"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={`/signs/${code}.svg`} alt="" class="h-6 w-6 object-contain" loading="lazy" />
-                <span class="font-mono">{code}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )}
+                </thead>
+                <tbody>
+                  {g.rows.map(({ sign, credit }) => (
+                    <tr class="border-b border-border/50 align-top">
+                      <td class="py-2 pr-4">
+                        <span class="flex items-center gap-2">
+                          <img src={`/${sign.signFile}`} alt="" class="w-8 h-8 object-contain" loading="lazy" />
+                          <span class="font-mono text-xs text-navy">{sign.id}</span>
+                        </span>
+                      </td>
+                      <td class="py-2 pr-4" lang="es">
+                        {sign.nameEs}
+                      </td>
+                      <td class="py-2 pr-4 text-xs">
+                        {credit.sourceUrl ? (
+                          <a href={credit.sourceUrl} class={link} target="_blank" rel="noopener noreferrer">
+                            {credit.title}
+                          </a>
+                        ) : (
+                          <span class="text-text-muted">Original</span>
+                        )}
+                      </td>
+                      <td class="py-2 text-xs text-text-secondary">{shortAuthor(credit.author)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ))
+    }
   </div>
 </MainLayout>

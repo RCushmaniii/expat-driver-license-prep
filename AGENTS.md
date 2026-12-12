@@ -90,6 +90,7 @@ node scripts/generate-og.mjs
 - **Self-hosted fonts**: Inter served from `/public/fonts/` with `font-display: swap` — no Google Fonts dependency
 - **Server routes**: API routes in `src/pages/api/` use `export const prerender = false` for server-side rendering; all other pages remain static
 - **BreadcrumbList JSON-LD**: Auto-generated from Breadcrumb component's `items` prop on all pages
+- **Sign credits**: `content/countries/mexico/jalisco/sign-credits.json` names the exact Wikimedia Commons file, author and license behind every served sign (matched pixel by pixel 2026-12-12); `/attributions` renders from it and a test fails if a served sign has no credit. 33 warning signs are Amateria1121's CC BY-SA 3.0 files, which require attribution by name. `public/data/jalisco/harvested-signs.json` is the old harvest record and its license claims are wrong; do not use it for credits.
 
 ## Content Schema
 
@@ -129,6 +130,8 @@ Quality overhaul complete (2026-12-11) — translation rewrite to a single style
 - Answer keys that look doubtful but are kept as the official key, with honest explanations: jalisco-083, jalisco-092 (1 mm tread), jalisco-014. Do not change an official answer without a verified source.
 - The exam format (20 questions, 16 to pass, 30 minutes), English availability, interpreters and retake waits are not officially published. The only way to confirm is to call SETRAN: (33) 3819 2400.
 - Astro 7.5 requires a newer Node patch than CI and Vercel may provide, and failed to build `@vercel/analytics` locally, so `astro` is pinned to `~7.4.4`. Retest before taking 7.5.
+
+- Sign images follow the pre-2022 NOM-034 numbering and art (audit 2026-12-12). SP-33 (school zone) is the old yellow diamond; the current standard uses a fluorescent yellow-green pentagon. SP-35 and SP-37 are older designs. SR-12, SR-24 and SP-38 mean something else under NOM-034-SCT2/SEDATU-2022. SR-11A's Spanish name may be borrowed from SR-13. None of these is an exam sign.
 
 - Vercel production branch is `main`
 - Local `pnpm build` may fail on Windows at Vercel adapter symlink step (EPERM) — this is a Windows+pnpm issue only; Vercel CI builds successfully on Linux
