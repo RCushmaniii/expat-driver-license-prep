@@ -6,171 +6,161 @@ A complete guide for English-speaking expats — from gathering documents to wal
 
 | Detail | Info |
 |--------|------|
-| **Exam type** | Written (multiple choice) + Driving simulator |
-| **Written exam** | 20 questions from a bank of 103, 80% to pass (16/20) |
-| **Time limit** | 30 minutes |
-| **Language** | Spanish on computer; English paper version available on request |
-| **Interpreter** | Allowed — you can bring your own |
-| **If you fail** | 15-day wait before retaking |
-| **License validity** | Up to 5 years (Automovilista) |
-| **Cost** | ~800-1,200 MXN depending on license type and duration |
+| **Exam type** | Written (multiple choice) + practical test (simulator at offices marked "Con simulador") |
+| **Written exam** | Commonly reported: 20 questions, 80% to pass (16/20) — SETRAN doesn't publish the format |
+| **Time limit** | Commonly reported: 30 minutes |
+| **Language** | Plan on Spanish — an English version is reported at some offices but not officially confirmed |
+| **License validity** | 4 years |
+| **Cost (2026)** | $913 MXN new / $766 MXN renewal (automovilista) |
+| **Appointments** | [citas.jalisco.gob.mx](https://citas.jalisco.gob.mx/citas/secretaria-de-transporte) |
 
 ## Before You Go: Document Checklist
 
-Gather these documents **before** going to the office. Missing even one means a wasted trip.
+Gather these **before** going to the office. Missing even one means a wasted trip. This is the official list from [milicencia.jalisco.gob.mx](https://milicencia.jalisco.gob.mx/requisitos.html):
 
-- [ ] **Official photo ID** — passport, INE/IFE, or immigration document (FM2/FM3/Residente Temporal or Permanente card)
-- [ ] **Proof of address** — utility bill (electric, water, phone), bank statement, or property tax receipt dated within the last 3 months, showing a Jalisco address
-- [ ] **CURP** — Clave Única de Registro de Población. Foreigners with temporary or permanent residency can obtain one. Print it from [gob.mx/curp](https://www.gob.mx/curp/)
-- [ ] **Blood type certificate** — available at any clinical laboratory or Red Cross office (Cruz Roja). Costs ~100-200 MXN. Some license offices have a lab on-site, but don't count on it
-- [ ] **2 passport-size photographs** — color, white background, recent. Available at photo studios near the license office (usually 50-80 MXN)
-- [ ] **Payment receipt** — you'll pay the fee at a bank or designated payment office before or during the process. Some locations accept card payment on-site
+- [ ] **Valid photo ID** — for foreigners, your **passport plus your current immigration card** (Residente Temporal or Residente Permanente). The old FM2/FM3 booklets were retired in 2012.
+- [ ] **Proof of address** — utility bill, bank statement or property tax receipt no older than 3 months, **matching the address on your ID**
+- [ ] **CURP printed in the current year** — Clave Única de Registro de Población. Foreigners with residency have one; print it free from [gob.mx/curp](https://www.gob.mx/curp/)
+- [ ] **Your blood type** — ask your office whether they test it on site or want a lab result (any clinical lab or Cruz Roja, ~100–200 MXN)
+- [ ] **Payment of the fee** — at the office or as directed when you book
+
+Your photo is taken at the office, so you don't need to bring photographs.
 
 ### For Foreign Residents Specifically
 
-- Your **immigration document** (Residente Temporal or Residente Permanente card) serves as your official ID
-- If your proof of address is in someone else's name, bring a **carta de domicilio** (letter from the account holder confirming you live there) — notarized copies are more reliable
-- **RFC is not required** for a driver's license, but some offices may ask. If you have one, bring it
+- If your proof of address is in someone else's name, bring a **carta de domicilio** (letter from the account holder confirming you live there) and a copy of their ID
+- **RFC is not on the official list**
 - A **foreign driver's license** is helpful to show but not required. Mexico does not require surrendering your foreign license
 
 ## Step-by-Step: What Happens on the Day
 
-### 1. Arrive Early
+### 1. Book and Arrive Early
 
-Go to the Secretaría de Transporte office (formerly Secretaría de Vialidad). In Guadalajara, the main office is at:
-
-**Dirección General de Transporte**
-Av. Alcalde #1351, Col. Miraflores, Guadalajara, Jalisco
-
-Office hours are typically 8:00 AM to 3:00 PM, Monday through Friday. Arrive by 7:30 AM — lines form early. Some municipal offices also process licenses; check availability for your area.
+Book online at [citas.jalisco.gob.mx](https://citas.jalisco.gob.mx/citas/secretaria-de-transporte) (Secretaría de Transporte, SETRAN). Central offices are reported to open Monday to Friday 8:30 AM–6:00 PM, with Saturday mornings (8:30–11:20) by appointment. Arrive early — lines form.
 
 ### 2. Document Review
 
-Present your documents at the reception window. They will verify everything and create your file. If anything is missing, you'll be sent away.
+Present your documents at the reception window. They verify everything and create your file. If anything is missing, you'll be sent away.
 
 ### 3. Pay the Fee
 
-If you haven't pre-paid, you'll be directed to the payment window or a nearby bank. Keep the receipt — you need it for the next steps.
+If you haven't paid, you'll be directed to the payment window. Keep the receipt.
 
 ### 4. Eye Exam
 
-A basic vision test is administered on-site. If you wear glasses or contacts, wear them. The requirement will be noted on your license.
+A basic vision test is given on site. If you wear glasses or contacts, wear them — the requirement is noted on your license.
 
 ### 5. Written Exam
 
-This is the main event:
+This is the main event. SETRAN doesn't publish the exact format; the most commonly reported version is:
 
-- **20 questions** randomly selected from the 103-question bank
-- **Multiple choice** with 3 options (A, B, C) per question
-- **80% passing score** — you need at least 16 correct
-- **30 minutes** — more than enough time if you've studied
-- **Computer-based** exam is in Spanish
-- **Paper English version** is available — ask for it at the exam window BEFORE starting
-- **You can bring an interpreter** — a Spanish-speaking friend who can help clarify questions (they cannot answer for you)
+- **20 questions** drawn from the question bank
+- **Multiple choice** with 3 options (A, B, C)
+- **80% to pass** — 16 correct
+- **30 minutes** — plenty if you've studied
+- **On a computer, in Spanish**
 
 **Pro tips:**
-- Request the English paper version even if your Spanish is decent — seeing the question in both languages catches nuances you'd miss
-- The English translations are rough. If a question sounds confusing in English, look at the Spanish version for context
-- Read every option completely before answering — many questions have deliberately similar-sounding options
-- Questions about traffic officer hand signals and road signs appear frequently
+- **Prepare in Spanish.** Some applicants report being offered an English version in Guadalajara, but don't count on it — the Chapala office is reported as Spanish-only.
+- Learn the [trap words](/countries/mexico/jalisco/trap-words) — sólo, salvo, sin importar, siempre y cuando. One small word often decides the answer.
+- Read every option completely before answering — many options differ by a single condition.
+- Traffic officer hand signals and road signs come up often.
+- Practice with ExpatDrive's **test-day simulation**: Spanish only, exact exam wording, timed.
 
-### 6. Driving Simulator Test (New as of 2025)
+### 6. Driving Test or Simulator
 
-After the written exam, you take a **driving simulator test**. This replaced the on-road driving test at most Jalisco locations.
+Jalisco opened its first driving simulator on **2 March 2023** (Módulo 10, Plaza Universidad, Zapopan) and a second at **Plaza Guadalajara in October 2023**. At offices marked **"Con simulador"** it replaces the parking-lot driving test. Other offices still use a practical driving test, so check which one your office uses when you book.
+
+**How the simulator is scored:** you start with **100 points**, lose points for each error, and need **60 to pass**.
 
 **What to expect:**
-- You sit in a simulator pod with a steering wheel, pedals, turn signals, and mirrors
-- The simulator presents several driving scenarios in a virtual city environment
-- Scenarios typically include: parallel parking, navigating intersections, responding to traffic signals, yielding to pedestrians, and emergency situations
-
-**Common scenarios and how to pass:**
-- **Parallel parking** — take it slow, use mirrors excessively, signal before pulling in
-- **Intersections** — come to a complete stop at stop signs, check both directions visually
-- **Pedestrian crossings** — always yield, even if the pedestrian is on the far side of the road
-- **Lane changes** — signal, check mirrors, check blind spot (turn your head visibly)
-- **Emergency vehicle** — pull to the right and stop completely
-
-**What evaluators look for:**
-- Mirror checks (exaggerate head turns so the sensor detects them)
-- Complete stops (not rolling stops)
-- Proper use of turn signals
-- Speed control (don't exceed limits, don't go too slow)
-- Smooth steering and braking
+- You sit in a simulator with a steering wheel, pedals, turn signals and mirrors
+- The simulator presents several driving scenarios in a virtual city
+- Scenarios typically include parking, intersections, traffic signals, yielding to pedestrians and emergency situations
 
 **Tips from test takers:**
-- Exaggerate all head movements when checking mirrors — the simulator tracks your head position
-- Come to a **dead stop** at every stop sign and red light, count to 3
-- Use turn signals for everything, even in the parking maneuver
-- Drive slightly under the speed limit, not exactly at it
-- Brake gradually, never sharply (unless emergency)
+- **Mirror checks** — exaggerate head turns so they're obvious
+- **Complete stops** — come to a dead stop at every stop sign and red light, count to 3
+- **Turn signals** — for everything, including parking maneuvers
+- **Speed** — stay slightly under the limit, never over it
+- **Pedestrians** — always yield, even if they're on the far side of the road
+- **Emergency vehicles** — pull to the right and stop completely
+- **Brake gradually**, never sharply unless it's an emergency
+
+The simulator instructions are in Spanish. The driving itself is visual and physical, so language matters less.
 
 ### 7. Photo and Fingerprint
 
-If you pass both tests, you'll be directed to the photo/biometric station. They take your photo and fingerprint for the license card.
+If you pass, you're sent to the photo/biometric station for your license photo and fingerprint.
 
 ### 8. Receive Your License
 
-At most offices, you receive your physical license the same day (printed on-site). Some offices mail it and give you a temporary document.
+At most offices you receive your license the same day, printed on site.
 
-## Cost Breakdown
+## Cost Breakdown (2026)
 
-Fees change periodically. As of early 2026:
+Official 2026 fees from [milicencia.jalisco.gob.mx](https://milicencia.jalisco.gob.mx/requisitos.html):
 
-| License Type | Duration | Approximate Cost |
-|-------------|----------|-----------------|
-| Automovilista (standard) | 3 years | ~800 MXN |
-| Automovilista (standard) | 5 years | ~1,100 MXN |
-| Chofer (commercial) | 3 years | ~1,000 MXN |
+| License type | New | Renewal |
+|-------------|-----|---------|
+| Automovilista (standard) | $913 MXN | $766 MXN |
+| Chofer (commercial) | $1,030 MXN | $913 MXN |
+| Motorcycle | $600 MXN | $500 MXN |
 
-Additional costs to budget:
-- Blood type certificate: ~100-200 MXN
-- Passport photos: ~50-80 MXN
-- Transportation to office: varies
-- Total budget: **~1,200-1,500 MXN all-in** (~$70-85 USD)
+People with disabilities and adults 65+ pay half. No separate exam fee is listed. Fees for **2027** are expected to rise about 3% when the state's 2027 revenue law takes effect — check the official page before you go.
+
+Budget a little extra for a blood type test (~100–200 MXN) if your office doesn't test on site.
 
 ## If You Fail
 
-- You must wait **15 calendar days** before retaking the exam
-- You pay the exam fee again
-- Only the failed portion needs to be retaken (written or simulator)
-- There is no limit on retake attempts
-- Use the waiting period to study — 15 days with spaced repetition is plenty of time to master all 103 questions
+SETRAN doesn't publish a retake policy (waiting period, fees or attempt limits). Ask at the office before you leave so you can book your next attempt — and use the time to drill the questions you missed with ExpatDrive's **Fix my mistakes** mode.
+
+## What's Changed Since the Official Question Bank
+
+The official question bank dates from around 2013, and Jalisco's laws have changed since. On the exam, **always choose the official answer** — but know what's current when you're actually driving:
+
+- **The law:** Jalisco now runs on the *Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco* (2022) and its regulation. Questions that name older laws still use the old names.
+- **Fines** are set in **UMA** (Mexico's indexed unit, $117.31 MXN per day in 2026), not days of minimum wage.
+- **Insurance:** third-party liability insurance is mandatory. Driving without it is fined 10–30 UMA (about $1,170–$3,520 MXN).
+- **Alcohol** is measured by breathalyzer: the reported limit is 0.25 mg/L of exhaled air, with detention at higher levels.
+- **Phones:** handheld use while driving is banned; hands-free is allowed.
+- **Children** under 12 or under 1.45 m ride in the back in a child seat.
+
+*Driving rules above are from 2026 Mexican news reports citing the current law — verify specifics before relying on them.*
 
 ## Frequently Asked Questions
 
 **Can I drive in Mexico with my U.S./Canadian/foreign license?**
-Legally, tourists can drive with a valid foreign license. But if you're a resident (Residente Temporal or Permanente), you should get a Mexican license. In practice, traffic officers may or may not accept a foreign license from a resident — having a Mexican license avoids the hassle.
+Tourists can drive with a valid foreign license. Residents (Residente Temporal or Permanente) should get a Mexican license — officers may not accept a foreign license from a resident.
 
 **Do I need to surrender my foreign license?**
 No. Mexico does not require you to give up your foreign license.
 
 **Can I bring someone to translate during the exam?**
-Yes. An interpreter is allowed during the written exam. They can read and translate questions but cannot answer for you.
+No official source says. Ask at your office when you book, and prepare to read the exam yourself.
 
 **What if I don't have a CURP?**
-Foreigners with residency status can obtain a CURP. Visit [gob.mx/curp](https://www.gob.mx/curp/) or ask at your nearest immigration office. Some license offices will help you obtain one on the spot, but don't count on it.
+Foreigners with residency status have a CURP. Look it up and print it at [gob.mx/curp](https://www.gob.mx/curp/) — it must be printed in the current year.
 
 **Is the exam the same every time?**
-The questions are randomly selected from the 103-question bank. Each attempt will have a different set of 20 questions, so you may see questions you haven't encountered before.
+No. Questions are drawn at random, so each attempt is different. Learn the whole bank, not a single practice set.
 
 **Can I take the exam in English?**
-The computer exam is in Spanish only. However, you can request a **paper English version** of the exam. The English translations are official government translations — they're sometimes awkward but usable.
-
-**What about the driving simulator — can that be in English?**
-The simulator instructions are in Spanish. Having an interpreter present can help with initial instructions, but the actual driving portion is visual/physical, so language is less of a barrier.
+Plan on Spanish. An English version is reported at some Guadalajara offices but not officially confirmed. ExpatDrive's English translations are our own study aids — the "Literal" view shows a word-for-word version so you can map the Spanish structure.
 
 **Is the license valid in other Mexican states?**
 Yes. A Jalisco driver's license is valid throughout Mexico.
 
 **Is the license valid for driving in the U.S. or internationally?**
-A Mexican driver's license is not typically accepted as standalone ID in the U.S., but it is a valid driver's license for driving purposes in most U.S. states (varies by state). For international use, you can obtain an International Driving Permit (IDP) through Mexican automobile associations.
+A Mexican license is valid for driving in most U.S. states (rules vary by state). For other countries, get an International Driving Permit through a Mexican automobile association.
 
 ## Official Resources
 
-- **Jalisco Transport Secretary**: [jalisco.gob.mx](https://www.jalisco.gob.mx/es/gobierno/funcionarios/secretaria-de-transporte)
-- **License appointment/info**: [jalisco.gob.mx/tramites](https://www.jalisco.gob.mx/es/tramites/18166)
+- **Requirements and fees**: [milicencia.jalisco.gob.mx](https://milicencia.jalisco.gob.mx/requisitos.html)
+- **Book an appointment**: [citas.jalisco.gob.mx](https://citas.jalisco.gob.mx/citas/secretaria-de-transporte)
+- **Secretaría de Transporte (SETRAN)**: [setran.jalisco.gob.mx](https://setran.jalisco.gob.mx/)
 - **CURP lookup**: [gob.mx/curp](https://www.gob.mx/curp/)
 
 ---
 
-*Last updated: 2026-03-03. Fees, requirements, and procedures can change. Verify current requirements at the Secretaría de Transporte before your visit.*
+*Last updated: 2026-12-11. Fees, requirements and procedures change. Verify current requirements with the Secretaría de Transporte before your visit.*

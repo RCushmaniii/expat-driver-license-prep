@@ -127,7 +127,7 @@ The architecture is designed for multi-country scaling from day one. Adding a ne
 ## The Solution
 
 **Bilingual question bank with quality translations:**
-All 103 official questions presented with polished English translations that improve on the rough government versions. Each question includes explanations in both languages and extracted vocabulary with contextual definitions — teaching the answer and the language simultaneously.
+All 103 official questions presented with a clear English translation and a word-for-word literal one, written to a single style guide. Each question includes explanations in both languages and extracted vocabulary with contextual definitions — teaching the answer and the language simultaneously.
 
 **Spaced repetition study system:**
 SM-2 algorithm tracks mastery per question, scheduling reviews at optimal intervals. Flashcard mode uses a simplified 3-tier rating (Got it / Not sure / Missed it) that maps to the algorithm's scheduling. The progress dashboard shows mastery by category, highlighting weak areas for targeted study.

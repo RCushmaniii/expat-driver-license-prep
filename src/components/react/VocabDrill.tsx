@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import type { VocabTerm } from "@lib/types";
 import { saveVocabProgress } from "@lib/progress-store";
-import { usePronounce } from "@lib/use-pronounce";
 import SpeakerButton from "./SpeakerButton";
 
 type DrillMode = "es-to-en" | "en-to-es" | "multiple-choice";
@@ -17,7 +16,6 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 export default function VocabDrill() {
-  const { speak, isSpeaking, isSupported } = usePronounce();
   const [vocab, setVocab] = useState<VocabTerm[]>([]);
   const [drillMode, setDrillMode] = useState<DrillMode>("es-to-en");
   const [state, setState] = useState<DrillState>("loading");
@@ -239,7 +237,7 @@ export default function VocabDrill() {
             </div>
             <p className="text-2xl font-bold text-spanish inline-flex items-center gap-2 justify-center">
               {currentTerm.term_es}
-              <SpeakerButton text={currentTerm.term_es} speak={speak} isSpeaking={isSpeaking} isSupported={isSupported} size="md" />
+              <SpeakerButton text={currentTerm.term_es} size="md" />
             </p>
             <p className="text-sm text-text-muted mt-1">{currentTerm.context}</p>
           </div>
@@ -302,7 +300,7 @@ export default function VocabDrill() {
             <p className="text-2xl font-bold text-navy mb-2 inline-flex items-center gap-2 justify-center">
               {drillMode === "es-to-en" ? currentTerm.term_es : currentTerm.term_en}
               {drillMode === "es-to-en" && (
-                <SpeakerButton text={currentTerm.term_es} speak={speak} isSpeaking={isSpeaking} isSupported={isSupported} size="md" />
+                <SpeakerButton text={currentTerm.term_es} size="md" />
               )}
             </p>
             <p className="text-sm text-text-muted">{currentTerm.context}</p>
@@ -316,7 +314,7 @@ export default function VocabDrill() {
                   <p className="text-2xl font-bold text-navy-light inline-flex items-center gap-2 justify-center">
                     {drillMode === "es-to-en" ? currentTerm.term_en : currentTerm.term_es}
                     {drillMode === "en-to-es" && (
-                      <SpeakerButton text={currentTerm.term_es} speak={speak} isSpeaking={isSpeaking} isSupported={isSupported} size="md" />
+                      <SpeakerButton text={currentTerm.term_es} size="md" />
                     )}
                   </p>
                 </div>

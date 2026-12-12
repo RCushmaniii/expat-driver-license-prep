@@ -2,188 +2,137 @@ import type { APIRoute } from "astro";
 import { createLogger } from "@lib/logger";
 import { enforceRateLimit } from "@lib/server/rate-limit";
 import { readEnv } from "@lib/server/env";
+import {
+  VOICES,
+  MAX_TTS_CHARS,
+  NORMAL_RATE,
+  SLOW_RATE,
+  buildAllowlist,
+  buildSsml,
+  normalizeForAllowlist,
+  resolveVoice,
+  sanitizeText,
+  speakableText,
+} from "@lib/server/tts";
+import questions from "../../../../content/countries/mexico/jalisco/questions.json";
+import vocabulary from "../../../../content/countries/mexico/jalisco/vocabulary.json";
+import trapWords from "../../../../content/countries/mexico/jalisco/trap-words.json";
+import signs from "../../../../public/data/jalisco/sign-metadata.json";
 
 export const prerender = false;
 
 const log = createLogger("/api/tts/synthesize");
 
 /**
- * Azure Neural Text-to-Speech proxy.
+ * Azure Neural Text-to-Speech proxy — GET /api/tts/synthesize?t=TEXT&v=dalia|jorge&s=1
  *
- * The browser never sees the Azure subscription key — it POSTs text here and
- * this server-side route proxies to Azure Cognitive Services, returning MP3.
- * Mirrors the CushLabs reference implementation (ny-eng / docs AZURE-TTS.md),
- * adapted to this repo's Astro API-route pattern.
+ * - The Azure key never reaches the browser.
+ * - GET + long s-maxage: the Vercel CDN caches each clip, so a phrase is
+ *   synthesized (and billed) once, then served from the edge in milliseconds.
+ *   Cache hits never invoke this function, so they never touch the rate limiter.
+ * - Allowlist: only Spanish strings that exist in the app's own content can be
+ *   synthesized, so the endpoint cannot be used as a free TTS service.
  *
  * Env: AZURE_TTS_KEY (required), AZURE_TTS_REGION (defaults to "eastus").
  */
 
-// Origins allowed to call this endpoint cross-origin. Same-origin calls (the app
-// hitting its own /api) work regardless — this only gates other sites.
-const allowedOrigins = [
-  "https://getexpatdrive.com",
-  "https://www.getexpatdrive.com",
-  "http://localhost:4321",
-  "http://localhost:4322",
-  "http://localhost:3000",
-];
-
-// Default voice per language. ES = Mexican Spanish (CushLabs standard) — never es-ES.
-const DEFAULT_VOICES: Record<string, string> = {
-  en: "en-US-AvaNeural",
-  es: "es-MX-DaliaNeural",
-};
-
-// Whitelist to prevent abuse; unknown voice silently falls back to the default.
-const ALLOWED_VOICES = new Set([
-  "en-US-AndrewNeural",
-  "en-US-AvaNeural",
-  "en-US-BrianNeural",
-  "en-US-EmmaNeural",
-  "en-US-JennyNeural",
-  "en-US-GuyNeural",
-  "es-MX-JorgeNeural",
-  "es-MX-DaliaNeural",
-]);
-
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
+let allowlist: Set<string> | null = null;
+function getAllowlist(): Set<string> {
+  allowlist ??= buildAllowlist({
+    questions,
+    vocabulary,
+    signs,
+    extra: trapWords.flatMap((w) => [w.es, w.example_es]),
+  });
+  return allowlist;
 }
 
-function corsHeaders(origin: string): Record<string, string> {
-  const corsOrigin = allowedOrigins.includes(origin) ? origin : "";
-  const headers: Record<string, string> = {
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-  };
-  if (corsOrigin) headers["Access-Control-Allow-Origin"] = corsOrigin;
-  return headers;
+const jsonError = (error: string, status: number) =>
+  new Response(JSON.stringify({ error }), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+
+async function synthesize(
+  region: string,
+  apiKey: string,
+  text: string,
+  voiceName: string,
+  rate: string,
+): Promise<Response> {
+  return fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+    method: "POST",
+    headers: {
+      "Ocp-Apim-Subscription-Key": apiKey,
+      "Content-Type": "application/ssml+xml",
+      "X-Microsoft-OutputFormat": "audio-24khz-96kbitrate-mono-mp3",
+      "User-Agent": "ExpatDriveTTS/2.0",
+    },
+    body: buildSsml(text, voiceName, rate),
+  });
 }
 
-export const OPTIONS: APIRoute = ({ request }) =>
-  new Response(null, {
-    status: 204,
-    headers: corsHeaders(request.headers.get("origin") || ""),
-  });
+export const GET: APIRoute = async ({ request, url }) => {
+  const raw = url.searchParams.get("t") ?? "";
+  const text = sanitizeText(raw);
+  if (!text) return jsonError("Missing 't' parameter", 400);
+  if (text.length > MAX_TTS_CHARS) return jsonError("Text too long", 400);
+  if (!getAllowlist().has(normalizeForAllowlist(text))) {
+    return jsonError("Text is not part of the study content", 403);
+  }
 
-export const POST: APIRoute = async ({ request }) => {
-  // Generous limits — the speaker button fires per vocabulary word during
-  // normal study — but bounded so a script can't loop the Azure spend.
-  const limited = await enforceRateLimit(request, "tts", {
-    perMinute: 30,
-    perHour: 300,
-  });
+  // Generous — the speaker button fires per word during study — but bounded so
+  // a script can't loop the Azure spend on cache misses.
+  const limited = await enforceRateLimit(request, "tts", { perMinute: 40, perHour: 400 });
   if (limited) return limited;
-
-  const origin = request.headers.get("origin") || "";
-  const baseHeaders = corsHeaders(origin);
-  const json = (body: unknown, status: number) =>
-    new Response(JSON.stringify(body), {
-      status,
-      headers: { ...baseHeaders, "Content-Type": "application/json" },
-    });
 
   const apiKey = readEnv("AZURE_TTS_KEY");
   const region = readEnv("AZURE_TTS_REGION") || "eastus";
   if (!apiKey) {
     log.error("AZURE_TTS_KEY is not configured");
-    return json({ error: "TTS service not configured" }, 500);
+    return jsonError("TTS service not configured", 503);
   }
 
-  let body: {
-    text?: unknown;
-    voice?: unknown;
-    lang?: unknown;
-    phoneme?: unknown;
-  };
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: "Invalid request body" }, 400);
-  }
-
-  const { text, voice, lang, phoneme } = body;
-  if (!text || typeof text !== "string") {
-    return json({ error: "Missing or invalid 'text' field" }, 400);
-  }
-  if (text.length > 500) {
-    return json({ error: "Text exceeds 500 character limit" }, 400);
-  }
-
-  const cleanText = text
-    .replace(/<[^>]*>/g, "")
-    .replace(/[\x00-\x1F\x7F]/g, "")
-    .trim();
-  if (!cleanText)
-    return json({ error: "Text is empty after sanitization" }, 400);
-
-  const language = lang === "en" ? "en" : "es";
-  const selectedVoice =
-    typeof voice === "string" && ALLOWED_VOICES.has(voice)
-      ? voice
-      : DEFAULT_VOICES[language];
-  const voiceLang = selectedVoice.split("-").slice(0, 2).join("-"); // e.g. "es-MX"
-
-  const escapedText = escapeXml(cleanText);
-  const ipaRegex = /^[ -~À-ɏɐ-ʯ̀-ͯ‐-⁞.ˈˌːˑ]+$/;
-  const textContent =
-    typeof phoneme === "string" &&
-    phoneme.length <= 100 &&
-    ipaRegex.test(phoneme)
-      ? `<phoneme alphabet="ipa" ph="${escapeXml(phoneme)}">${escapedText}</phoneme>`
-      : escapedText;
-
-  const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${voiceLang}">
-  <voice name="${selectedVoice}">
-    <prosody rate="0.9">${textContent}</prosody>
-  </voice>
-</speak>`;
+  const voiceId = resolveVoice(url.searchParams.get("v"));
+  const spec = VOICES[voiceId];
+  const rate = url.searchParams.get("s") === "1" ? SLOW_RATE : NORMAL_RATE;
+  const spoken = speakableText(text);
 
   try {
-    const ttsUrl = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`;
-    const azure = await fetch(ttsUrl, {
-      method: "POST",
-      headers: {
-        "Ocp-Apim-Subscription-Key": apiKey,
-        "Content-Type": "application/ssml+xml",
-        "X-Microsoft-OutputFormat": "audio-24khz-96kbitrate-mono-mp3",
-        "User-Agent": "CushLabsTTS/1.0",
-      },
-      body: ssml,
-    });
-
+    let voiceUsed = spec.primary;
+    let azure = await synthesize(region, apiKey, spoken, spec.primary, rate);
+    if (!azure.ok && azure.status !== 429) {
+      log.warn("HD voice failed, retrying standard voice", {
+        voice: spec.primary,
+        status: azure.status,
+      });
+      voiceUsed = spec.fallback;
+      azure = await synthesize(region, apiKey, spoken, spec.fallback, rate);
+    }
     if (!azure.ok) {
       const detail = await azure.text();
-      log.error("Azure TTS error", {
-        status: azure.status,
-        detail: detail.slice(0, 300),
-      });
-      return json({ error: "TTS synthesis failed" }, 502);
+      log.error("Azure TTS error", { status: azure.status, detail: detail.slice(0, 300) });
+      return jsonError("TTS synthesis failed", 502);
     }
 
     const audio = await azure.arrayBuffer();
-    log.info("TTS synthesized", {
-      voice: selectedVoice,
-      chars: cleanText.length,
-    });
+    log.info("TTS synthesized", { voice: voiceUsed, rate, chars: spoken.length });
     return new Response(audio, {
       status: 200,
       headers: {
-        ...baseHeaders,
         "Content-Type": "audio/mpeg",
-        "Cache-Control": "public, max-age=3600, s-maxage=3600",
         "Content-Length": String(audio.byteLength),
+        // Same text + voice + speed = same audio. Browser keeps it a day; the
+        // CDN keeps it a year (bump the `r` query param in use-pronounce.ts to
+        // invalidate every clip after a voice change).
+        "Cache-Control": "public, max-age=86400, s-maxage=31536000, immutable",
+        "X-Voice": voiceUsed,
       },
     });
   } catch (err) {
     log.error("TTS request failed", {
       error: err instanceof Error ? err.message : String(err),
     });
-    return json({ error: "Internal TTS error" }, 500);
+    return jsonError("Internal TTS error", 500);
   }
 };

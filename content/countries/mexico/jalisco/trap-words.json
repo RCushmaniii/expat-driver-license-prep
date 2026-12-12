@@ -1,0 +1,162 @@
+[
+  {
+    "id": "solo",
+    "es": "sólo / solamente / únicamente",
+    "en": "only",
+    "tip": "An \"only\" option narrows the rule. In this question bank, 20 of the 24 options that contain sólo, solamente or únicamente are wrong answers — read them with suspicion.",
+    "example_es": "Ceder el paso únicamente a los peatones e incorporarse rápidamente a la calle porque tiene la preferencia de paso",
+    "example_en": "Yield only to pedestrians and merge quickly into the street because you have the right of way",
+    "question_id": "jalisco-032",
+    "example_is_correct": false
+  },
+  {
+    "id": "salvo",
+    "es": "salvo / salvo que",
+    "en": "except / unless",
+    "tip": "Salvo introduces the exception to a rule. Find it before you decide the rule is absolute.",
+    "example_es": "Salvo que se utilicen aditamentos para manos libres",
+    "example_en": "Unless hands-free devices are used",
+    "question_id": "jalisco-016",
+    "example_is_correct": true
+  },
+  {
+    "id": "sin-importar",
+    "es": "sin importar",
+    "en": "regardless of",
+    "tip": "Sin importar makes a rule apply in every case. It can be the right answer (obey the light at any hour) or the reckless one (merge no matter who has to brake).",
+    "example_es": "Sí, estoy obligado a respetar el semáforo sin importar la hora del día",
+    "example_en": "Yes, I must obey the traffic light regardless of the time of day",
+    "question_id": "jalisco-018",
+    "example_is_correct": true
+  },
+  {
+    "id": "siempre-y-cuando",
+    "es": "siempre y cuando",
+    "en": "as long as / provided that",
+    "tip": "Not \"always\". Siempre y cuando sets conditions — compare the conditions word by word, because two options often differ in just one.",
+    "example_es": "Sí, siempre y cuando se provenga e ingrese a calles de un solo sentido de circulación, previo alto total, respetando la prelación de paso del peatón, sin que exista señalamiento que lo prohíba y que no sea vehículo de servicio colectivo público de pasajeros",
+    "example_en": "Yes, as long as you come from and turn onto one-way streets, after a full stop, yielding to pedestrians, with no sign prohibiting it, and not in a public passenger vehicle",
+    "question_id": "jalisco-022",
+    "example_is_correct": true
+  },
+  {
+    "id": "previo",
+    "es": "previo alto total",
+    "en": "after a full stop",
+    "tip": "Previo means \"after first doing\". Previo alto total = you must stop completely before you go.",
+    "example_es": "Dar vuelta a la derecha con semáforo en rojo con precaución, previo alto total y otorgando preferencia al peatón",
+    "example_en": "Turn right on a red light with caution, after a full stop and yielding to pedestrians",
+    "question_id": "jalisco-009",
+    "example_is_correct": false
+  },
+  {
+    "id": "cuando-menos",
+    "es": "cuando menos / al menos",
+    "en": "at least",
+    "tip": "Both mean \"at least\" — a minimum, not an exact number.",
+    "example_es": "Detenernos a descansar durante al menos 20 minutos y hacer algunos ejercicios físicos antes de continuar nuestro viaje",
+    "example_en": "Stop to rest for at least 20 minutes and do some physical exercises before continuing the trip",
+    "question_id": "jalisco-084",
+    "example_is_correct": true
+  },
+  {
+    "id": "mas-de",
+    "es": "más de / menos de",
+    "en": "more than / less than",
+    "tip": "Watch the direction. \"A menos de 5 metros\" means closer than 5 meters.",
+    "example_es": "¿Está permitido estacionarse a menos de 5 metros de las bocacalles?",
+    "example_en": "Is it allowed to park less than 5 meters from an intersection?",
+    "question_id": "jalisco-030",
+    "example_is_correct": null
+  },
+  {
+    "id": "ninguna-circunstancia",
+    "es": "bajo ninguna circunstancia",
+    "en": "under no circumstances",
+    "tip": "An absolute \"never\". Spanish uses a double negative here: no está permitido bajo ninguna circunstancia.",
+    "example_es": "No está permitido bajo ninguna circunstancia",
+    "example_en": "It is not allowed under any circumstances",
+    "question_id": "jalisco-030",
+    "example_is_correct": true
+  },
+  {
+    "id": "a-menos-que",
+    "es": "a menos que",
+    "en": "unless",
+    "tip": "Like salvo que. On this exam an option that lets you break a rule \"unless you need to\" is a trap.",
+    "example_es": "Evitar accidentes al conducir, respetando el señalamiento vial a menos que por necesidad personal requiera no respetar los que considere menos importantes",
+    "example_en": "Avoid accidents while driving, obeying road signs unless personal need requires ignoring the ones you consider less important",
+    "question_id": "jalisco-097",
+    "example_is_correct": false
+  },
+  {
+    "id": "prohibido",
+    "es": "está prohibido",
+    "en": "it is prohibited",
+    "tip": "Questions that open with está prohibido usually ask for the exception — read every option to the end.",
+    "example_es": "Está prohibido conducir un vehículo de motor en el estado de Jalisco, haciendo uso de aparatos de telefonía celular:",
+    "example_en": "Driving a motor vehicle in the state of Jalisco while using a cell phone is prohibited:",
+    "question_id": "jalisco-016",
+    "example_is_correct": null
+  },
+  {
+    "id": "obligado",
+    "es": "estar obligado",
+    "en": "to be required",
+    "tip": "¿Está obligado…? asks \"Are you required…?\" — answer about the law, not about what feels safe.",
+    "example_es": "Sí estamos obligados",
+    "example_en": "Yes, we are required to",
+    "question_id": "jalisco-024",
+    "example_is_correct": true
+  },
+  {
+    "id": "debe",
+    "es": "debe / deberá / debe de",
+    "en": "must",
+    "tip": "The most common verb on the exam (29 questions). Debe de is the same as debe in Mexican speech — it means \"must\", not \"probably\".",
+    "example_es": "Si al conducir su vehículo una de las llantas revienta, inmediatamente usted debe de:",
+    "example_en": "If one of your tires blows out while you are driving, you must immediately:",
+    "question_id": "jalisco-077",
+    "example_is_correct": null
+  },
+  {
+    "id": "hasta",
+    "es": "hasta",
+    "en": "up to / until",
+    "tip": "¿Hasta cuántas…? asks for the maximum — \"up to how many?\"",
+    "example_es": "¿Hasta cuántas personas se permite transportar en “pick up” según la Ley de los Servicios de Vialidad, Tránsito y Transporte?",
+    "example_en": "Up to how many people may be carried in a pickup according to the Traffic and Transportation Services Law?",
+    "question_id": "jalisco-006",
+    "example_is_correct": null
+  },
+  {
+    "id": "dentro-de",
+    "es": "dentro de",
+    "en": "within",
+    "tip": "A time window or a place. Dentro de los primeros 5 días hábiles = within the first 5 business days.",
+    "example_es": "Si paga una infracción dentro de los primeros 5 días hábiles usted tiene derecho:",
+    "example_en": "If you pay a traffic violation within the first 5 business days, you are entitled to:",
+    "question_id": "jalisco-004",
+    "example_is_correct": null
+  },
+  {
+    "id": "antes-de",
+    "es": "antes de / después de",
+    "en": "before / after",
+    "tip": "Order matters. Stop before merging; continue after checking.",
+    "example_es": "Hacer alto total antes de mezclarse con la circulación, dando preferencia a los que ya transitan en ella",
+    "example_en": "Come to a full stop before merging into traffic, yielding to those already in it",
+    "question_id": "jalisco-043",
+    "example_is_correct": true
+  },
+  {
+    "id": "cierto-falso",
+    "es": "cierto / falso",
+    "en": "true / false",
+    "tip": "Some questions are statements, not questions. Cierto = true, falso = false. A third option is usually a narrow \"sólo…\" exception.",
+    "example_es": "Sólo al transporte público",
+    "example_en": "Only for public transportation",
+    "question_id": "jalisco-005",
+    "example_is_correct": false
+  }
+]

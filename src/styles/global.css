@@ -164,3 +164,22 @@ button.card:hover,
 .animate-scale-in {
   animation: scale-in 0.2s ease-out;
 }
+
+/* Speaker button "now playing" equalizer bars */
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+/* Keyboard shortcut hint chip */
+.kbd {
+  @apply inline-flex items-center justify-center min-w-5 h-5 px-1 rounded border border-border bg-surface text-[10px] font-semibold text-text-muted leading-none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

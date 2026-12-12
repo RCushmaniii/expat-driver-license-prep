@@ -7,6 +7,7 @@ const navLinks = [
   { href: "/countries/mexico/jalisco/study", label: "Flashcards" },
   { href: "/countries/mexico/jalisco/vocabulary", label: "Vocabulary" },
   { href: "/countries/mexico/jalisco/signs", label: "Road Signs" },
+  { href: "/countries/mexico/jalisco/trap-words", label: "Trap Words" },
   { href: "/progress", label: "Progress" },
 ];
 ---
@@ -21,7 +22,7 @@ const navLinks = [
       </a>
 
       <!-- Desktop Nav -->
-      <div class="hidden md:flex items-center gap-1">
+      <div class="hidden lg:flex items-center gap-1">
         {navLinks.map((link) => (
           <a
             href={link.href}
@@ -40,7 +41,7 @@ const navLinks = [
       <!-- Mobile Hamburger -->
       <button
         id="mobile-menu-btn"
-        class="md:hidden touch-target flex items-center justify-center text-navy"
+        class="lg:hidden touch-target flex items-center justify-center text-navy"
         aria-label="Open navigation menu"
         aria-expanded="false"
       >
@@ -52,7 +53,7 @@ const navLinks = [
     </div>
 
     <!-- Mobile Nav -->
-    <div id="mobile-menu" class="hidden md:hidden pb-4">
+    <div id="mobile-menu" class="hidden lg:hidden pb-4">
       <div class="flex flex-col gap-1">
         {navLinks.map((link) => (
           <a

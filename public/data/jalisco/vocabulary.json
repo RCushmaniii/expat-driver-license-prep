@@ -1,7 +1,7 @@
 [
   {
     "term_es": "crucero",
-    "term_en": "intersection / crossing",
+    "term_en": "intersection",
     "category": "driving-technique",
     "frequency": 6,
     "question_ids": [
@@ -12,11 +12,11 @@
       "jalisco-082",
       "jalisco-095"
     ],
-    "context": "Intersection rules and procedures"
+    "context": "Arriving at an intersection"
   },
   {
-    "term_es": "prelacion de paso",
-    "term_en": "right of way/priority of passage",
+    "term_es": "prelación de paso",
+    "term_en": "right of way",
     "category": "right-of-way",
     "frequency": 6,
     "question_ids": [
@@ -27,7 +27,7 @@
       "jalisco-043",
       "jalisco-048"
     ],
-    "context": "Right-of-way rules at intersections and roundabouts"
+    "context": "Who goes first at intersections and roundabouts"
   },
   {
     "term_es": "agente vial",
@@ -41,11 +41,11 @@
       "jalisco-038",
       "jalisco-046"
     ],
-    "context": "Traffic officer interactions and authority"
+    "context": "Traffic officer signals and authority"
   },
   {
     "term_es": "alto total",
-    "term_en": "full/complete stop",
+    "term_en": "full stop",
     "category": "law-terms",
     "frequency": 5,
     "question_ids": [
@@ -55,7 +55,7 @@
       "jalisco-043",
       "jalisco-044"
     ],
-    "context": "Stop requirements and stop signs"
+    "context": "Coming to a full stop"
   },
   {
     "term_es": "vuelta a la izquierda",
@@ -69,11 +69,11 @@
       "jalisco-033",
       "jalisco-049"
     ],
-    "context": "Turn rules including turns on red"
+    "context": "Making left turns, including on red"
   },
   {
     "term_es": "ceder el paso",
-    "term_en": "to yield the right of way",
+    "term_en": "yield",
     "category": "driving-technique",
     "frequency": 3,
     "question_ids": [
@@ -81,11 +81,11 @@
       "jalisco-026",
       "jalisco-082"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Yielding to other road users"
   },
   {
     "term_es": "disminuir la velocidad",
-    "term_en": "to reduce speed",
+    "term_en": "slow down",
     "category": "driving-technique",
     "frequency": 3,
     "question_ids": [
@@ -93,11 +93,11 @@
       "jalisco-086",
       "jalisco-088"
     ],
-    "context": "Speed limits and speed-related rules"
+    "context": "Slowing down in risky situations"
   },
   {
     "term_es": "multa",
-    "term_en": "fine/ticket",
+    "term_en": "fine",
     "category": "law-terms",
     "frequency": 3,
     "question_ids": [
@@ -105,10 +105,10 @@
       "jalisco-008",
       "jalisco-013"
     ],
-    "context": "Fines and traffic violations"
+    "context": "Fines for traffic violations"
   },
   {
-    "term_es": "precaucion",
+    "term_es": "precaución",
     "term_en": "caution",
     "category": "driving-technique",
     "frequency": 3,
@@ -117,11 +117,11 @@
       "jalisco-095",
       "jalisco-101"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Driving with caution"
   },
   {
     "term_es": "rebasar",
-    "term_en": "to pass / to overtake",
+    "term_en": "pass",
     "category": "driving-technique",
     "frequency": 3,
     "question_ids": [
@@ -129,10 +129,10 @@
       "jalisco-057",
       "jalisco-076"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Passing other vehicles"
   },
   {
-    "term_es": "semaforo",
+    "term_es": "semáforo",
     "term_en": "traffic light",
     "category": "driving-technique",
     "frequency": 3,
@@ -141,11 +141,11 @@
       "jalisco-046",
       "jalisco-095"
     ],
-    "context": "Traffic signals and signal-related questions"
+    "context": "Obeying traffic lights"
   },
   {
-    "term_es": "senales preventivas",
-    "term_en": "warning / preventive signs",
+    "term_es": "señales preventivas",
+    "term_en": "warning signs",
     "category": "driving-technique",
     "frequency": 3,
     "question_ids": [
@@ -153,18 +153,18 @@
       "jalisco-047",
       "jalisco-073"
     ],
-    "context": "Road signs and their meanings"
+    "context": "Yellow signs that warn of hazards"
   },
   {
     "term_es": "acelerador",
-    "term_en": "accelerator / gas pedal",
+    "term_en": "gas pedal / accelerator",
     "category": "driving-technique",
     "frequency": 2,
     "question_ids": [
       "jalisco-077",
       "jalisco-093"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Taking your foot off the gas"
   },
   {
     "term_es": "alto",
@@ -175,18 +175,18 @@
       "jalisco-049",
       "jalisco-056"
     ],
-    "context": "Stop requirements and stop signs"
+    "context": "Stop signals and stop signs"
   },
   {
     "term_es": "bocacalle",
-    "term_en": "intersection/cross street",
+    "term_en": "intersection / street corner",
     "category": "right-of-way",
     "frequency": 2,
     "question_ids": [
       "jalisco-026",
       "jalisco-030"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Where a street meets another"
   },
   {
     "term_es": "carril",
@@ -197,40 +197,40 @@
       "jalisco-052",
       "jalisco-072"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Staying in or changing lanes"
   },
   {
-    "term_es": "circulacion al centro",
-    "term_en": "traffic to center",
+    "term_es": "circulación al centro",
+    "term_en": "traffic to the center",
     "category": "signs-markings",
     "frequency": 2,
     "question_ids": [
       "jalisco-060",
       "jalisco-065"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "circular",
-    "term_en": "to drive / to circulate",
+    "term_en": "drive / travel",
     "category": "law-terms",
     "frequency": 2,
     "question_ids": [
       "jalisco-010",
       "jalisco-072"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Driving on public roads"
   },
   {
     "term_es": "cruce de caminos",
-    "term_en": "crossroads / road crossing",
+    "term_en": "crossroads",
     "category": "signs-markings",
     "frequency": 2,
     "question_ids": [
       "jalisco-067",
       "jalisco-068"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "cruce de ferrocarril",
@@ -241,7 +241,7 @@
       "jalisco-067",
       "jalisco-068"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "curva",
@@ -252,18 +252,18 @@
       "jalisco-055",
       "jalisco-086"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Curve signs and taking curves safely"
   },
   {
     "term_es": "de frente",
-    "term_en": "straight ahead/oncoming",
+    "term_en": "facing / straight ahead",
     "category": "right-of-way",
     "frequency": 2,
     "question_ids": [
       "jalisco-020",
       "jalisco-033"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Officer position or going straight"
   },
   {
     "term_es": "engomado",
@@ -274,7 +274,7 @@
       "jalisco-023",
       "jalisco-029"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Vehicle registration documents"
   },
   {
     "term_es": "espejos retrovisores",
@@ -285,95 +285,95 @@
       "jalisco-074",
       "jalisco-100"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "How often to check your mirrors"
   },
   {
     "term_es": "estacionamiento",
-    "term_en": "parking/parking space",
+    "term_en": "parking / parking lot",
     "category": "right-of-way",
     "frequency": 2,
     "question_ids": [
       "jalisco-029",
       "jalisco-032"
     ],
-    "context": "Parking rules and restrictions"
+    "context": "Parking places and leaving a parking lot"
   },
   {
     "term_es": "estado de ebriedad",
-    "term_en": "state of intoxication/drunk",
+    "term_en": "drunk / intoxicated",
     "category": "law-terms",
     "frequency": 2,
     "question_ids": [
       "jalisco-014",
       "jalisco-041"
     ],
-    "context": "DUI laws and penalties"
+    "context": "Drunk driving and its penalties"
   },
   {
-    "term_es": "estrechamiento asimetrico",
-    "term_en": "asymmetric narrowing",
+    "term_es": "estrechamiento asimétrico",
+    "term_en": "road narrows on one side",
     "category": "signs-markings",
     "frequency": 2,
     "question_ids": [
       "jalisco-053",
       "jalisco-065"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "extrema derecha",
-    "term_en": "far right lane",
+    "term_en": "far right",
     "category": "law-terms",
     "frequency": 2,
     "question_ids": [
       "jalisco-009",
       "jalisco-073"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Keeping to the far right"
   },
   {
     "term_es": "gato",
-    "term_en": "jack (for lifting)",
+    "term_en": "jack",
     "category": "vehicle-parts",
     "frequency": 2,
     "question_ids": [
       "jalisco-066",
       "jalisco-098"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Basic tools to carry in your car"
   },
   {
     "term_es": "glorieta",
-    "term_en": "roundabout / traffic circle",
+    "term_en": "roundabout",
     "category": "signs-markings",
     "frequency": 2,
     "question_ids": [
       "jalisco-043",
       "jalisco-069"
     ],
-    "context": "Roundabout rules and right-of-way"
+    "context": "Driving through roundabouts"
   },
   {
     "term_es": "incorporarse",
-    "term_en": "to merge/enter traffic",
+    "term_en": "merge",
     "category": "right-of-way",
     "frequency": 2,
     "question_ids": [
       "jalisco-032",
       "jalisco-043"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Merging into traffic"
   },
   {
-    "term_es": "infraccion",
-    "term_en": "infraction/traffic ticket",
+    "term_es": "infracción",
+    "term_en": "traffic violation",
     "category": "law-terms",
     "frequency": 2,
     "question_ids": [
       "jalisco-004",
       "jalisco-015"
     ],
-    "context": "Traffic violations and penalties"
+    "context": "Traffic violations and paying fines"
   },
   {
     "term_es": "limpiabrisas",
@@ -384,10 +384,10 @@
       "jalisco-013",
       "jalisco-099"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Missing wipers as grounds for a fine"
   },
   {
-    "term_es": "linea blanca",
+    "term_es": "línea blanca",
     "term_en": "white line",
     "category": "signs-markings",
     "frequency": 2,
@@ -395,40 +395,40 @@
       "jalisco-056",
       "jalisco-080"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Stopping before the white line"
   },
   {
-    "term_es": "lineas continuas",
-    "term_en": "solid / continuous lines",
+    "term_es": "líneas continuas",
+    "term_en": "solid lines",
     "category": "signs-markings",
     "frequency": 2,
     "question_ids": [
       "jalisco-052",
       "jalisco-061"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Solid lines on the pavement"
   },
   {
     "term_es": "obligado",
-    "term_en": "obligated/required",
+    "term_en": "required",
     "category": "right-of-way",
     "frequency": 2,
     "question_ids": [
       "jalisco-018",
       "jalisco-024"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Whether you are required to stop or wait"
   },
   {
     "term_es": "observar",
-    "term_en": "to observe / to check",
+    "term_en": "check / watch",
     "category": "driving-technique",
     "frequency": 2,
     "question_ids": [
       "jalisco-074",
       "jalisco-101"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Checking mirrors and surroundings"
   },
   {
     "term_es": "pavimento",
@@ -439,7 +439,7 @@
       "jalisco-056",
       "jalisco-093"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Markings painted on the pavement"
   },
   {
     "term_es": "peatones",
@@ -450,7 +450,7 @@
       "jalisco-032",
       "jalisco-102"
     ],
-    "context": "Pedestrian safety and right-of-way"
+    "context": "Watching out for pedestrians"
   },
   {
     "term_es": "placas",
@@ -461,18 +461,18 @@
       "jalisco-012",
       "jalisco-023"
     ],
-    "context": "License plates and vehicle registration"
+    "context": "License plates and registration"
   },
   {
     "term_es": "preferencia de paso",
-    "term_en": "right of way/priority",
+    "term_en": "right of way",
     "category": "signs-markings",
     "frequency": 2,
     "question_ids": [
       "jalisco-033",
       "jalisco-070"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Who goes first when turning"
   },
   {
     "term_es": "prohibido",
@@ -483,10 +483,10 @@
       "jalisco-016",
       "jalisco-035"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Things drivers must not do"
   },
   {
-    "term_es": "senalamiento",
+    "term_es": "señalamiento",
     "term_en": "signage / road sign",
     "category": "law-terms",
     "frequency": 2,
@@ -494,29 +494,29 @@
       "jalisco-008",
       "jalisco-037"
     ],
-    "context": "Road signs and their meanings"
+    "context": "Posted signs such as speed limits"
   },
   {
-    "term_es": "senales restrictivas",
-    "term_en": "regulatory / restrictive signs",
+    "term_es": "señales restrictivas",
+    "term_en": "regulatory signs",
     "category": "signs-markings",
     "frequency": 2,
     "question_ids": [
       "jalisco-040",
       "jalisco-047"
     ],
-    "context": "Road signs and their meanings"
+    "context": "Signs that set limits or prohibitions"
   },
   {
     "term_es": "siga",
-    "term_en": "proceed / go",
+    "term_en": "go",
     "category": "officer-signals",
     "frequency": 2,
     "question_ids": [
       "jalisco-038",
       "jalisco-050"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Officer and light signals meaning go"
   },
   {
     "term_es": "sobrecalentamiento",
@@ -527,21 +527,21 @@
       "jalisco-063",
       "jalisco-096"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Causes of engine overheating"
   },
   {
-    "term_es": "tarjeta de circulacion",
-    "term_en": "circulation/registration card",
+    "term_es": "tarjeta de circulación",
+    "term_en": "vehicle registration card",
     "category": "law-terms",
     "frequency": 2,
     "question_ids": [
       "jalisco-006",
       "jalisco-023"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Required vehicle documents"
   },
   {
-    "term_es": "vehiculos de emergencia",
+    "term_es": "vehículos de emergencia",
     "term_en": "emergency vehicles",
     "category": "law-terms",
     "frequency": 2,
@@ -549,10 +549,10 @@
       "jalisco-025",
       "jalisco-035"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Emergency vehicles and right of way"
   },
   {
-    "term_es": "velocidad maxima",
+    "term_es": "velocidad máxima",
     "term_en": "maximum speed",
     "category": "law-terms",
     "frequency": 2,
@@ -560,7 +560,7 @@
       "jalisco-036",
       "jalisco-037"
     ],
-    "context": "Speed limits and speed-related rules"
+    "context": "Top speed allowed in a zone"
   },
   {
     "term_es": "visibilidad",
@@ -571,17 +571,17 @@
       "jalisco-005",
       "jalisco-009"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Window tint that blocks visibility"
   },
   {
     "term_es": "abanicando las manos",
-    "term_en": "fanning/waving the hands",
+    "term_en": "waving the hands",
     "category": "officer-signals",
     "frequency": 1,
     "question_ids": [
       "jalisco-027"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Officer hand signals"
   },
   {
     "term_es": "accidente",
@@ -591,7 +591,7 @@
     "question_ids": [
       "jalisco-002"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Crashes and their consequences"
   },
   {
     "term_es": "aceite",
@@ -601,57 +601,57 @@
     "question_ids": [
       "jalisco-075"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Pre-drive vehicle checks"
   },
   {
     "term_es": "acelerar paulatinamente",
-    "term_en": "to accelerate gradually",
+    "term_en": "speed up gradually",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-086"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Taking a curve safely"
   },
   {
-    "term_es": "banqueta (acera)",
+    "term_es": "acera",
     "term_en": "sidewalk",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-051"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Yellow-painted curbs"
   },
   {
     "term_es": "acotamiento",
-    "term_en": "road shoulder",
+    "term_en": "shoulder",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-061"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Solid lines at the edge of the road"
   },
   {
     "term_es": "aditamentos",
-    "term_en": "accessories/devices",
+    "term_en": "accessories / devices",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-016"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Hands-free phone devices"
   },
   {
-    "term_es": "agente de vialidad y transito",
+    "term_es": "agente de vialidad y tránsito",
     "term_en": "traffic officer",
     "category": "officer-signals",
     "frequency": 1,
     "question_ids": [
       "jalisco-050"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Officer whistle signals"
   },
   {
     "term_es": "agentes viales",
@@ -661,7 +661,7 @@
     "question_ids": [
       "jalisco-097"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Following officers' instructions"
   },
   {
     "term_es": "agresivo",
@@ -671,7 +671,7 @@
     "question_ids": [
       "jalisco-083"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Types of dangerous drivers"
   },
   {
     "term_es": "agua corriente",
@@ -681,27 +681,27 @@
     "question_ids": [
       "jalisco-099"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Cleaning a dirty windshield"
   },
   {
     "term_es": "ajustar",
-    "term_en": "to adjust",
+    "term_en": "adjust",
     "category": "vehicle-parts",
     "frequency": 1,
     "question_ids": [
       "jalisco-100"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Adjusting your mirrors"
   },
   {
     "term_es": "alejarse",
-    "term_en": "to distance yourself",
+    "term_en": "move away",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-089"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Dealing with an aggressive driver"
   },
   {
     "term_es": "alternador",
@@ -711,7 +711,7 @@
     "question_ids": [
       "jalisco-062"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "The part that charges the battery"
   },
   {
     "term_es": "alto general",
@@ -721,37 +721,37 @@
     "question_ids": [
       "jalisco-038"
     ],
-    "context": "Stop requirements and stop signs"
+    "context": "Officer signal stopping all traffic"
   },
   {
     "term_es": "altura libre restringida",
-    "term_en": "restricted clearance height",
+    "term_en": "height limit",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-058"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "anchura libre",
-    "term_en": "free width / clearance",
+    "term_en": "clear width",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-072"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "anchura restringida",
-    "term_en": "restricted width",
+    "term_en": "width limit",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-065"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "antebrazo",
@@ -761,27 +761,27 @@
     "question_ids": [
       "jalisco-031"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Arm signals for turning"
   },
   {
-    "term_es": "arresto inconmutable",
-    "term_en": "unconvertible arrest",
+    "term_es": "arresto administrativo inconmutable",
+    "term_en": "non-commutable detention",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-003"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Penalty for a first drunk-driving offense"
   },
   {
     "term_es": "arteria doble",
-    "term_en": "double-lane road",
+    "term_en": "two-way road",
     "category": "officer-signals",
     "frequency": 1,
     "question_ids": [
       "jalisco-027"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Officer signals at an intersection"
   },
   {
     "term_es": "arteria transversal",
@@ -791,37 +791,37 @@
     "question_ids": [
       "jalisco-044"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Traffic coming from the cross street"
   },
   {
     "term_es": "arterias de la ciudad",
-    "term_en": "city arterial roads",
+    "term_en": "city streets",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-037"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Default speed limit on city streets"
   },
   {
-    "term_es": "aseguramiento de vehiculos",
-    "term_en": "vehicle impoundment",
+    "term_es": "aseguramiento de vehículos",
+    "term_en": "vehicle seizure",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-041"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "When vehicles are sent to the impound lot"
   },
   {
     "term_es": "asiento de seguridad",
-    "term_en": "car seat/safety seat",
+    "term_en": "car seat",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-017"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Carrying young children safely"
   },
   {
     "term_es": "asientos delanteros",
@@ -831,7 +831,7 @@
     "question_ids": [
       "jalisco-017"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Where young children may ride"
   },
   {
     "term_es": "asientos traseros",
@@ -841,17 +841,17 @@
     "question_ids": [
       "jalisco-017"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Where young children may ride"
   },
   {
-    "term_es": "audifonos",
+    "term_es": "audífonos",
     "term_en": "earphones / headphones",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-103"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Wearing earphones while driving"
   },
   {
     "term_es": "avenida",
@@ -861,7 +861,7 @@
     "question_ids": [
       "jalisco-048"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Main roads with right of way"
   },
   {
     "term_es": "bajo ninguna circunstancia",
@@ -871,7 +871,7 @@
     "question_ids": [
       "jalisco-030"
     ],
-    "context": "Parking rules and regulations"
+    "context": "Parking near intersections"
   },
   {
     "term_es": "banda floja",
@@ -881,7 +881,7 @@
     "question_ids": [
       "jalisco-063"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Causes of engine overheating"
   },
   {
     "term_es": "bandas",
@@ -891,17 +891,17 @@
     "question_ids": [
       "jalisco-096"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Routine vehicle checks"
   },
   {
-    "term_es": "bateria",
+    "term_es": "batería",
     "term_en": "battery",
     "category": "vehicle-parts",
     "frequency": 1,
     "question_ids": [
       "jalisco-062"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "The part that charges the battery"
   },
   {
     "term_es": "bobina",
@@ -911,7 +911,7 @@
     "question_ids": [
       "jalisco-062"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Engine parts"
   },
   {
     "term_es": "bomberos",
@@ -921,17 +921,17 @@
     "question_ids": [
       "jalisco-087"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "What to do if your car catches fire"
   },
   {
     "term_es": "borde del camino",
-    "term_en": "road shoulder",
+    "term_en": "edge of the road",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-077"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Steering to the edge after a blowout"
   },
   {
     "term_es": "brazo",
@@ -941,7 +941,7 @@
     "question_ids": [
       "jalisco-031"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Arm signals for turning"
   },
   {
     "term_es": "brazos hacia abajo",
@@ -951,7 +951,7 @@
     "question_ids": [
       "jalisco-020"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Officer hand signals"
   },
   {
     "term_es": "cables para pasar corriente",
@@ -961,7 +961,7 @@
     "question_ids": [
       "jalisco-066"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Basic tools to carry in your car"
   },
   {
     "term_es": "calle de un solo sentido",
@@ -971,27 +971,27 @@
     "question_ids": [
       "jalisco-039"
     ],
-    "context": "Parking rules and regulations"
+    "context": "Parking on one-way streets"
   },
   {
     "term_es": "calzada",
-    "term_en": "causeway / boulevard",
+    "term_en": "boulevard",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-048"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Main roads with right of way"
   },
   {
     "term_es": "cambiar de carril",
-    "term_en": "to change lanes",
+    "term_en": "change lanes",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-081"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Letting a tailgater pass"
   },
   {
     "term_es": "camino",
@@ -1001,27 +1001,27 @@
     "question_ids": [
       "jalisco-085"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Road conditions that affect driving"
   },
   {
     "term_es": "cansado",
-    "term_en": "tired / fatigued",
+    "term_en": "tired",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-084"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Driving while tired"
   },
   {
     "term_es": "capacidad de carga",
-    "term_en": "cargo capacity",
+    "term_en": "load capacity",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-021"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "License needed for cargo vehicles"
   },
   {
     "term_es": "casco",
@@ -1031,27 +1031,27 @@
     "question_ids": [
       "jalisco-034"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Who must get off a stopped motorcycle"
   },
   {
     "term_es": "ceda el paso",
-    "term_en": "yield / give way",
+    "term_en": "yield",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-070"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "ceder",
-    "term_en": "to yield",
+    "term_en": "yield / give way",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-089"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Dealing with an aggressive driver"
   },
   {
     "term_es": "centro escolar",
@@ -1061,87 +1061,87 @@
     "question_ids": [
       "jalisco-036"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Speed limit near schools"
   },
   {
     "term_es": "choque de costado",
-    "term_en": "side collision",
+    "term_en": "side-impact crash",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-078"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "The most dangerous type of crash"
   },
   {
     "term_es": "choque de frente",
-    "term_en": "head-on collision",
+    "term_en": "head-on crash",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-078"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "The most dangerous type of crash"
   },
   {
     "term_es": "choque por alcance",
-    "term_en": "rear-end collision",
+    "term_en": "rear-end crash",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-090"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Avoiding being hit from behind"
   },
   {
-    "term_es": "cinturon de seguridad",
-    "term_en": "seatbelt",
+    "term_es": "cinturón de seguridad",
+    "term_en": "seat belt",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-002"
     ],
-    "context": "Seatbelt requirements and safety"
+    "context": "Wearing seat belts"
   },
   {
-    "term_es": "circulacion",
-    "term_en": "circulation/traffic flow",
+    "term_es": "circulación",
+    "term_en": "traffic",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-007"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Purpose of the traffic law"
   },
   {
-    "term_es": "codigos",
+    "term_es": "códigos",
     "term_en": "emergency lights",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-025"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Emergency vehicles with lights on"
   },
   {
-    "term_es": "codigos y sirena",
-    "term_en": "lights and siren",
+    "term_es": "códigos y sirena",
+    "term_en": "emergency lights and siren",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-019"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Yielding to emergency vehicles"
   },
   {
     "term_es": "codo inverso",
-    "term_en": "reverse elbow curve",
+    "term_en": "sharp reverse curve",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-059"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "cofre / tapa del cofre",
@@ -1151,7 +1151,7 @@
     "question_ids": [
       "jalisco-079"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "What to do if the hood flies up"
   },
   {
     "term_es": "combustible",
@@ -1161,7 +1161,7 @@
     "question_ids": [
       "jalisco-075"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Pre-drive vehicle checks"
   },
   {
     "term_es": "competencia federal",
@@ -1171,7 +1171,7 @@
     "question_ids": [
       "jalisco-007"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Roads covered by the state law"
   },
   {
     "term_es": "condiciones adversas",
@@ -1181,17 +1181,17 @@
     "question_ids": [
       "jalisco-085"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Conditions that make driving harder"
   },
   {
     "term_es": "conducir de noche",
-    "term_en": "to drive at night",
+    "term_en": "drive at night",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-102"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Seeing pedestrians at night"
   },
   {
     "term_es": "conductor responsable",
@@ -1201,7 +1201,7 @@
     "question_ids": [
       "jalisco-097"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Duties of a responsible driver"
   },
   {
     "term_es": "congestionamiento vial",
@@ -1211,27 +1211,27 @@
     "question_ids": [
       "jalisco-091"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Behavior in heavy traffic"
   },
   {
     "term_es": "convenio",
-    "term_en": "agreement/settlement",
+    "term_en": "agreement / settlement",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-028"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Crashes with property damage only"
   },
   {
-    "term_es": "corralon",
+    "term_es": "corralón",
     "term_en": "impound lot",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-028"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Crashes with property damage only"
   },
   {
     "term_es": "corriente circulatoria",
@@ -1241,17 +1241,17 @@
     "question_ids": [
       "jalisco-039"
     ],
-    "context": "Parking rules and regulations"
+    "context": "Parking direction on one-way streets"
   },
   {
     "term_es": "cristales",
-    "term_en": "window glass/tinting",
+    "term_en": "windows",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-005"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Window tint rules"
   },
   {
     "term_es": "crucero / cruce",
@@ -1261,7 +1261,7 @@
     "question_ids": [
       "jalisco-101"
     ],
-    "context": "Intersection rules and procedures"
+    "context": "Approaching an intersection"
   },
   {
     "term_es": "curva inversa",
@@ -1271,37 +1271,37 @@
     "question_ids": [
       "jalisco-055"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
-    "term_es": "danos a terceros",
-    "term_en": "third-party damages / liability",
+    "term_es": "daños a terceros",
+    "term_en": "third-party damage",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-042"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Required liability insurance"
   },
   {
-    "term_es": "danos materiales",
-    "term_en": "property/material damage",
+    "term_es": "daños materiales",
+    "term_en": "property damage",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-028"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Crashes with property damage only"
   },
   {
     "term_es": "de espalda",
-    "term_en": "from the back",
+    "term_en": "with back turned",
     "category": "officer-signals",
     "frequency": 1,
     "question_ids": [
       "jalisco-020"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Officer position at an intersection"
   },
   {
     "term_es": "defensivo",
@@ -1311,37 +1311,37 @@
     "question_ids": [
       "jalisco-083"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Types of drivers"
   },
   {
     "term_es": "delito",
-    "term_en": "crime/criminal offense",
+    "term_en": "crime",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-014"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Drunk or drugged driving"
   },
   {
-    "term_es": "deposito",
-    "term_en": "impound lot / storage lot",
+    "term_es": "depósito",
+    "term_en": "impound lot",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-041"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Where seized vehicles are taken"
   },
   {
     "term_es": "descansar",
-    "term_en": "to rest",
+    "term_en": "rest",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-084"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Driving while tired"
   },
   {
     "term_es": "descuento",
@@ -1351,17 +1351,17 @@
     "question_ids": [
       "jalisco-004"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Discount for paying a fine early"
   },
   {
     "term_es": "desesperarse",
-    "term_en": "to get frustrated",
+    "term_en": "lose patience",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-091"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Behavior in heavy traffic"
   },
   {
     "term_es": "desgaste",
@@ -1371,67 +1371,67 @@
     "question_ids": [
       "jalisco-092"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Worn tires"
   },
   {
     "term_es": "desistimiento",
-    "term_en": "waiver/release",
+    "term_en": "waiver of claims",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-028"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Crashes with property damage only"
   },
   {
-    "term_es": "despejar la interseccion",
+    "term_es": "despejar la intersección",
     "term_en": "clear the intersection",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-045"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Meaning of the yellow light"
   },
   {
-    "term_es": "desviacion",
+    "term_es": "desviación",
     "term_en": "detour",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-060"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
-    "term_es": "detencion del vehiculo",
-    "term_en": "vehicle detention/impoundment",
+    "term_es": "detención del vehículo",
+    "term_en": "vehicle impoundment",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-008"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Penalty for speeding"
   },
   {
     "term_es": "detenerse",
-    "term_en": "to stop",
+    "term_en": "stop",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-082"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Crossing an uncontrolled intersection"
   },
   {
-    "term_es": "dias habiles",
+    "term_es": "días hábiles",
     "term_en": "business days",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-004"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Deadline for a fine discount"
   },
   {
     "term_es": "dibujo de las llantas",
@@ -1441,7 +1441,7 @@
     "question_ids": [
       "jalisco-092"
     ],
-    "context": "Tire safety, maintenance, and blowout procedures"
+    "context": "When tires are unsafe"
   },
   {
     "term_es": "direccionales",
@@ -1451,17 +1451,17 @@
     "question_ids": [
       "jalisco-081"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Signaling before a lane change"
   },
   {
     "term_es": "discapacitados",
-    "term_en": "disabled persons",
+    "term_en": "people with disabilities",
     "category": "parking-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-029"
     ],
-    "context": "Parking rules and regulations"
+    "context": "Reserved parking spaces"
   },
   {
     "term_es": "distancia de seguimiento",
@@ -1471,27 +1471,27 @@
     "question_ids": [
       "jalisco-088"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Keeping more distance on wet roads"
   },
   {
-    "term_es": "distancia maxima",
+    "term_es": "distancia máxima",
     "term_en": "maximum distance",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-010"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "How far you may back up"
   },
   {
     "term_es": "doble sentido",
-    "term_en": "two-way (street)",
+    "term_en": "two-way",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-033"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Turning left from a two-way street"
   },
   {
     "term_es": "documentos",
@@ -1501,47 +1501,47 @@
     "question_ids": [
       "jalisco-011"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Officer stops to check documents"
   },
   {
-    "term_es": "ejercicios fisicos",
+    "term_es": "ejercicios físicos",
     "term_en": "physical exercises",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-084"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Driving while tired"
   },
   {
-    "term_es": "en bateria",
-    "term_en": "angle parking",
+    "term_es": "en batería",
+    "term_en": "angle parked",
     "category": "parking-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-039"
     ],
-    "context": "Parking rules and regulations"
+    "context": "Parking on one-way streets"
   },
   {
-    "term_es": "en cordon",
-    "term_en": "parallel parking",
+    "term_es": "en cordón",
+    "term_en": "parallel parked",
     "category": "parking-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-039"
     ],
-    "context": "Parking rules and regulations"
+    "context": "Parking on one-way streets"
   },
   {
     "term_es": "en servicio",
-    "term_en": "on duty/in service",
+    "term_en": "on duty",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-025"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Emergency vehicles on a call"
   },
   {
     "term_es": "entronque",
@@ -1551,27 +1551,27 @@
     "question_ids": [
       "jalisco-071"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "entronque lateral",
-    "term_en": "road junction / lateral junction",
+    "term_en": "side road junction",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-059"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "escolares",
-    "term_en": "students/schoolchildren",
+    "term_en": "schoolchildren",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-024"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Stopping for school crossing guards"
   },
   {
     "term_es": "espejos",
@@ -1581,7 +1581,7 @@
     "question_ids": [
       "jalisco-075"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Pre-drive vehicle checks"
   },
   {
     "term_es": "estacionamiento prohibido",
@@ -1591,37 +1591,37 @@
     "question_ids": [
       "jalisco-051"
     ],
-    "context": "Parking rules and restrictions"
+    "context": "Yellow-painted curbs"
   },
   {
     "term_es": "estacionarse",
-    "term_en": "to park",
+    "term_en": "park",
     "category": "parking-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-030"
     ],
-    "context": "Parking rules and regulations"
+    "context": "Where parking is not allowed"
   },
   {
-    "term_es": "estrechamiento simetrico",
-    "term_en": "symmetric narrowing",
+    "term_es": "estrechamiento simétrico",
+    "term_en": "road narrows on both sides",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-058"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "estupefacientes",
-    "term_en": "narcotics/drugs",
+    "term_en": "narcotics",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-014"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Driving under the influence of drugs"
   },
   {
     "term_es": "extinguidor de incendios",
@@ -1631,27 +1631,27 @@
     "question_ids": [
       "jalisco-087"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "What to do if your car catches fire"
   },
   {
     "term_es": "extremo de la vialidad",
-    "term_en": "far edge of the road",
+    "term_en": "edge of the road",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-019"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Pulling over for emergency vehicles"
   },
   {
-    "term_es": "falla mecanica",
+    "term_es": "falla mecánica",
     "term_en": "mechanical failure",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-073"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "What to do if your car breaks down"
   },
   {
     "term_es": "falta administrativa",
@@ -1661,17 +1661,17 @@
     "question_ids": [
       "jalisco-014"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Drunk or drugged driving"
   },
   {
     "term_es": "falta de agua",
-    "term_en": "lack of water / low coolant",
+    "term_en": "low coolant / lack of water",
     "category": "vehicle-parts",
     "frequency": 1,
     "question_ids": [
       "jalisco-063"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Causes of engine overheating"
   },
   {
     "term_es": "faros delanteros",
@@ -1681,17 +1681,17 @@
     "question_ids": [
       "jalisco-062"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Vehicle electrical parts"
   },
   {
     "term_es": "frenar moderadamente",
-    "term_en": "to brake moderately",
+    "term_en": "brake moderately",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-090"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Stopping at a yellow light"
   },
   {
     "term_es": "freno de mano",
@@ -1701,37 +1701,37 @@
     "question_ids": [
       "jalisco-098"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Changing a flat tire safely"
   },
   {
-    "term_es": "gafete de identificacion",
-    "term_en": "identification badge",
+    "term_es": "gafete de identificación",
+    "term_en": "ID badge",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-034"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Who must get off a stopped motorcycle"
   },
   {
     "term_es": "guardar la calma",
-    "term_en": "to stay calm",
+    "term_en": "stay calm",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-089"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Dealing with an aggressive driver"
   },
   {
-    "term_es": "guarnicion",
+    "term_es": "guarnición",
     "term_en": "curb",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-051"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Yellow-painted curbs"
   },
   {
     "term_es": "holograma",
@@ -1741,37 +1741,37 @@
     "question_ids": [
       "jalisco-012"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Vehicle registration documents"
   },
   {
     "term_es": "horarios de entrada o salida",
-    "term_en": "arrival or dismissal hours",
+    "term_en": "arrival or dismissal times",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-036"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Speed limit near schools"
   },
   {
-    "term_es": "iluminacion",
+    "term_es": "iluminación",
     "term_en": "lighting",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-085"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Conditions that make driving harder"
   },
   {
-    "term_es": "iluminacion del sol",
-    "term_en": "sun glare / sunlight",
+    "term_es": "iluminación del sol",
+    "term_en": "sunlight / sun glare",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-095"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Traffic light hard to see in the sun"
   },
   {
     "term_es": "impacto por alcance",
@@ -1781,57 +1781,57 @@
     "question_ids": [
       "jalisco-045"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Meaning of the yellow light"
   },
   {
     "term_es": "incendiar",
-    "term_en": "to catch fire",
+    "term_en": "catch fire",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-087"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "What to do if your car catches fire"
   },
   {
-    "term_es": "incorporacion al transito",
-    "term_en": "traffic merge",
+    "term_es": "incorporación al tránsito",
+    "term_en": "merging traffic",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-053"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
-    "term_es": "interior del vehiculo",
+    "term_es": "interior del vehículo",
     "term_en": "vehicle interior",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-005"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Window tint rules"
   },
   {
     "term_es": "intermitentes",
-    "term_en": "turn signals",
+    "term_en": "hazard lights",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-076"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "What to do when being passed"
   },
   {
-    "term_es": "interrumpir la circulacion",
-    "term_en": "stop/interrupt traffic",
+    "term_es": "interrumpir la circulación",
+    "term_en": "pull over a vehicle",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-011"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Officer stops to check documents"
   },
   {
     "term_es": "intransferibles",
@@ -1841,17 +1841,17 @@
     "question_ids": [
       "jalisco-023"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Plates and registration card"
   },
   {
     "term_es": "lesionados",
-    "term_en": "injured persons",
+    "term_en": "injured people",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-041"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "When vehicles are seized after a crash"
   },
   {
     "term_es": "lesiones",
@@ -1861,57 +1861,57 @@
     "question_ids": [
       "jalisco-002"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Seat belts and injuries"
   },
   {
-    "term_es": "ley de transito",
-    "term_en": "transit law",
+    "term_es": "Ley de Tránsito",
+    "term_en": "Traffic Law",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-013"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "What the traffic law prohibits"
   },
   {
     "term_es": "licencia de chofer",
-    "term_en": "chofer/commercial license",
+    "term_en": "chauffeur (commercial) license",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-021"
     ],
-    "context": "License types, requirements, and penalties"
+    "context": "License needed for cargo and for-hire vehicles"
   },
   {
-    "term_es": "limite de velocidad",
+    "term_es": "límite de velocidad",
     "term_en": "speed limit",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-008"
     ],
-    "context": "Speed limits and speed-related rules"
+    "context": "Penalty for speeding"
   },
   {
-    "term_es": "linea continua",
-    "term_en": "solid / continuous line",
+    "term_es": "línea continua",
+    "term_en": "solid line",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-057"
     ],
-    "context": "Road markings and lane rules"
+    "context": "Solid and broken center lines"
   },
   {
-    "term_es": "linea discontinua",
-    "term_en": "dashed / broken line",
+    "term_es": "línea discontinua",
+    "term_en": "broken line",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-057"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Solid and broken center lines"
   },
   {
     "term_es": "llanta ponchada",
@@ -1921,17 +1921,17 @@
     "question_ids": [
       "jalisco-098"
     ],
-    "context": "Tire safety, maintenance, and blowout procedures"
+    "context": "Changing a flat tire safely"
   },
   {
     "term_es": "llanta revienta",
-    "term_en": "tire blowout",
+    "term_en": "tire blows out",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-077"
     ],
-    "context": "Tire safety, maintenance, and blowout procedures"
+    "context": "What to do in a blowout"
   },
   {
     "term_es": "llantas",
@@ -1941,17 +1941,17 @@
     "question_ids": [
       "jalisco-075"
     ],
-    "context": "Tire safety, maintenance, and blowout procedures"
+    "context": "Pre-drive vehicle checks"
   },
   {
     "term_es": "llave de cruz",
-    "term_en": "lug wrench / cross wrench",
+    "term_en": "lug wrench",
     "category": "vehicle-parts",
     "frequency": 1,
     "question_ids": [
       "jalisco-066"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Basic tools to carry in your car"
   },
   {
     "term_es": "luces de emergencia",
@@ -1961,27 +1961,27 @@
     "question_ids": [
       "jalisco-073"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "What to do if your car breaks down"
   },
   {
-    "term_es": "luz ambar",
-    "term_en": "amber / yellow light",
+    "term_es": "luz ámbar",
+    "term_en": "yellow light",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-090"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Stopping at a yellow light"
   },
   {
-    "term_es": "luz ambar / amarilla",
-    "term_en": "yellow / amber light",
+    "term_es": "luz ámbar / amarilla",
+    "term_en": "yellow light",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-045"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Meaning of the yellow light"
   },
   {
     "term_es": "luz roja",
@@ -1991,7 +1991,7 @@
     "question_ids": [
       "jalisco-018"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Stopping at a red light"
   },
   {
     "term_es": "luz roja intermitente",
@@ -2001,7 +2001,7 @@
     "question_ids": [
       "jalisco-044"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Flashing red traffic light"
   },
   {
     "term_es": "manejo defensivo",
@@ -2011,17 +2011,17 @@
     "question_ids": [
       "jalisco-094"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Definition of defensive driving"
   },
   {
-    "term_es": "manometro para llantas",
+    "term_es": "manómetro para llantas",
     "term_en": "tire pressure gauge",
     "category": "vehicle-parts",
     "frequency": 1,
     "question_ids": [
       "jalisco-066"
     ],
-    "context": "Tire safety, maintenance, and blowout procedures"
+    "context": "Basic tools to carry in your car"
   },
   {
     "term_es": "manos libres",
@@ -2031,7 +2031,7 @@
     "question_ids": [
       "jalisco-016"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Using a phone while driving"
   },
   {
     "term_es": "mantenimiento preventivo",
@@ -2041,37 +2041,37 @@
     "question_ids": [
       "jalisco-096"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Benefits of routine vehicle checks"
   },
   {
-    "term_es": "maquinaria agricola",
-    "term_en": "agricultural machinery",
+    "term_es": "maquinaria agrícola",
+    "term_en": "farm machinery",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-054"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "medida de seguridad",
-    "term_en": "security measure",
+    "term_en": "safety measure",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-001"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "When a vehicle is taken off the road"
   },
   {
-    "term_es": "menor de tres anos",
-    "term_en": "child under three years old",
+    "term_es": "menor de tres años",
+    "term_en": "child under three",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-017"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Carrying young children safely"
   },
   {
     "term_es": "metros",
@@ -2081,7 +2081,7 @@
     "question_ids": [
       "jalisco-030"
     ],
-    "context": "Parking rules and regulations"
+    "context": "Distances in parking and backing rules"
   },
   {
     "term_es": "niveles de fluidos",
@@ -2091,7 +2091,7 @@
     "question_ids": [
       "jalisco-096"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Benefits of routine vehicle checks"
   },
   {
     "term_es": "no parar",
@@ -2101,27 +2101,27 @@
     "question_ids": [
       "jalisco-067"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "normas de vialidad",
-    "term_en": "traffic rules / regulations",
+    "term_en": "traffic rules",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-094"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Definition of defensive driving"
   },
   {
-    "term_es": "odometro",
+    "term_es": "odómetro",
     "term_en": "odometer",
     "category": "vehicle-parts",
     "frequency": 1,
     "question_ids": [
       "jalisco-063"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Causes of engine overheating"
   },
   {
     "term_es": "ofensivo",
@@ -2131,7 +2131,7 @@
     "question_ids": [
       "jalisco-083"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Types of drivers"
   },
   {
     "term_es": "orilla del camino",
@@ -2141,17 +2141,17 @@
     "question_ids": [
       "jalisco-061"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Solid lines at the edge of the road"
   },
   {
     "term_es": "orillarse",
-    "term_en": "to pull over",
+    "term_en": "pull over",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-079"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "What to do if the hood flies up"
   },
   {
     "term_es": "parabrisas",
@@ -2161,7 +2161,7 @@
     "question_ids": [
       "jalisco-099"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Cleaning a dirty windshield"
   },
   {
     "term_es": "parabrisas estrellado",
@@ -2171,17 +2171,17 @@
     "question_ids": [
       "jalisco-009"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Traffic violations"
   },
   {
     "term_es": "pares viales",
-    "term_en": "paired one-way roads",
+    "term_en": "paired one-way streets",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-048"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Main roads with right of way"
   },
   {
     "term_es": "patrulla",
@@ -2191,57 +2191,57 @@
     "question_ids": [
       "jalisco-034"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Being pulled over by an officer"
   },
   {
     "term_es": "patrulla escolar",
-    "term_en": "school patrol",
+    "term_en": "school crossing guard",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-024"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Stopping for school crossing guards"
   },
   {
     "term_es": "peligro",
-    "term_en": "danger / hazard",
+    "term_en": "danger",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-047"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "How warning signs differ from regulatory signs"
   },
   {
     "term_es": "permiso para circular",
-    "term_en": "circulation permit",
+    "term_en": "vehicle permit",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-012"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Driving an unregistered vehicle"
   },
   {
     "term_es": "permitir el paso",
-    "term_en": "yield/allow to pass",
+    "term_en": "let through",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-019"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Yielding to emergency vehicles"
   },
   {
     "term_es": "peso restringido",
-    "term_en": "weight restriction",
+    "term_en": "weight limit",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-058"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "pick up",
@@ -2251,7 +2251,7 @@
     "question_ids": [
       "jalisco-006"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Passengers allowed in a pickup"
   },
   {
     "term_es": "pintadas de color amarillo",
@@ -2261,77 +2261,77 @@
     "question_ids": [
       "jalisco-051"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Yellow-painted curbs"
   },
   {
     "term_es": "piso mojado",
-    "term_en": "wet road surface",
+    "term_en": "wet pavement",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-088"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Driving on wet roads"
   },
   {
     "term_es": "placas ocultas",
-    "term_en": "hidden plates",
+    "term_en": "hidden license plates",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-015"
     ],
-    "context": "License plates and vehicle registration"
+    "context": "Traffic violations"
   },
   {
     "term_es": "placas sobrepuestas",
-    "term_en": "overlapping/fraudulent plates",
+    "term_en": "overlaid (fake) plates",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-001"
     ],
-    "context": "License plates and vehicle registration"
+    "context": "When a vehicle is taken off the road"
   },
   {
-    "term_es": "poliza de seguro",
+    "term_es": "póliza de seguro",
     "term_en": "insurance policy",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-042"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Required liability insurance"
   },
   {
     "term_es": "por alcance",
-    "term_en": "rear-end collision",
+    "term_en": "rear-end",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-078"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "The most dangerous type of crash"
   },
   {
-    "term_es": "posicion lateral / de costado",
-    "term_en": "sideways / lateral position",
+    "term_es": "posición lateral / de costado",
+    "term_en": "sideways position",
     "category": "officer-signals",
     "frequency": 1,
     "question_ids": [
       "jalisco-038"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Officer position at an intersection"
   },
   {
-    "term_es": "posicion preventiva",
-    "term_en": "cautionary/preventive position",
+    "term_es": "posición preventiva",
+    "term_en": "warning position",
     "category": "officer-signals",
     "frequency": 1,
     "question_ids": [
       "jalisco-027"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Officer position at an intersection"
   },
   {
     "term_es": "precauciones",
@@ -2341,37 +2341,37 @@
     "question_ids": [
       "jalisco-102"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Seeing pedestrians at night"
   },
   {
     "term_es": "presionar con luces o claxon",
-    "term_en": "to pressure with lights or horn",
+    "term_en": "pressure with lights or horn",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-081"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Dealing with a tailgater"
   },
   {
     "term_es": "prevenir accidentes",
-    "term_en": "to prevent accidents",
+    "term_en": "prevent accidents",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-094"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Definition of defensive driving"
   },
   {
-    "term_es": "primera ocasion",
+    "term_es": "primera ocasión",
     "term_en": "first offense",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-003"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Penalty for a first drunk-driving offense"
   },
   {
     "term_es": "profundidad",
@@ -2381,7 +2381,7 @@
     "question_ids": [
       "jalisco-092"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Minimum tire tread depth"
   },
   {
     "term_es": "prohibiciones",
@@ -2391,37 +2391,37 @@
     "question_ids": [
       "jalisco-047"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "What regulatory signs do"
   },
   {
     "term_es": "prohibida la vuelta",
-    "term_en": "turn prohibited",
+    "term_en": "no turn",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-069"
     ],
-    "context": "Turn rules including turns on red"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "prohibido circular",
-    "term_en": "prohibited from driving",
+    "term_en": "no traffic allowed",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-054"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "prohibido el retorno",
-    "term_en": "U-turn prohibited",
+    "term_en": "no U-turn",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-069"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "prohibido estacionarse",
@@ -2431,7 +2431,7 @@
     "question_ids": [
       "jalisco-064"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "puente",
@@ -2441,7 +2441,7 @@
     "question_ids": [
       "jalisco-053"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "puente angosto",
@@ -2451,17 +2451,17 @@
     "question_ids": [
       "jalisco-060"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "reglamento",
-    "term_en": "regulations",
+    "term_en": "the regulations",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-007"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Purpose of the traffic law and its regulations"
   },
   {
     "term_es": "reservado",
@@ -2471,17 +2471,17 @@
     "question_ids": [
       "jalisco-029"
     ],
-    "context": "Parking rules and regulations"
+    "context": "Reserved parking spaces"
   },
   {
-    "term_es": "retirar de la circulacion",
-    "term_en": "remove from circulation",
+    "term_es": "retirar de la circulación",
+    "term_en": "take off the road",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-001"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "When a vehicle is taken off the road"
   },
   {
     "term_es": "retorno",
@@ -2491,7 +2491,7 @@
     "question_ids": [
       "jalisco-069"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "reversa",
@@ -2501,17 +2501,17 @@
     "question_ids": [
       "jalisco-010"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "How far you may back up"
   },
   {
-    "term_es": "salario minimo",
+    "term_es": "salario mínimo",
     "term_en": "minimum wage",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-042"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Required liability insurance amount"
   },
   {
     "term_es": "salida",
@@ -2521,17 +2521,17 @@
     "question_ids": [
       "jalisco-071"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
-    "term_es": "sancion",
-    "term_en": "sanction/penalty",
+    "term_es": "sanción",
+    "term_en": "penalty",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-003"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Penalty for a first drunk-driving offense"
   },
   {
     "term_es": "segundos",
@@ -2541,7 +2541,7 @@
     "question_ids": [
       "jalisco-074"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "How often to check your mirrors"
   },
   {
     "term_es": "seguridad",
@@ -2551,7 +2551,7 @@
     "question_ids": [
       "jalisco-100"
     ],
-    "context": "Seatbelt requirements and safety"
+    "context": "Adjusting mirrors for safety"
   },
   {
     "term_es": "seguridad vial",
@@ -2561,117 +2561,117 @@
     "question_ids": [
       "jalisco-083"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Types of dangerous drivers"
   },
   {
-    "term_es": "semaforo obstruido",
-    "term_en": "obstructed traffic light",
+    "term_es": "semáforo obstruido",
+    "term_en": "blocked traffic light",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-101"
     ],
-    "context": "Traffic signals and signal-related questions"
+    "context": "Traffic light hidden by objects"
   },
   {
-    "term_es": "semaforo preventivo (amarillo)",
-    "term_en": "yellow / caution light",
+    "term_es": "luz preventiva",
+    "term_en": "yellow light",
     "category": "pedestrian-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-080"
     ],
-    "context": "Traffic signals and signal-related questions"
+    "context": "Stopping before the crosswalk"
   },
   {
-    "term_es": "senal",
+    "term_es": "señal",
     "term_en": "sign",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-071"
     ],
-    "context": "Road signs and their meanings"
+    "context": "What a sign means"
   },
   {
-    "term_es": "senal humana",
+    "term_es": "señal humana",
     "term_en": "hand signal",
     "category": "officer-signals",
     "frequency": 1,
     "question_ids": [
       "jalisco-049"
     ],
-    "context": "Road signs and their meanings"
+    "context": "Driver hand signals"
   },
   {
-    "term_es": "senal preventiva",
+    "term_es": "señal preventiva",
     "term_en": "warning sign",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-068"
     ],
-    "context": "Road signs and their meanings"
+    "context": "Identifying a warning sign"
   },
   {
-    "term_es": "senal restrictiva",
-    "term_en": "restrictive / regulatory sign",
+    "term_es": "señal restrictiva",
+    "term_en": "regulatory sign",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-064"
     ],
-    "context": "Road signs and their meanings"
+    "context": "Identifying a regulatory sign"
   },
   {
-    "term_es": "senalamiento humano",
+    "term_es": "señalamiento humano",
     "term_en": "hand signal",
     "category": "officer-signals",
     "frequency": 1,
     "question_ids": [
       "jalisco-031"
     ],
-    "context": "Road signs and their meanings"
+    "context": "Arm signals for turning"
   },
   {
-    "term_es": "senales de transito",
+    "term_es": "señales de tránsito",
     "term_en": "traffic signs",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-097"
     ],
-    "context": "Road signs and their meanings"
+    "context": "Duties of a responsible driver"
   },
   {
-    "term_es": "senales informativas",
+    "term_es": "señales informativas",
     "term_en": "informational signs",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-040"
     ],
-    "context": "Road signs and their meanings"
+    "context": "Sign categories by color"
   },
   {
-    "term_es": "sentido de circulacion",
-    "term_en": "direction of travel",
+    "term_es": "sentido de circulación",
+    "term_en": "direction of traffic",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-052"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Lines dividing opposing traffic"
   },
   {
-    "term_es": "servicio publico",
-    "term_en": "public service",
+    "term_es": "servicio público",
+    "term_en": "for-hire / public service",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-021"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "License needed for for-hire vehicles"
   },
   {
     "term_es": "silbatazo",
@@ -2681,7 +2681,7 @@
     "question_ids": [
       "jalisco-050"
     ],
-    "context": "Traffic officer signals and authority"
+    "context": "Officer whistle signals"
   },
   {
     "term_es": "sirenas",
@@ -2691,27 +2691,27 @@
     "question_ids": [
       "jalisco-035"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Equipment reserved for emergency vehicles"
   },
   {
     "term_es": "sujetar con firmeza",
-    "term_en": "to grip firmly",
+    "term_en": "grip firmly",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-093"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Tire leaving the pavement"
   },
   {
-    "term_es": "telefonia celular",
+    "term_es": "telefonía celular",
     "term_en": "cell phone",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-016"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Using a phone while driving"
   },
   {
     "term_es": "tercer grado de ebriedad",
@@ -2721,27 +2721,27 @@
     "question_ids": [
       "jalisco-003"
     ],
-    "context": "DUI laws and penalties"
+    "context": "Penalty for a first drunk-driving offense"
   },
   {
     "term_es": "torretas",
-    "term_en": "light bars/emergency lights",
+    "term_en": "light bars",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-035"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Equipment reserved for emergency vehicles"
   },
   {
     "term_es": "total o parcialmente",
-    "term_en": "totally or partially",
+    "term_en": "fully or partially",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-015"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Hidden license plates"
   },
   {
     "term_es": "tractor",
@@ -2751,67 +2751,67 @@
     "question_ids": [
       "jalisco-054"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Sign name on a road sign question"
   },
   {
-    "term_es": "trafico",
+    "term_es": "tráfico",
     "term_en": "traffic",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-085"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Conditions that make driving harder"
   },
   {
-    "term_es": "tramites",
-    "term_en": "paperwork/procedures",
+    "term_es": "trámites",
+    "term_en": "paperwork",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-012"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Driving an unregistered vehicle"
   },
   {
     "term_es": "transportar",
-    "term_en": "to transport/carry passengers",
+    "term_en": "carry",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-006"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Passengers allowed in a vehicle"
   },
   {
     "term_es": "transporte de carga",
-    "term_en": "cargo transport",
+    "term_en": "freight transport",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-021"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "License needed for cargo vehicles"
   },
   {
-    "term_es": "transporte publico",
+    "term_es": "transporte público",
     "term_en": "public transportation",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-042"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Required liability insurance"
   },
   {
-    "term_es": "triangulo invertido",
+    "term_es": "triángulo invertido",
     "term_en": "inverted triangle",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-070"
     ],
-    "context": "Road signs and pavement markings"
+    "context": "Shape of the yield sign"
   },
   {
     "term_es": "tuercas",
@@ -2821,7 +2821,7 @@
     "question_ids": [
       "jalisco-098"
     ],
-    "context": "Vehicle components and maintenance"
+    "context": "Changing a flat tire safely"
   },
   {
     "term_es": "un solo sentido",
@@ -2831,97 +2831,97 @@
     "question_ids": [
       "jalisco-022"
     ],
-    "context": "Right-of-way and intersection terminology"
+    "context": "Turning left on red"
   },
   {
-    "term_es": "usuarios de la via",
+    "term_es": "usuarios de la vía",
     "term_en": "road users",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-103"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Wearing earphones while driving"
   },
   {
-    "term_es": "vehiculo de emergencia",
+    "term_es": "vehículo de emergencia",
     "term_en": "emergency vehicle",
     "category": "right-of-way",
     "frequency": 1,
     "question_ids": [
       "jalisco-019"
     ],
-    "context": "Emergency vehicle right-of-way"
+    "context": "Yielding to emergency vehicles"
   },
   {
     "term_es": "velocidad permitida",
-    "term_en": "permitted speed",
+    "term_en": "speed limit",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-001"
     ],
-    "context": "Speed limits and speed-related rules"
+    "context": "When a vehicle is taken off the road"
   },
   {
     "term_es": "ventanilla",
-    "term_en": "side window",
+    "term_en": "car window",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-079"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "What to do if the hood flies up"
   },
   {
     "term_es": "verificar",
-    "term_en": "to verify/check",
+    "term_en": "check",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-011"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Officer stops to check documents"
   },
   {
-    "term_es": "via publica",
+    "term_es": "vía pública",
     "term_en": "public road",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-103"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Wearing earphones while driving"
   },
   {
-    "term_es": "vias alternas",
+    "term_es": "vías alternas",
     "term_en": "alternate routes",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-091"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Behavior in heavy traffic"
   },
   {
-    "term_es": "vias de igual importancia",
+    "term_es": "vías de igual importancia",
     "term_en": "roads of equal importance",
     "category": "driving-technique",
     "frequency": 1,
     "question_ids": [
       "jalisco-082"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Crossing an uncontrolled intersection"
   },
   {
-    "term_es": "vias publicas",
+    "term_es": "vías públicas",
     "term_en": "public roads",
     "category": "law-terms",
     "frequency": 1,
     "question_ids": [
       "jalisco-007"
     ],
-    "context": "Legal and regulatory driving terminology"
+    "context": "Purpose of the traffic law"
   },
   {
     "term_es": "volante",
@@ -2931,27 +2931,27 @@
     "question_ids": [
       "jalisco-077"
     ],
-    "context": "Steering technique and control"
+    "context": "Gripping the wheel in a blowout"
   },
   {
     "term_es": "vuelta continua",
-    "term_en": "continuous turn / free turn",
+    "term_en": "continuous turn",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-055"
     ],
-    "context": "Turn rules including turns on red"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "vuelta continua a la derecha",
-    "term_en": "continuous right turn / free right on red",
+    "term_en": "continuous right turn",
     "category": "signs-markings",
     "frequency": 1,
     "question_ids": [
       "jalisco-059"
     ],
-    "context": "Turn rules including turns on red"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "zona de estacionamiento",
@@ -2961,7 +2961,7 @@
     "question_ids": [
       "jalisco-064"
     ],
-    "context": "Parking rules and restrictions"
+    "context": "Sign name on a road sign question"
   },
   {
     "term_es": "zona peatonal",
@@ -2971,7 +2971,7 @@
     "question_ids": [
       "jalisco-080"
     ],
-    "context": "Pedestrian safety and right-of-way"
+    "context": "Not stopping in the crosswalk"
   },
   {
     "term_es": "zonas urbanas",
@@ -2981,6 +2981,6 @@
     "question_ids": [
       "jalisco-102"
     ],
-    "context": "Defensive and safe driving techniques"
+    "context": "Seeing pedestrians at night"
   }
 ]

@@ -20,6 +20,8 @@ export interface Question {
   category: QuestionCategory;
   difficulty: "easy" | "medium" | "hard";
   question_original: string;
+  /** question_original in sentence case for reading (same words). */
+  question_es?: string;
   question_translated: string;
   question_official_en: string;
   options: QuestionOption[];
@@ -95,6 +97,9 @@ export interface ExamFormat {
   answer_format: string;
   options_per_question: number;
   negative_scoring: boolean;
+  /** False when the format is commonly reported but not officially published. */
+  format_verified?: boolean;
+  format_note?: string;
 }
 
 export interface LicenseType {
@@ -129,9 +134,9 @@ export interface RegionMeta {
   practical_test_notes: string;
   license_types: LicenseType[];
   retake_policy: {
-    wait_period_days: number;
+    wait_period_days: number | null;
     max_attempts: number | null;
-    fee_per_retake: boolean;
+    fee_per_retake: boolean | null;
   };
   costs: {
     currency: string;
@@ -140,6 +145,7 @@ export interface RegionMeta {
     notes: string;
   };
   required_documents: string[];
+  sources?: Array<{ label: string; url: string; checked: string }>;
   official_source_url: string;
   appointment_url: string;
   last_content_update: string;

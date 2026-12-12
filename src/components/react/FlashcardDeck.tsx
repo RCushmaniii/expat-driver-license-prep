@@ -1,22 +1,22 @@
 import { useState, useEffect, useCallback } from "react";
-import type { Question, DisplayMode, SRCard, SRRating } from "@lib/types";
+import type { Question, SRCard, SRRating } from "@lib/types";
+import { useDisplayMode } from "@lib/use-display-mode";
 import { loadQuestions } from "@lib/question-bank";
 import { createCard, reviewCard, isDue, sortByPriority } from "@lib/spaced-repetition";
 import { getAllSRCards, saveSRCard } from "@lib/progress-store";
-import { usePronounce } from "@lib/use-pronounce";
 import SpeakerButton from "./SpeakerButton";
 import BilingualToggle from "./BilingualToggle";
+import VoiceSettings from "./VoiceSettings";
 
 type DeckState = "loading" | "studying" | "session-complete" | "all-done";
 
 export default function FlashcardDeck() {
-  const { speak, isSpeaking, isSupported } = usePronounce();
   const [questions, setQuestions] = useState<Question[]>([]);
   const [deckState, setDeckState] = useState<DeckState>("loading");
   const [dueCards, setDueCards] = useState<SRCard[]>([]);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [displayMode, setDisplayMode] = useState<DisplayMode>("english");
+  const [displayMode, setDisplayMode] = useDisplayMode("english");
   const [sessionStats, setSessionStats] = useState({
     reviewed: 0,
     gotIt: 0,
@@ -143,11 +143,14 @@ export default function FlashcardDeck() {
   return (
     <div className="max-w-4xl mx-auto">
       {/* Session progress */}
-      <div className="flex items-center justify-between mb-4 text-sm text-text-muted">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 text-sm text-text-muted">
         <span>
           Card {currentCardIndex + 1} of {dueCards.length} due
         </span>
-        <BilingualToggle mode={displayMode} onChange={setDisplayMode} />
+        <div className="flex flex-wrap items-center gap-2">
+          <VoiceSettings />
+          <BilingualToggle mode={displayMode} onChange={setDisplayMode} />
+        </div>
       </div>
 
       {/* Flashcard */}
@@ -180,8 +183,8 @@ export default function FlashcardDeck() {
               </div>
             )}
             <p className="bilingual-spanish text-lg leading-relaxed mb-3 inline-flex items-start gap-2 justify-center text-center">
-              <span>{currentQuestion.question_original}</span>
-              <SpeakerButton text={currentQuestion.question_original} speak={speak} isSpeaking={isSpeaking} isSupported={isSupported} size="md" />
+              <span lang="es">{currentQuestion.question_es || currentQuestion.question_original}</span>
+              <SpeakerButton text={currentQuestion.question_es || currentQuestion.question_original} size="md" />
             </p>
             {displayMode !== "spanish" && (
               <p className={displayMode === "official" ? "bilingual-official" : "bilingual-english text-base"}>
@@ -199,7 +202,7 @@ export default function FlashcardDeck() {
                     <span className="bilingual-spanish text-sm">
                       {opt.text_original}
                     </span>
-                    <SpeakerButton text={opt.text_original} speak={speak} isSpeaking={isSpeaking} isSupported={isSupported} size="sm" />
+                    <SpeakerButton text={opt.text_original} size="sm" />
                   </span>
                   {displayMode !== "spanish" && (
                     <p className={`mt-1 ml-6 text-sm ${displayMode === "official" ? "bilingual-official" : "bilingual-english"}`}>
@@ -246,7 +249,7 @@ export default function FlashcardDeck() {
                     <span className="bilingual-spanish text-sm">
                       {opt.text_original}
                     </span>
-                    <SpeakerButton text={opt.text_original} speak={speak} isSpeaking={isSpeaking} isSupported={isSupported} size="sm" />
+                    <SpeakerButton text={opt.text_original} size="sm" />
                   </span>
                   {displayMode !== "spanish" && (
                     <p className={`mt-1 ml-6 text-sm ${displayMode === "official" ? "bilingual-official" : "bilingual-english"}`}>
