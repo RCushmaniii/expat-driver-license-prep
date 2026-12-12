@@ -1,46 +1,38 @@
 ---
+import Flag from "./Flag.astro";
 import Icon from "./Icon.astro";
 
 interface Props {
-  flagIcon: string;
+  flag: "mx" | "cr";
   country: string;
   region: string;
   href: string;
   questionCount: number;
-  active?: boolean;
+  highlights: string[];
 }
 
-const { flagIcon, country, region, href, questionCount, active = true } = Astro.props;
+const { flag, country, region, href, questionCount, highlights } = Astro.props;
 ---
 
-{active ? (
-  <a
-    href={href}
-    class="card flex items-center gap-4 hover:border-navy hover:shadow-md transition-all group"
-  >
-    <div class="w-10 h-10 rounded-lg bg-navy/5 flex items-center justify-center shrink-0">
-      <Icon name={flagIcon} size="w-5 h-5" class="text-navy" />
+<a
+  href={href}
+  class="group block overflow-hidden rounded-lg border border-border bg-surface-white shadow-sm transition-all duration-200 hover:border-navy hover:shadow-md hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+>
+  <div class="flex items-center gap-4 p-6">
+    <Flag country={flag} class="w-12 h-8" />
+    <div class="flex-1 min-w-0">
+      <p class="text-xs font-semibold uppercase tracking-wide text-success">Available now</p>
+      <h3 class="text-xl font-bold text-navy">{region}, {country}</h3>
+      <p class="text-sm text-text-secondary mt-0.5">{questionCount} official exam questions</p>
     </div>
-    <div class="flex-1">
-      <h3 class="font-semibold text-navy group-hover:text-navy-light transition-colors">
-        {country} — {region}
-      </h3>
-      <p class="text-sm text-text-secondary mt-1">
-        {questionCount} questions · Written exam + Simulator
-      </p>
-    </div>
-    <Icon name="chevron-right" size="w-5 h-5" class="text-text-muted group-hover:text-navy transition-colors" />
-  </a>
-) : (
-  <div class="card flex items-center gap-4 opacity-50 cursor-default">
-    <div class="w-10 h-10 rounded-lg bg-border/50 flex items-center justify-center shrink-0">
-      <Icon name={flagIcon} size="w-5 h-5" class="text-text-muted" />
-    </div>
-    <div class="flex-1">
-      <h3 class="font-semibold text-text-secondary">
-        {country} — {region}
-      </h3>
-      <p class="text-sm text-text-muted mt-1">Coming soon</p>
-    </div>
+    <Icon name="chevron-right" size="w-6 h-6" class="hidden sm:block text-text-muted group-hover:text-navy group-hover:translate-x-0.5 transition-all" />
   </div>
-)}
+  <div class="border-t border-border bg-surface px-6 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
+    <ul class="flex flex-wrap gap-2" aria-label="Included">
+      {highlights.map((h) => (
+        <li class="text-xs font-medium text-navy bg-navy/5 rounded-full px-3 py-1">{h}</li>
+      ))}
+    </ul>
+    <span class="btn-primary text-sm px-5 py-2 shrink-0 group-hover:bg-navy-light">Start studying</span>
+  </div>
+</a>

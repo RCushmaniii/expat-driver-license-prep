@@ -4,6 +4,7 @@ import type {
   ExamAttempt,
   VocabProgress,
 } from "./types";
+import { requestPersistentStorageQuietly } from "./persist-storage";
 
 const STORAGE_KEY = "expatdrive_progress";
 
@@ -51,6 +52,7 @@ function read(): StudyProgress {
 function write(data: StudyProgress): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    requestPersistentStorageQuietly();
   } catch {
     // Storage full or unavailable — fail silently
   }

@@ -1090,7 +1090,7 @@
       }
     ],
     "explanation_en": "Yes: you must obey a red light at any hour, even when no one else is around. There is no nighttime exception for red lights, and the Traffic Law grants no such benefit. The question tests whether you would talk yourself into breaking the law when it seems harmless.",
-    "explanation_es": "Sí: debe respetar la luz roja a cualquier hora, aunque no haya nadie más alrededor. No existe una excepción nocturna para las luces rojas, y la Ley de Vialidad no otorga ese beneficio. La pregunta evalúa si usted se justificaría para romper la ley cuando parece inofensivo.",
+    "explanation_es": "Sí: debe respetar la luz roja a cualquier hora, aunque no haya nadie más alrededor. No existe una excepción nocturna para las luces rojas, y la Ley de Vialidad no otorga ese beneficio. La pregunta evalúa si usted se convencería de violar la ley cuando hacerlo parece inofensivo.",
     "vocabulary": [
       {
         "es": "crucero",
@@ -4618,7 +4618,7 @@
       }
     ],
     "explanation_en": "When another vehicle is passing you, slow down. This lets the passing driver finish the maneuver quickly and safely. Speeding up keeps them in the oncoming lane longer and greatly raises the risk of a head-on collision.",
-    "explanation_es": "Cuando otro vehículo lo está rebasando, disminuya la velocidad. Así el conductor que rebasa puede terminar la maniobra de forma rápida y segura. Aumentar la velocidad lo obliga a permanecer más tiempo en el carril contrario y eleva mucho el riesgo de un choque de frente.",
+    "explanation_es": "Cuando otro vehículo lo está rebasando, disminuya la velocidad. Así el conductor que rebasa puede terminar la maniobra de forma rápida y segura. Aumentar la velocidad obliga al otro conductor a permanecer más tiempo en el carril contrario y eleva mucho el riesgo de un choque de frente.",
     "vocabulary": [
       {
         "es": "rebasando",
@@ -5766,7 +5766,7 @@
       }
     ],
     "explanation_en": "When sunlight makes your traffic light hard to read, slow down and watch the cross street's traffic and its light. If cross traffic is stopped, your light is most likely green, and you can cross with caution. Confirming your signal this way is far safer than guessing or speeding through.",
-    "explanation_es": "Cuando el sol no le permite ver bien el color de su semáforo, disminuya la velocidad y observe la circulación de la calle que va a cruzar y su semáforo. Si el tránsito de esa calle está detenido, lo más probable es que a usted le corresponda el siga, y puede cruzar con precaución. Confirmar su señal de esta manera es mucho más seguro que adivinar o pasar a toda velocidad.",
+    "explanation_es": "Cuando el sol no le permite ver bien el color de su semáforo, disminuya la velocidad y observe la circulación de la calle que va a cruzar y el semáforo de esa calle. Si el tránsito de esa calle está detenido, lo más probable es que a usted le corresponda el siga, y puede cruzar con precaución. Confirmar su señal de esta manera es mucho más seguro que adivinar o pasar a toda velocidad.",
     "vocabulary": [
       {
         "es": "crucero",

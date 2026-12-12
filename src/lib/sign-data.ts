@@ -67,7 +67,7 @@ export const signCategoryInfo: Record<
   },
   "officer-signals": {
     name: "Officer / Hand Signals",
-    nameEs: "Señales del Agente",
+    nameEs: "Señales del agente",
     description:
       "Hand and whistle signals used by traffic officers and drivers",
     color: "text-navy",
@@ -75,7 +75,7 @@ export const signCategoryInfo: Record<
   },
   "construction-warning": {
     name: "Construction / Work Zone",
-    nameEs: "Protección en Obras",
+    nameEs: "Protección en obras",
     description:
       "Orange diamond — road construction and maintenance zones ahead",
     color: "text-orange-600",

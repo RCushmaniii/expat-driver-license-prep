@@ -28,6 +28,12 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // Dev server only: pre-bundle these up front. Otherwise Vite discovers
+    // @sentry/astro late, re-bundles mid-page, and React islands fail to hydrate
+    // with "react-dom/client does not provide an export named createRoot".
+    optimizeDeps: {
+      include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "@sentry/astro"],
+    },
     // Inline the (public-by-design) Sentry DSN and deploy environment into the
     // client bundle at build time. The browser cannot read the non-public
     // SENTRY_DSN / VERCEL_ENV at runtime, so they are baked in here and

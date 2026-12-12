@@ -10,6 +10,7 @@
  * Kept separate from progress-store.ts so its schema (and the future Supabase
  * migration) is untouched.
  */
+import { requestPersistentStorageQuietly } from "./persist-storage";
 
 export type ExamMode = "practice" | "test-day" | "topic" | "mistakes";
 
@@ -48,6 +49,7 @@ function readJson<T>(key: string): T | null {
 function writeJson(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    requestPersistentStorageQuietly();
   } catch {
     /* storage full or blocked */
   }
