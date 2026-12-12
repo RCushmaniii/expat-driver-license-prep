@@ -15,57 +15,74 @@
     "time_limit_minutes": 30,
     "answer_format": "multiple_choice_abc",
     "options_per_question": 3,
-    "negative_scoring": false
+    "negative_scoring": false,
+    "format_verified": false,
+    "format_note": "SETRAN does not publish the number of questions, pass mark or time limit. 20 questions, 80% to pass and 30 minutes is the most commonly reported format, so the practice exam uses it. Reports range from 10 to 40 questions."
   },
   "exam_delivery": {
     "computer_based": true,
-    "paper_available": true,
-    "paper_language": "en",
+    "paper_available": false,
+    "paper_language": "es",
     "computer_language": "es",
-    "notes": "Computer exam is in Spanish. Paper English version available on request."
+    "notes": "The computer exam is in Spanish. Some applicants report being offered an English version in Guadalajara, but no official source confirms it and the Chapala office is reported as Spanish-only. Prepare to read the questions in Spanish."
   },
-  "english_available_at_exam": true,
-  "interpreter_allowed": true,
-  "interpreter_notes": "You may bring your own interpreter. Some offices also provide one if requested in advance.",
+  "english_available_at_exam": false,
+  "interpreter_allowed": false,
+  "interpreter_notes": "No official source says whether interpreters are allowed. Ask at your office when you book.",
   "practical_test_required": true,
   "practical_test_type": "simulator",
-  "practical_test_notes": "Jalisco introduced a driving simulator test in 2025. This replaces the previous on-road driving test at most locations.",
+  "practical_test_notes": "Jalisco opened its first driving simulator on 2 March 2023 (Módulo 10, Plaza Universidad, Zapopan) and a second at Plaza Guadalajara in October 2023. Offices marked \"Con simulador\" use it instead of the parking-lot driving test: you start at 100 points, lose points for errors, and need 60 to pass. Other offices still use a practical driving test.",
   "license_types": [
     {
       "type": "Automovilista",
       "description": "Standard driver's license for personal vehicles",
-      "validity_years": 5,
+      "validity_years": 4,
       "min_age": 18
     },
     {
       "type": "Chofer",
       "description": "Commercial license for cargo up to 3,500 kg and public service vehicles",
-      "validity_years": 3,
+      "validity_years": 4,
       "min_age": 21
     }
   ],
   "retake_policy": {
-    "wait_period_days": 15,
+    "wait_period_days": null,
     "max_attempts": null,
-    "fee_per_retake": true
+    "fee_per_retake": null
   },
   "costs": {
     "currency": "MXN",
-    "license_fee_range": "800-1200",
+    "license_fee_range": "$913 new / $766 renewal (automovilista, 2026)",
     "exam_fee_included": true,
-    "notes": "Fees vary by license type and validity period. Check current rates at the Secretaría de Transporte."
+    "notes": "2026 fees: automovilista $913 new / $766 renewal; chofer $1,030 / $913; motorcycle $600 / $500. People with disabilities and adults 65+ pay half. No separate exam fee is listed. 2027 fees are expected to rise about 3% when the Ley de Ingresos 2027 takes effect."
   },
   "required_documents": [
-    "Official photo ID (INE/IFE, passport, or FM2/FM3 immigration document)",
-    "Proof of address (utility bill, bank statement — less than 3 months old)",
-    "CURP (Clave Única de Registro de Población) — foreigners can obtain this",
-    "RFC (optional but sometimes requested)",
-    "Blood type certificate (from any lab or Red Cross)",
-    "2 passport-size photographs (color, white background)",
-    "Payment receipt for license fee"
+    "Valid photo ID — foreigners: passport plus your current immigration card (Residente Temporal or Residente Permanente)",
+    "Proof of address no older than 3 months, matching the address on your ID",
+    "CURP printed in the current year (free at gob.mx/curp)",
+    "Your blood type (ask your office whether they test it on site or want a lab result)",
+    "Payment of the license fee"
   ],
-  "official_source_url": "https://www.jalisco.gob.mx/es/gobierno/funcionarios/secretaria-de-transporte",
-  "appointment_url": "https://www.jalisco.gob.mx/es/tramites/18166",
-  "last_content_update": "2026-05-30",
-  "content_version": "1.1.0"
+  "sources": [
+    {
+      "label": "Official requirements and fees — milicencia.jalisco.gob.mx",
+      "url": "https://milicencia.jalisco.gob.mx/requisitos.html",
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "Book an appointment — citas.jalisco.gob.mx",
+      "url": "https://citas.jalisco.gob.mx/citas/secretaria-de-transporte",
+      "checked": "2026-12-11"
+    },
+    {
+      "label": "Official study guide PDF (2013) — transparencia.info.jalisco.gob.mx",
+      "url": "https://transparencia.info.jalisco.gob.mx/sites/default/files/Gu%C3%ADa%20de%20Estudio%20para%20aplicar%20Ex%C3%A1men%20de%20Conocimientos%20para%20tr%C3%A1mite%20de%20Licencia%20de%20Conducir.pdf",
+      "checked": "2026-12-11"
+    }
+  ],
+  "official_source_url": "https://milicencia.jalisco.gob.mx/requisitos.html",
+  "appointment_url": "https://citas.jalisco.gob.mx/citas/secretaria-de-transporte",
+  "last_content_update": "2026-12-11",
+  "content_version": "1.2.0"
 }

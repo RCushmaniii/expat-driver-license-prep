@@ -1,0 +1,43 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import Breadcrumb from "@components/astro/Breadcrumb.astro";
+import TrapWords from "@components/react/TrapWords";
+import trapWords from "../../../../../content/countries/mexico/jalisco/trap-words.json";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  name: "Spanish trap words on the Jalisco driver's license exam",
+  description:
+    "The small Spanish words that decide exam answers — sólo, salvo, sin importar, siempre y cuando — with real examples from the Jalisco question bank and native Mexican Spanish audio.",
+  educationalLevel: "beginner",
+  learningResourceType: "Vocabulary drill",
+  inLanguage: ["es", "en"],
+};
+
+const breadcrumbs = [
+  { label: "Mexico", href: "#" },
+  { label: "Jalisco", href: "/countries/mexico/jalisco/" },
+  { label: "Trap Words" },
+];
+---
+
+<MainLayout
+  title="Spanish Trap Words on the Jalisco Exam | ExpatDrive"
+  description="Sólo, salvo, sin importar, siempre y cuando: the Spanish words that flip the answer on the Jalisco driver's license exam, with real examples and audio."
+  jsonLd={jsonLd}
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <Breadcrumb items={breadcrumbs} />
+
+    <div class="mb-6 max-w-2xl">
+      <h1 class="text-2xl sm:text-3xl font-bold text-navy">Trap words</h1>
+      <p class="text-text-secondary mt-1">
+        You can know the rule and still miss the question because of one small word. These {trapWords.length} words decide
+        answers on the Jalisco exam. Each comes with a real example from the official question bank.
+      </p>
+    </div>
+
+    <TrapWords client:visible words={trapWords} />
+  </div>
+</MainLayout>

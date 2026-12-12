@@ -1,100 +1,173 @@
-import { useState, useCallback, useRef, useEffect } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 /**
- * Pronunciation hook backed by Azure Neural TTS (via the /api/tts/synthesize
- * proxy), with an automatic fallback to the browser's SpeechSynthesis when the
- * proxy is unavailable (e.g. `astro dev` with no serverless runtime, offline,
- * or an Azure outage).
+ * Pronunciation, backed by Azure Neural TTS (HD Mexican Spanish voices) through
+ * the cacheable GET /api/tts/synthesize proxy, with the browser's
+ * SpeechSynthesis as a fallback (offline, `astro dev` without the serverless
+ * runtime, or an Azure outage).
  *
- * Same public shape as before — `{ speak, isSpeaking, isSupported }` — so no
- * caller needs to change. Defaults to Mexican Spanish (es-MX-DaliaNeural).
+ * One module-wide player: starting a clip stops any other, and every hook
+ * instance sees which text is playing, so only that speaker button animates.
+ * Voice and slow-mode preferences persist in localStorage and sync across
+ * components.
  */
 
-// Module-wide cache of synthesized audio so repeated taps don't re-hit Azure.
-const audioCache = new Map<string, string>(); // `${lang}|${text}` -> blob URL
+export type VoiceId = "dalia" | "jorge";
 
-function browserFallback(
-  text: string,
-  lang: "es" | "en",
-  onStart: () => void,
-  onEnd: () => void,
-): boolean {
+// Bump to invalidate every CDN-cached clip after changing voices or rates.
+const AUDIO_REVISION = "2";
+const PREFS_KEY = "expatdrive:voice-prefs";
+
+interface State {
+  speakingText: string | null;
+  voice: VoiceId;
+  slow: boolean;
+}
+
+let state: State = { speakingText: null, voice: "dalia", slow: false };
+let prefsLoaded = false;
+const listeners = new Set<() => void>();
+let currentAudio: HTMLAudioElement | null = null;
+const prefetched = new Set<string>();
+
+function emit(patch: Partial<State>) {
+  state = { ...state, ...patch };
+  listeners.forEach((l) => l());
+}
+
+function loadPrefs() {
+  if (prefsLoaded || typeof window === "undefined") return;
+  prefsLoaded = true;
+  try {
+    const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+    emit({
+      voice: saved.voice === "jorge" ? "jorge" : "dalia",
+      slow: saved.slow === true,
+    });
+  } catch {
+    /* corrupted prefs — keep defaults */
+  }
+}
+
+function savePrefs() {
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ voice: state.voice, slow: state.slow }));
+  } catch {
+    /* storage full or blocked — prefs just won't persist */
+  }
+}
+
+export function audioUrl(text: string, voice: VoiceId, slow: boolean): string {
+  const params = new URLSearchParams({ t: text.trim(), v: voice, r: AUDIO_REVISION });
+  if (slow) params.set("s", "1");
+  return `/api/tts/synthesize?${params.toString()}`;
+}
+
+function stopAll() {
+  if (currentAudio) {
+    currentAudio.onended = null;
+    currentAudio.onerror = null;
+    currentAudio.pause();
+    currentAudio = null;
+  }
+  if (typeof window !== "undefined" && window.speechSynthesis) speechSynthesis.cancel();
+}
+
+function browserFallback(text: string, slow: boolean) {
   if (typeof window === "undefined" || !window.speechSynthesis) {
-    onEnd();
-    return false;
+    emit({ speakingText: null });
+    return;
   }
   speechSynthesis.cancel();
   const utt = new SpeechSynthesisUtterance(text);
-  utt.lang = lang === "en" ? "en-US" : "es-MX";
-  utt.rate = 0.85;
+  utt.lang = "es-MX";
+  utt.rate = slow ? 0.7 : 0.9;
   const voices = speechSynthesis.getVoices();
-  const preferred =
-    voices.find((v) => v.lang === utt.lang) ??
-    voices.find((v) => v.lang.startsWith(utt.lang.slice(0, 2))) ??
-    null;
-  if (preferred) utt.voice = preferred;
-  utt.onstart = onStart;
-  utt.onend = onEnd;
-  utt.onerror = onEnd;
+  utt.voice =
+    voices.find((v) => v.lang === "es-MX") ?? voices.find((v) => v.lang.startsWith("es")) ?? null;
+  utt.onend = utt.onerror = () => {
+    if (state.speakingText === text) emit({ speakingText: null });
+  };
   speechSynthesis.speak(utt);
-  return true;
 }
 
-export function usePronounce() {
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  // Stays false during SSR + first client render (avoids hydration mismatch),
-  // then flips true after mount. TTS is available whenever we have a browser:
-  // Azure works server-side and SpeechSynthesis is the local fallback.
-  const [isSupported, setIsSupported] = useState(false);
-  useEffect(() => setIsSupported(true), []);
-
-  const stop = useCallback(() => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current = null;
+export function speakText(text: string) {
+  if (typeof window === "undefined" || !text.trim()) return;
+  // Tapping the clip that is playing stops it.
+  if (state.speakingText === text) {
+    stopAll();
+    emit({ speakingText: null });
+    return;
+  }
+  stopAll();
+  emit({ speakingText: text });
+  const audio = new Audio(audioUrl(text, state.voice, state.slow));
+  currentAudio = audio;
+  const done = () => {
+    if (currentAudio === audio) currentAudio = null;
+    if (state.speakingText === text) emit({ speakingText: null });
+  };
+  audio.onended = done;
+  audio.onerror = () => {
+    if (currentAudio !== audio) return;
+    currentAudio = null;
+    browserFallback(text, state.slow);
+  };
+  audio.play().catch(() => {
+    if (currentAudio === audio) {
+      currentAudio = null;
+      browserFallback(text, state.slow);
     }
-    if (typeof window !== "undefined" && window.speechSynthesis)
-      speechSynthesis.cancel();
+  });
+}
+
+/**
+ * Warm the HTTP/CDN cache for a clip the learner is likely to play next
+ * (called on hover/focus of a speaker button), so the tap plays instantly.
+ */
+export function prefetchText(text: string) {
+  if (typeof window === "undefined" || !text.trim()) return;
+  const url = audioUrl(text, state.voice, state.slow);
+  if (prefetched.has(url)) return;
+  prefetched.add(url);
+  fetch(url, { priority: "low" } as RequestInit).catch(() => prefetched.delete(url));
+}
+
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+const getSnapshot = () => state;
+const serverSnapshot: State = { speakingText: null, voice: "dalia", slow: false };
+
+export function usePronounce() {
+  const snap = useSyncExternalStore(subscribe, getSnapshot, () => serverSnapshot);
+
+  // False during SSR + first client render (avoids a hydration mismatch).
+  const [isSupported, setIsSupported] = useState(false);
+  useEffect(() => {
+    loadPrefs();
+    setIsSupported(true);
   }, []);
 
-  const speak = useCallback(
-    async (text: string, lang: "es" | "en" = "es") => {
-      if (typeof window === "undefined" || !text.trim()) return;
-      stop();
-      setIsSpeaking(true);
+  const setVoice = useCallback((voice: VoiceId) => {
+    emit({ voice });
+    savePrefs();
+  }, []);
+  const setSlow = useCallback((slow: boolean) => {
+    emit({ slow });
+    savePrefs();
+  }, []);
 
-      const onStart = () => setIsSpeaking(true);
-      const onEnd = () => setIsSpeaking(false);
-      const key = `${lang}|${text}`;
-
-      try {
-        let url = audioCache.get(key);
-        if (!url) {
-          const res = await fetch("/api/tts/synthesize", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text, lang }),
-          });
-          if (!res.ok) throw new Error(`TTS ${res.status}`);
-          const blob = await res.blob();
-          if (!blob.size) throw new Error("empty audio");
-          url = URL.createObjectURL(blob);
-          audioCache.set(key, url);
-        }
-        const audio = new Audio(url);
-        audioRef.current = audio;
-        audio.onended = onEnd;
-        audio.onerror = () => browserFallback(text, lang, onStart, onEnd);
-        await audio.play();
-      } catch {
-        // Proxy unreachable or Azure failed — fall back to the browser voice.
-        browserFallback(text, lang, onStart, onEnd);
-      }
-    },
-    [stop],
-  );
-
-  return { speak, isSpeaking, isSupported };
+  return {
+    speak: speakText,
+    prefetch: prefetchText,
+    speakingText: snap.speakingText,
+    isSpeaking: snap.speakingText !== null,
+    isSupported,
+    voice: snap.voice,
+    slow: snap.slow,
+    setVoice,
+    setSlow,
+  };
 }

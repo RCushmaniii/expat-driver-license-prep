@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from "react";
 import type { SignMetadata, NomSignCategory, Question } from "@lib/types";
 import { loadSignMetadata, signCategoryInfo, signCategoryOrder } from "@lib/sign-data";
 import { loadQuestions } from "@lib/question-bank";
-import { usePronounce } from "@lib/use-pronounce";
 import SpeakerButton from "./SpeakerButton";
 
 type TabId = "gallery" | "quiz";
@@ -18,7 +17,6 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 export default function RoadSignsStudy() {
-  const { speak, isSpeaking, isSupported } = usePronounce();
   const [tab, setTab] = useState<TabId>("gallery");
   const [signs, setSigns] = useState<SignMetadata[]>([]);
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -129,9 +127,6 @@ export default function RoadSignsStudy() {
           getQuestionForSign={getQuestionForSign}
           lightboxSignId={lightboxSignId}
           setLightboxSignId={setLightboxSignId}
-          speak={speak}
-          isSpeaking={isSpeaking}
-          isSupported={isSupported}
           filterExam={filterExam}
           setFilterExam={setFilterExam}
           filterCategory={filterCategory}
@@ -164,9 +159,6 @@ interface GalleryProps {
   getQuestionForSign: (sign: SignMetadata) => Question | undefined;
   lightboxSignId: string | null;
   setLightboxSignId: (id: string | null) => void;
-  speak: (text: string) => void;
-  isSpeaking: boolean;
-  isSupported: boolean;
   filterExam: boolean;
   setFilterExam: (v: boolean) => void;
   filterCategory: NomSignCategory | null;
@@ -181,9 +173,6 @@ function GalleryTab({
   getQuestionForSign,
   lightboxSignId,
   setLightboxSignId,
-  speak,
-  isSpeaking,
-  isSupported,
   filterExam,
   setFilterExam,
   filterCategory,
@@ -282,9 +271,6 @@ function GalleryTab({
                   key={sign.id}
                   sign={sign}
                   onClick={() => setLightboxSignId(sign.id)}
-                  speak={speak}
-                  isSpeaking={isSpeaking}
-                  isSupported={isSupported}
                 />
               ))}
             </div>
@@ -300,9 +286,6 @@ function GalleryTab({
           onClose={() => setLightboxSignId(null)}
           onPrev={lightboxIndex > 0 ? () => setLightboxSignId(flatSigns[lightboxIndex - 1].id) : undefined}
           onNext={lightboxIndex < flatSigns.length - 1 ? () => setLightboxSignId(flatSigns[lightboxIndex + 1].id) : undefined}
-          speak={speak}
-          isSpeaking={isSpeaking}
-          isSupported={isSupported}
           currentIndex={lightboxIndex}
           totalCount={flatSigns.length}
         />
@@ -316,12 +299,9 @@ function GalleryTab({
 interface SignCardProps {
   sign: SignMetadata;
   onClick: () => void;
-  speak: (text: string) => void;
-  isSpeaking: boolean;
-  isSupported: boolean;
 }
 
-function SignCard({ sign, onClick, speak, isSpeaking, isSupported }: SignCardProps) {
+function SignCard({ sign, onClick }: SignCardProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -354,13 +334,7 @@ function SignCard({ sign, onClick, speak, isSpeaking, isSupported }: SignCardPro
       <span className="text-sm font-medium text-navy leading-tight">{sign.nameEn}</span>
       <div className="flex items-center gap-1 justify-center min-w-0">
         <span className="text-xs text-spanish leading-tight">{sign.nameEs}</span>
-        <SpeakerButton
-          text={sign.nameEs}
-          speak={speak}
-          isSpeaking={isSpeaking}
-          isSupported={isSupported}
-          size="sm"
-        />
+        <SpeakerButton text={sign.nameEs} size="sm" nested />
       </div>
       <span className="text-[10px] text-text-muted mt-0.5">{sign.id}</span>
     </button>
@@ -375,9 +349,6 @@ interface LightboxProps {
   onClose: () => void;
   onPrev?: () => void;
   onNext?: () => void;
-  speak: (text: string) => void;
-  isSpeaking: boolean;
-  isSupported: boolean;
   currentIndex: number;
   totalCount: number;
 }
@@ -388,9 +359,6 @@ function LightboxModal({
   onClose,
   onPrev,
   onNext,
-  speak,
-  isSpeaking,
-  isSupported,
   currentIndex,
   totalCount,
 }: LightboxProps) {
@@ -459,9 +427,6 @@ function LightboxModal({
               <span className="text-base text-spanish">{sign.nameEs}</span>
               <SpeakerButton
                 text={sign.nameEs}
-                speak={speak}
-                isSpeaking={isSpeaking}
-                isSupported={isSupported}
                 size="sm"
               />
             </div>
@@ -488,9 +453,6 @@ function LightboxModal({
                         <span className="text-spanish">{v.es}</span>
                         <SpeakerButton
                           text={v.es}
-                          speak={speak}
-                          isSpeaking={isSpeaking}
-                          isSupported={isSupported}
                           size="sm"
                         />
                         <span className="text-text-muted">— {v.en}</span>

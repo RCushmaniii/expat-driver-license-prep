@@ -6,14 +6,14 @@ ExpatDrive is a bilingual study companion for English-speaking expats preparing 
 
 ## Tech Stack
 
-- Astro 6 (static site framework with islands architecture)
+- Astro 7.4 (static site framework with islands architecture; requires Node >= 22.23.4)
 - React 19 (interactive components — quiz, flashcards, progress tracking)
-- TypeScript 5.9
+- TypeScript 6
 - Tailwind CSS 4
-- Vitest (testing — 74 tests covering core business logic and API input validation)
+- Vitest 5 (106 tests: business logic, API input validation, TTS allowlist, exam sessions, next-step logic, and a content-quality gate over every question, translation, and vocabulary term)
 - Sentry (error monitoring via @sentry/astro)
 - SM-2 spaced repetition algorithm (client-side)
-- Claude API (Haiku) for AI study coaching (readiness analysis, question explanations)
+- Claude API (`claude-haiku-5-5`, effort low; config in `src/lib/server/claude.ts`) for AI study coaching (readiness analysis, question explanations)
 - Upstash Redis rate limiting on all paid API routes (sliding window, fail-open)
 - localStorage (Phase 1 persistence) → Supabase (Phase 2)
 - Vercel (deployment — static output with server-rendered API routes via @astrojs/vercel adapter)
@@ -27,7 +27,7 @@ expatdrive/
 │   ├── pages/                # Astro pages (country/region routing)
 │   │   ├── countries/mexico/jalisco/
 │   │   ├── api/ai/           # Server-rendered API routes (readiness, explain)
-│   │   └── api/tts/          # Azure Neural TTS proxy (synthesize)
+│   │   └── api/tts/          # Azure Neural TTS proxy (GET, CDN-cached, allowlisted to study content)
 │   ├── components/
 │   │   ├── astro/            # Static Astro components
 │   │   └── react/            # Interactive React islands
@@ -79,7 +79,10 @@ node scripts/generate-og.mjs
 
 - **Content-as-data**: Question banks, vocabulary, and metadata stored as JSON in `content/` directory
 - **Bilingual-first**: Every user-facing string has both Spanish original and English translation
-- **Dual translations**: Improved English as primary display + "Official Test Version" toggle showing government phrasing (what users see on test day)
+- **Translations**: three display modes — Español, English (clear, natural translation) and Literal (word-for-word, to decode the Spanish). Neither English version is a government translation; the exam itself should be planned as Spanish-only. The binding standard and glossary are in `docs/TRANSLATION_STYLE.md`, enforced by `content-quality.test.ts`.
+- **Practice modes**: practice exam, test-day simulation (Spanish-only ALL-CAPS wording, 30-minute clock, no feedback until the end), topic drills, and fix-my-mistakes. Sessions persist in localStorage and resume after a refresh.
+- **Trap words**: `content/countries/mexico/jalisco/trap-words.json` — 16 qualifier words that flip answers, each with a verbatim example from the bank (enforced by test).
+- **Pronunciation**: Azure es-MX DragonHD voices (Dalia, Jorge) with automatic fallback to standard Neural voices; responses cached a year at the CDN; the route returns 403 for any text that is not study content.
 - **Islands architecture**: Static Astro pages with React islands for interactive features (exam, flashcards, progress)
 - **SM-2 spaced repetition**: Modified SM-2 algorithm with 3-tier rating (Got it / Not sure / Missed it)
 - **Multi-region scaling**: Adding a new country/state requires only content files — no code changes
@@ -90,16 +93,16 @@ node scripts/generate-og.mjs
 
 ## Content Schema
 
-Questions follow a structured JSON format with fields: `id`, `country`, `region`, `category`, `difficulty`, `question_original` (Spanish), `question_translated` (improved English), `question_official_en` (government English translation — what appears on test day), `options` array with bilingual text (`text_original`, `text_translated`, `text_official_en`) and `is_correct` flag, `explanation_en`, `explanation_es`, `vocabulary` array, `has_image`, `image_ref` (path to SVG in `/public/signs/`), and `source` attribution.
+Questions follow a structured JSON format with fields: `id`, `country`, `region`, `category`, `difficulty`, `question_original` (official Spanish, ALL-CAPS as printed), `question_es` (same words in sentence case), `question_translated` (clear English), `question_official_en` (literal English — the field name is historical; it is not a government translation), `options` array with bilingual text (`text_original`, `text_translated`, `text_official_en`) and `is_correct` flag, `explanation_en`, `explanation_es`, `vocabulary` array, `has_image`, `image_ref` (path to SVG in `/public/signs/`), and `source` attribution.
 
-Region metadata in `meta.json` captures exam parameters (questions per exam, passing score, time limit, answer format).
+Region metadata in `meta.json` captures exam parameters (questions per exam, passing score, time limit, answer format), fees, documents, and official sources. `format_verified: false` marks the 20-question / 16-to-pass / 30-minute format as commonly reported, not officially published. `content/` and `public/data/` copies of questions and vocabulary must stay byte-identical (enforced by test).
 
 ## Product Decisions (Locked)
 
-- **Translation strategy**: Improved English as primary + official government English toggle. MVP feature.
+- **Translation strategy**: Clear English as primary + Literal English toggle. Never call either one "official".
 - **Simulator section**: Content-only "What to Expect in the Jalisco Simulator Exam" section. MVP feature.
 - **PWA/offline**: MVP+ (add immediately after MVP core). Service worker for offline study.
-- **AI features (Claude API)**: Implemented — Haiku for readiness analysis and question explanations. Cost: ~$0.001/request.
+- **AI features (Claude API)**: Implemented — Haiku for readiness analysis and question explanations. Cost: well under $0.001/request on Haiku 5.5.
 - **Community features**: Phase 3. Curated "Student Tips" only — no open comments. Manual approval.
 
 ## Roadmap
@@ -111,7 +114,7 @@ Region metadata in `meta.json` captures exam parameters (questions per exam, pas
 
 ## Current Focus
 
-Sprint 5 complete — standalone SEO guide pages (process/insurance/rental), region waitlist email capture, rate limiting + input bounds on all paid API routes (74 tests), content provenance lines on study pages, docs truth pass. Next: distribution posts (venues list in docs/DISTRIBUTION_VENUES.md), programmatic road-sign SEO pages, PWA offline mode.
+Quality overhaul complete (2026-12-11) — translation rewrite to a single style guide, accent and wording repairs in the official Spanish, test-day simulation and drill modes, Trap Words page, personalized next step on the hub, premium HD voices with CDN caching, verified 2026 fees and process facts, dependency majors (Astro 7.4, TS 6, Vitest 5, Anthropic SDK 1.x), Haiku 5.5. Next: distribution posts (venues list in docs/DISTRIBUTION_VENUES.md), programmatic road-sign SEO pages, PWA offline mode.
 
 ## Reference Links
 
@@ -122,6 +125,10 @@ Sprint 5 complete — standalone SEO guide pages (process/insurance/rental), reg
 ## Known Issues
 
 - jalisco-059 is excluded from exams (question-bank.ts isAnswerable): it references a sign image that is missing, and three official sources disagree on the answer. Unresolved until a verified image + answer key is found. See docs/SESSION_LOG.md (2026-05-30).
+
+- Answer keys that look doubtful but are kept as the official key, with honest explanations: jalisco-083, jalisco-092 (1 mm tread), jalisco-014. Do not change an official answer without a verified source.
+- The exam format (20 questions, 16 to pass, 30 minutes), English availability, interpreters and retake waits are not officially published. The only way to confirm is to call SETRAN: (33) 3819 2400.
+- Astro 7.5 requires a newer Node patch than CI and Vercel may provide, and failed to build `@vercel/analytics` locally, so `astro` is pinned to `~7.4.4`. Retest before taking 7.5.
 
 - Vercel production branch is `main`
 - Local `pnpm build` may fail on Windows at Vercel adapter symlink step (EPERM) — this is a Windows+pnpm issue only; Vercel CI builds successfully on Linux

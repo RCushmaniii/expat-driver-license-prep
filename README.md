@@ -13,7 +13,7 @@ ExpatDrive is a bilingual study companion for English-speaking expats preparing 
 
 Phase 1 targets the Jalisco, Mexico driver's license exam — 103 official questions from the Secretaria de Vialidad y Transporte, presented bilingually in Spanish and English with explanations and driving-specific vocabulary.
 
-Current resources for expats are fragmented across outdated forum posts, shaky TikTok videos, and rough government translations. ExpatDrive consolidates this into a single, reliable destination that teaches both the correct answers and the terminology you'll encounter on test day.
+Current resources for expats are fragmented across outdated forum posts, shaky TikTok videos, and rough translations. ExpatDrive consolidates this into a single, reliable destination that teaches both the correct answers and the terminology you'll encounter on test day.
 
 ## The Challenge
 
@@ -27,13 +27,13 @@ English-speaking expats face a surprisingly high barrier to getting a driver's l
 ## The Solution
 
 **Bilingual question bank with quality translations:**
-All 103 official Jalisco questions presented in Spanish with polished English translations — not the rough government versions. Each question includes detailed explanations in both languages and extracted vocabulary terms with contextual definitions.
+All 103 official Jalisco questions presented in Spanish with a clear English translation and a word-for-word literal one, written to a single style guide. Each question includes detailed explanations in both languages and extracted vocabulary terms with contextual definitions.
 
 **Multiple study modes for different learning stages:**
-Practice exams simulate the real 20-question format with randomized questions and passing score calculation. Flashcards use SM-2 spaced repetition to focus study time on weak areas. Vocabulary drills teach driving-specific terminology outside the question context.
+Practice exams use the commonly reported 20-question format; a test-day mode shows the exact Spanish wording on a 30-minute clock with no feedback until the end, and drill modes target one topic or only your mistakes. A Trap Words page teaches the qualifiers (sólo, salvo, previo) that flip answers. Flashcards use SM-2 spaced repetition to focus study time on weak areas. Vocabulary drills teach driving-specific terminology outside the question context.
 
 **State-specific process guides:**
-Complete walkthroughs covering required documents, step-by-step office procedures, exam format details, cost breakdowns, and tips from fellow expats. Jalisco-specific content includes the new 2025 simulator test requirement.
+Complete walkthroughs covering required documents, step-by-step office procedures, exam format details, cost breakdowns, and tips from fellow expats. Jalisco content covers the driving simulator offices and 2026 fees, with sources listed on the page.
 
 **Built for expansion:**
 The multi-region content architecture means adding a new country or state is a content task, not a code change. JSON question banks, vocabulary files, and Markdown process guides drop into a folder structure that the app picks up automatically.
@@ -45,13 +45,14 @@ The multi-region content architecture means adding a new country or state is a c
 - **Content-as-data pattern** — Question banks, vocabulary, and region metadata stored as typed JSON files, enabling content scaling without code changes
 - **Bilingual-first design** — Every content interface supports toggling between original language and English translation, with distinct visual treatment for each language
 - **Progressive architecture** — study progress lives in localStorage, with all storage access contained in a single module (`progress-store.ts`) so the Phase 2 migration to Supabase (auth + cross-device sync) stays localized
-- **Protected AI endpoints** — server routes for AI coaching (Claude) and pronunciation audio (Azure Neural TTS) with input validation and Upstash sliding-window rate limiting
+- **Protected AI endpoints** — server routes for AI coaching (Claude) and pronunciation audio (Azure HD Neural voices, CDN-cached and allowlisted to study content) with input validation and Upstash sliding-window rate limiting
 
 ## Live Demo
 
 **[Try it live](https://getexpatdrive.com)**
 
-- Take a [practice exam](https://getexpatdrive.com/countries/mexico/jalisco/exam) with 20 randomized questions
+- Take a [practice exam](https://getexpatdrive.com/countries/mexico/jalisco/exam) with 20 randomized questions, or a timed test-day simulation
+- Learn the [trap words](https://getexpatdrive.com/countries/mexico/jalisco/trap-words) that flip answers
 - Study with [spaced repetition flashcards](https://getexpatdrive.com/countries/mexico/jalisco/study) that adapt to your knowledge
 - Drill [driving vocabulary](https://getexpatdrive.com/countries/mexico/jalisco/vocabulary) in Spanish and English
 - Read the guides: [license process](https://getexpatdrive.com/countries/mexico/jalisco/process), [auto insurance](https://getexpatdrive.com/countries/mexico/jalisco/insurance), [car rental](https://getexpatdrive.com/countries/mexico/jalisco/rental)

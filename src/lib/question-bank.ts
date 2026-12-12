@@ -32,7 +32,7 @@ function shuffle<T>(array: T[]): T[] {
  * on the missing image. Exclude such questions from the exam until a verified
  * image and answer are restored. See docs/SESSION_LOG.md (2026-05-30).
  */
-function isAnswerable(q: Question): boolean {
+export function isAnswerable(q: Question): boolean {
   const referencesShownSign =
     /esta señal|este señalamiento|siguiente señal/i.test(q.question_original);
   return !referencesShownSign || Boolean(q.has_image && q.image_ref);

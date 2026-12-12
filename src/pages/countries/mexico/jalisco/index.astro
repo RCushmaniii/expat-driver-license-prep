@@ -5,6 +5,7 @@ import ContentProvenance from "@components/astro/ContentProvenance.astro";
 import ExamInfo from "@components/astro/ExamInfo.astro";
 import DocumentChecklist from "@components/astro/DocumentChecklist.astro";
 import Icon from "@components/astro/Icon.astro";
+import NextStep from "@components/react/NextStep";
 import type { RegionMeta } from "@lib/types";
 
 import meta from "../../../../../content/countries/mexico/jalisco/meta.json";
@@ -16,7 +17,7 @@ const guides = [
     icon: "map",
     title: "License Process Guide",
     description:
-      "Required documents, costs, what happens on exam day, and the 2025 driving simulator — step by step.",
+      "Required documents, 2026 fees, what happens on exam day, and the driving simulator — step by step.",
     href: "/countries/mexico/jalisco/process",
   },
   {
@@ -59,84 +60,84 @@ const faqLd = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Can I drive in Mexico with my US or Canadian driver's license?",
-      acceptedAnswer: {
+      "name": "Can I drive in Mexico with my US or Canadian driver's license?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "Tourists can legally drive in Mexico with a valid foreign license. However, if you are a resident (Residente Temporal or Permanente), you should get a Mexican driver's license. In practice, traffic officers may or may not accept a foreign license from a resident — having a Mexican license avoids the hassle and potential fines.",
-      },
+        "text": "Tourists can drive in Mexico with a valid foreign license. Residents (Residente Temporal or Permanente) should get a Mexican license — officers may not accept a foreign license from a resident, and a Mexican license avoids fines and hassle."
+      }
     },
     {
       "@type": "Question",
-      name: "What documents do I need to get a driver's license in Jalisco, Mexico?",
-      acceptedAnswer: {
+      "name": "What documents do I need to get a driver's license in Jalisco, Mexico?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "You need: (1) Official photo ID — passport or immigration document (Residente Temporal/Permanente card), (2) Proof of address — utility bill or bank statement less than 3 months old with a Jalisco address, (3) CURP — foreigners with residency can obtain one at gob.mx/curp, (4) Blood type certificate from any lab or Red Cross (~100-200 MXN), (5) Two passport-size photos (color, white background), and (6) Payment receipt for the license fee (~800-1,200 MXN).",
-      },
+        "text": "The official list (milicencia.jalisco.gob.mx) is: valid photo ID — for foreigners, your passport plus current immigration card (Residente Temporal or Permanente); proof of address no older than 3 months that matches your ID; your CURP printed in the current year; your blood type; and payment of the fee. Your photo is taken at the office."
+      }
     },
     {
       "@type": "Question",
-      name: "Can I take the Jalisco driver's license exam in English?",
-      acceptedAnswer: {
+      "name": "Can I take the Jalisco driver's license exam in English?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "The computer-based exam is in Spanish only. However, you can request a paper English version of the exam — ask for it at the exam window before starting. You can also bring an interpreter who can read and translate questions, but they cannot answer for you.",
-      },
+        "text": "Plan on Spanish. The computer exam is in Spanish, and no official source confirms an English version. Some applicants report being offered one in Guadalajara, while the Chapala office is reported as Spanish-only. ExpatDrive is built for exactly this: every official question in Spanish with clear English translations and native Mexican audio."
+      }
     },
     {
       "@type": "Question",
-      name: "How many questions are on the Jalisco driver's license exam?",
-      acceptedAnswer: {
+      "name": "How many questions are on the Jalisco driver's license exam?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "The exam has 20 multiple-choice questions randomly selected from a bank of 103 official questions. Each question has 3 options (A, B, C). You need to score 80% (16 out of 20) to pass. The time limit is 30 minutes.",
-      },
+        "text": "SETRAN does not publish the format. The most commonly reported format is 20 multiple-choice questions with three options (A, B, C), 80% (16 of 20) to pass and a 30-minute limit, which is what ExpatDrive's practice exam simulates. Reports range from 10 to 40 questions, so learn the whole bank."
+      }
     },
     {
       "@type": "Question",
-      name: "What happens if I fail the Jalisco driver's license exam?",
-      acceptedAnswer: {
+      "name": "How much does a driver's license cost in Jalisco in 2026?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "If you fail, you must wait 15 calendar days before retaking the exam. You pay the exam fee again. Only the failed portion needs to be retaken (written or simulator). There is no limit on retake attempts.",
-      },
+        "text": "Official 2026 fees: automovilista (standard) license $913 MXN new or $766 renewal; chofer $1,030 new or $913 renewal; motorcycle $600 or $500. People with disabilities and adults over 65 pay half. Licenses are valid for 4 years. Fees for 2027 are expected to rise about 3%."
+      }
     },
     {
       "@type": "Question",
-      name: "How much does a driver's license cost in Jalisco, Mexico?",
-      acceptedAnswer: {
+      "name": "What is the Jalisco driving simulator test?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "The license fee is approximately 800 MXN for a 3-year standard license or 1,100 MXN for a 5-year license. Including blood type certificate (~100-200 MXN) and passport photos (~50-80 MXN), budget about 1,200-1,500 MXN total (~$70-85 USD).",
-      },
+        "text": "Jalisco opened its first driving simulator in March 2023 in Zapopan and a second at Plaza Guadalajara in October 2023. At offices marked \"Con simulador\" it replaces the parking-lot driving test: you start with 100 points, lose points for errors, and need 60 to pass. Other offices still use a practical driving test."
+      }
     },
     {
       "@type": "Question",
-      name: "What is the Jalisco driving simulator test?",
-      acceptedAnswer: {
+      "name": "Which law governs driving in Jalisco now?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "Jalisco introduced a driving simulator test in 2025, replacing the on-road driving test at most locations. You sit in a simulator pod with a steering wheel, pedals, and mirrors, and complete scenarios including parallel parking, navigating intersections, yielding to pedestrians, and emergency situations. Tips: exaggerate head movements for mirror checks, come to a dead stop at stop signs, and use turn signals for everything.",
-      },
+        "text": "The Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco (2022) and its regulation. The official exam question bank is older and names earlier laws, so ExpatDrive flags questions where the law has since changed — but on the exam, always choose the official answer."
+      }
     },
     {
       "@type": "Question",
-      name: "Do I need to surrender my foreign driver's license to get a Mexican license?",
-      acceptedAnswer: {
+      "name": "Do I need to surrender my foreign driver's license to get a Mexican license?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "No. Mexico does not require you to surrender your foreign driver's license. You can hold both a Mexican license and your home country license simultaneously.",
-      },
+        "text": "No. You can hold a Mexican license and your home-country license at the same time."
+      }
     },
     {
       "@type": "Question",
-      name: "Is car insurance mandatory in Mexico?",
-      acceptedAnswer: {
+      "name": "Is car insurance mandatory in Jalisco?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "Yes. Since 2019, liability insurance (seguro de responsabilidad civil) is mandatory for all vehicles on federal highways in Mexico. Jalisco state law also requires liability coverage on local roads. US and Canadian auto insurance policies almost certainly do not cover you in Mexico — you need a Mexican-issued policy. Basic liability starts around 2,000-4,000 MXN per year.",
-      },
+        "text": "Yes. Third-party liability insurance is mandatory under Jalisco's current mobility law, and driving without it is fined in UMA (about $1,170–$3,520 MXN in 2026). US and Canadian policies almost never cover you in Mexico — you need a Mexican-issued policy."
+      }
     },
     {
       "@type": "Question",
-      name: "Where is the driver's license office in Guadalajara, Jalisco?",
-      acceptedAnswer: {
+      "name": "How do I book a driver's license appointment in Jalisco?",
+      "acceptedAnswer": {
         "@type": "Answer",
-        text: "The main office is the Direccion General de Transporte at Av. Alcalde #1351, Col. Miraflores, Guadalajara, Jalisco. Office hours are typically 8:00 AM to 3:00 PM, Monday through Friday. Arrive by 7:30 AM as lines form early.",
-      },
-    },
+        "text": "Book online at citas.jalisco.gob.mx (Secretaría de Transporte). Central offices are reported to open Monday to Friday 8:30 AM–6:00 PM, with Saturday mornings by appointment."
+      }
+    }
   ],
 };
 
@@ -170,15 +171,20 @@ const breadcrumbs = [
 
     <div class="mb-8 -mt-4">
       <ContentProvenance
-        label="All 103 questions audited against official answer keys"
+        label="103 official questions, answer keys audited · translations reviewed"
         date={regionMeta.last_content_update}
-        sourceName="Secretaría de Transporte Jalisco"
+        sourceName="SETRAN Jalisco requirements"
         sourceUrl={regionMeta.official_source_url}
       />
     </div>
 
+    <!-- Personalized next action -->
+    <div class="mb-8">
+      <NextStep client:load />
+    </div>
+
     <!-- Study CTAs -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-10">
       <a
         href="/countries/mexico/jalisco/exam"
         class="card hover:border-navy hover:shadow-md transition-all text-center group"
@@ -218,6 +224,16 @@ const breadcrumbs = [
         </div>
         <h3 class="font-semibold text-navy group-hover:text-navy-light">Road Signs</h3>
         <p class="text-xs text-text-muted mt-1">Visual sign study</p>
+      </a>
+      <a
+        href="/countries/mexico/jalisco/trap-words"
+        class="card hover:border-navy hover:shadow-md transition-all text-center group"
+      >
+        <div class="mb-2 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-navy/5 group-hover:bg-navy/10 transition-colors">
+          <Icon name="vocabulary" size="w-5 h-5" class="text-navy" />
+        </div>
+        <h3 class="font-semibold text-navy group-hover:text-navy-light">Trap Words</h3>
+        <p class="text-xs text-text-muted mt-1">Words that flip answers</p>
       </a>
     </div>
 

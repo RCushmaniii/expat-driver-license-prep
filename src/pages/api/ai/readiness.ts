@@ -4,6 +4,12 @@ import { createLogger } from "@lib/logger";
 import { enforceRateLimit } from "@lib/server/rate-limit";
 import { readEnv } from "@lib/server/env";
 import {
+  STUDY_EFFORT,
+  STUDY_MAX_TOKENS,
+  STUDY_MODEL,
+  responseText,
+} from "@lib/server/claude";
+import {
   boundedArray,
   boundedNumber,
   boundedString,
@@ -100,13 +106,14 @@ Respond with exactly 2-3 sentences assessing their readiness, then one specific 
   try {
     const client = new Anthropic({ apiKey });
     const message = await client.messages.create({
-      model: "claude-haiku-4-5-20251001",
-      max_tokens: 200,
+      model: STUDY_MODEL,
+      max_tokens: STUDY_MAX_TOKENS,
+      output_config: { effort: STUDY_EFFORT },
       messages: [{ role: "user", content: prompt }],
     });
 
-    const text =
-      message.content[0].type === "text" ? message.content[0].text : "";
+    const text = responseText(message);
+    if (!text) throw new Error(`Empty response (stop_reason: ${message.stop_reason})`);
 
     log.info("Readiness analysis generated", {
       readinessScore,
