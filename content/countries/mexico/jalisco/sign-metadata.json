@@ -81,12 +81,12 @@
     "id": "SR-10",
     "signFile": "signs/SR-10.svg",
     "questionId": null,
-    "nameEs": "Vuelta a la derecha únicamente",
-    "nameEn": "Right turn only",
+    "nameEs": "Vuelta continua a la derecha",
+    "nameEn": "Continuous right turn",
     "nomCategory": "restrictive",
     "shape": "circle",
     "primaryColor": "red",
-    "description": "You must turn right here. No other movement is permitted."
+    "description": "Where this sign is posted you may turn right on a red light, after a full stop and yielding to pedestrians and cross traffic."
   },
   {
     "id": "SR-11",
@@ -386,12 +386,12 @@
     "id": "SP-12",
     "signFile": "signs/SP-12.svg",
     "questionId": null,
-    "nameEs": "Entronque en T",
-    "nameEn": "T-junction",
+    "nameEs": "Entronque en T a la derecha",
+    "nameEn": "T-junction on the right",
     "nomCategory": "warning",
     "shape": "diamond",
     "primaryColor": "yellow",
-    "description": "The road ahead ends at a T-intersection."
+    "description": "A side road joins from the right. Watch for vehicles entering your road."
   },
   {
     "id": "SP-14",

@@ -3,6 +3,7 @@ import type { Question, DisplayMode } from "@lib/types";
 import { categoryDisplayName } from "@lib/question-bank";
 import SpeakerButton from "./SpeakerButton";
 import CurrentLawNote from "./CurrentLawNote";
+import AnswerOption, { OPTION_TONE, type OptionState } from "./AnswerOption";
 
 interface Props {
   question: Question;
@@ -14,6 +15,8 @@ interface Props {
   totalQuestions?: number;
   /** Test-day view: the exact ALL-CAPS exam wording, Spanish only, no hints. */
   testDay?: boolean;
+  /** Embedded preview (homepage): no vocabulary list, no keyboard hints. */
+  compact?: boolean;
 }
 
 /** Sentence-case Spanish for reading; falls back to the official caps text. */
@@ -27,12 +30,6 @@ function translation(q: Question, mode: DisplayMode): string | null {
   return null;
 }
 
-function optionTranslation(opt: Question["options"][0], mode: DisplayMode): string | null {
-  if (mode === "english") return opt.text_translated;
-  if (mode === "official") return opt.text_official_en;
-  return null;
-}
-
 export default function QuestionCard({
   question,
   displayMode,
@@ -42,6 +39,7 @@ export default function QuestionCard({
   questionNumber,
   totalQuestions,
   testDay = false,
+  compact = false,
 }: Props) {
   const [explainInSpanish, setExplainInSpanish] = useState(false);
   const mode: DisplayMode = testDay ? "spanish" : displayMode;
@@ -98,23 +96,15 @@ export default function QuestionCard({
       <div className="space-y-2.5" role="radiogroup" aria-label="Answer options">
         {question.options.map((opt, i) => {
           const isSelected = selectedKey === opt.key;
-          let tone = "border-border bg-surface-white";
-          let badge = "bg-surface text-navy border border-border";
-          if (showAnswer) {
-            if (opt.is_correct) {
-              tone = "border-success bg-success-bg";
-              badge = "bg-success text-white";
-            } else if (isSelected) {
-              tone = "border-error bg-error-bg";
-              badge = "bg-error text-white";
-            } else {
-              tone = "border-border bg-surface-white opacity-70";
-            }
-          } else if (isSelected) {
-            tone = "border-navy bg-surface";
-            badge = "bg-navy text-white";
-          }
-          const optEnglish = optionTranslation(opt, mode);
+          const state: OptionState = showAnswer
+            ? opt.is_correct
+              ? "correct"
+              : isSelected
+                ? "wrong"
+                : "dimmed"
+            : isSelected
+              ? "selected"
+              : "idle";
 
           return (
             <button
@@ -124,36 +114,24 @@ export default function QuestionCard({
               aria-checked={isSelected}
               onClick={() => !showAnswer && onSelect(opt.key)}
               disabled={showAnswer}
-              className={`w-full text-left p-3.5 sm:p-4 rounded-lg border-2 transition-all duration-150 touch-target ${tone} ${
+              className={`w-full text-left p-3.5 sm:p-4 rounded-lg border-2 transition-all duration-150 touch-target ${OPTION_TONE[state]} ${
                 !showAnswer ? "hover:border-navy-light hover:shadow-sm cursor-pointer" : "cursor-default"
               }`}
             >
-              <div className="flex items-start gap-3">
-                <span
-                  className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold ${badge}`}
-                  aria-hidden="true"
-                >
-                  {opt.key}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <p lang="es" className="bilingual-spanish leading-snug">
-                    {opt.text_original}
-                  </p>
-                  {optEnglish && (
-                    <p className={`mt-1 text-sm ${mode === "official" ? "bilingual-official" : "bilingual-english"}`}>
-                      {optEnglish}
-                    </p>
-                  )}
-                </div>
-                <div className="flex items-center gap-2 shrink-0 pt-0.5">
-                  {!testDay && <SpeakerButton text={opt.text_original} nested />}
-                  {!showAnswer && (
+              <AnswerOption
+                option={opt}
+                mode={mode}
+                state={state}
+                showSpeaker={!testDay}
+                nestedSpeaker
+                trailing={
+                  !showAnswer && !compact ? (
                     <span className="kbd hidden sm:inline-flex" aria-hidden="true">
                       {i + 1}
                     </span>
-                  )}
-                </div>
-              </div>
+                  ) : null
+                }
+              />
             </button>
           );
         })}
@@ -188,7 +166,7 @@ export default function QuestionCard({
               <CurrentLawNote note={question.current_law} lang={explainInSpanish ? "es" : "en"} />
             )}
 
-            {question.vocabulary.length > 0 && (
+            {!compact && question.vocabulary.length > 0 && (
               <div className="mt-3 pt-3 border-t border-border">
                 <h5 className="font-semibold text-navy text-xs mb-2 uppercase tracking-wider">Key vocabulary</h5>
                 <div className="flex flex-wrap gap-2">

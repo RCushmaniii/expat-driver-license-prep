@@ -22,7 +22,8 @@ export default function RoadSignsStudy() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [loading, setLoading] = useState(true);
   const [lightboxSignId, setLightboxSignId] = useState<string | null>(null);
-  const [filterExam, setFilterExam] = useState(false);
+  // Open on the signs that appear on the exam; the full catalog is one tap away.
+  const [filterExam, setFilterExam] = useState(true);
   const [filterCategory, setFilterCategory] = useState<NomSignCategory | null>(null);
 
   // Quiz state
@@ -197,56 +198,62 @@ function GalleryTab({
 
   return (
     <div>
-      {/* Filter toggle */}
-      <div className="flex items-center gap-3 mb-6">
-        <button
-          onClick={() => setFilterExam(false)}
-          className={`px-3 py-1.5 text-sm rounded-full border transition-colors ${
-            !filterExam
-              ? "bg-navy text-white border-navy"
-              : "text-text-secondary border-border hover:border-navy-light"
-          }`}
-        >
-          All Signs ({totalCount})
-        </button>
-        <button
-          onClick={() => setFilterExam(true)}
-          className={`px-3 py-1.5 text-sm rounded-full border transition-colors ${
-            filterExam
-              ? "bg-navy text-white border-navy"
-              : "text-text-secondary border-border hover:border-navy-light"
-          }`}
-        >
-          Exam Signs ({examCount})
-        </button>
-      </div>
-
-      {/* Category Filters */}
-      <div className="mb-8">
-        <h2 className="text-lg font-semibold text-navy mb-3">Mexican Sign Categories (NOM-034-SCT)</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {/* Filters: which signs, then which category */}
+      <div className="mb-6 space-y-3">
+        <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Which signs">
+          <button
+            type="button"
+            role="radio"
+            aria-checked={filterExam}
+            onClick={() => setFilterExam(true)}
+            className={`min-h-10 px-3.5 text-sm font-medium rounded-full border transition-colors ${
+              filterExam ? "bg-navy text-white border-navy" : "text-text-secondary border-border hover:border-navy-light"
+            }`}
+          >
+            On the exam ({examCount})
+          </button>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={!filterExam}
+            onClick={() => setFilterExam(false)}
+            className={`min-h-10 px-3.5 text-sm font-medium rounded-full border transition-colors ${
+              !filterExam ? "bg-navy text-white border-navy" : "text-text-secondary border-border hover:border-navy-light"
+            }`}
+          >
+            All signs ({totalCount})
+          </button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Sign category">
+          <button
+            type="button"
+            role="radio"
+            aria-checked={filterCategory === null}
+            onClick={() => setFilterCategory(null)}
+            className={`min-h-10 px-3.5 text-sm font-medium rounded-full border transition-colors ${
+              filterCategory === null ? "bg-surface text-navy border-navy" : "text-text-secondary border-border hover:border-navy-light"
+            }`}
+          >
+            All categories
+          </button>
           {signCategoryOrder.map((cat) => {
             const info = signCategoryInfo[cat];
             const isActive = filterCategory === cat;
             const catCount = (filterExam ? allSigns.filter((s) => s.examSign) : allSigns).filter((s) => s.nomCategory === cat).length;
+            if (catCount === 0) return null;
             return (
               <button
                 key={cat}
+                type="button"
+                role="radio"
+                aria-checked={isActive}
                 onClick={() => setFilterCategory(isActive ? null : cat)}
-                className={`rounded-lg p-3 border-2 text-left transition-all ${
-                  isActive
-                    ? `${info.bgColor} border-current ${info.color} shadow-md ring-1 ring-current/20`
-                    : `${info.bgColor} border-transparent hover:border-border hover:shadow-sm`
+                title={info.description}
+                className={`min-h-10 px-3.5 text-sm font-medium rounded-full border transition-colors ${
+                  isActive ? "bg-surface text-navy border-navy" : "text-text-secondary border-border hover:border-navy-light"
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <div className={`font-semibold text-sm ${info.color}`}>{info.name}</div>
-                  <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${
-                    isActive ? "bg-white/80 text-navy" : "bg-white/60 text-text-muted"
-                  }`}>{catCount}</span>
-                </div>
-                <div className="text-xs text-text-muted mt-0.5">{info.nameEs}</div>
-                <div className="text-xs text-text-secondary mt-1">{info.description}</div>
+                <span lang="es">{info.nameEs}</span> <span className="text-text-muted">({catCount})</span>
               </button>
             );
           })}
@@ -261,10 +268,11 @@ function GalleryTab({
 
         return (
           <div key={cat} className="mb-8">
-            <h3 className={`text-base font-semibold mb-3 ${info.color}`}>
-              {info.name}
-              <span className="text-text-muted font-normal text-sm ml-2">({catSigns.length})</span>
+            <h3 className={`text-base font-semibold ${info.color}`}>
+              <span lang="es">{info.nameEs}</span>
+              <span className="text-text-secondary font-normal text-sm ml-2">{info.name} · {catSigns.length}</span>
             </h3>
+            <p className="text-sm text-text-secondary mb-3">{info.description}</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {catSigns.map((sign) => (
                 <SignCard
@@ -331,11 +339,13 @@ function SignCard({ sign, onClick }: SignCardProps) {
           </span>
         )}
       </div>
-      <span className="text-sm font-medium text-navy leading-tight">{sign.nameEn}</span>
       <div className="flex items-center gap-1 justify-center min-w-0">
-        <span className="text-xs text-spanish leading-tight">{sign.nameEs}</span>
+        <span lang="es" className="text-sm font-semibold text-spanish leading-tight">
+          {sign.nameEs}
+        </span>
         <SpeakerButton text={sign.nameEs} size="sm" nested />
       </div>
+      <span className="text-xs text-text-secondary leading-tight mt-0.5">{sign.nameEn}</span>
       <span className="text-[10px] text-text-muted mt-0.5">{sign.id}</span>
     </button>
   );
@@ -422,14 +432,13 @@ function LightboxModal({
         {/* Sign info */}
         <div className="px-6 pb-6">
           <div className="text-center mb-4">
-            <h3 className="text-xl font-bold text-navy">{sign.nameEn}</h3>
-            <div className="flex items-center justify-center gap-1 mt-1">
-              <span className="text-base text-spanish">{sign.nameEs}</span>
-              <SpeakerButton
-                text={sign.nameEs}
-                size="sm"
-              />
+            <div className="flex items-center justify-center gap-1">
+              <h3 lang="es" className="text-xl font-bold text-spanish">
+                {sign.nameEs}
+              </h3>
+              <SpeakerButton text={sign.nameEs} size="sm" />
             </div>
+            <p className="text-base text-text-secondary mt-1">{sign.nameEn}</p>
             <div className="flex items-center justify-center gap-2 mt-2">
               <span className="text-xs text-text-muted bg-surface px-2 py-0.5 rounded">{sign.id}</span>
               {sign.examSign && (

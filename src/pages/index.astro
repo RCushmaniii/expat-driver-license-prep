@@ -3,6 +3,18 @@ import MainLayout from "@layouts/MainLayout.astro";
 import Hero from "@components/astro/Hero.astro";
 import FeatureCard from "@components/astro/FeatureCard.astro";
 import CountryCard from "@components/astro/CountryCard.astro";
+import HeroQuiz from "@components/react/HeroQuiz";
+import allQuestions from "../../content/countries/mexico/jalisco/questions.json";
+import type { Question } from "@lib/types";
+
+// Homepage sample: short, text-light questions that show the bilingual view and
+// a classic sign. Order matters: the yield sign first, for an instant visual.
+const SAMPLE_IDS = ["jalisco-070", "jalisco-010", "jalisco-076", "jalisco-030", "jalisco-074"];
+const bank = allQuestions as Question[];
+const sampleQuestions = SAMPLE_IDS.map((id) => bank.find((q) => q.id === id)).filter(
+  (q): q is Question => Boolean(q),
+);
+const PRACTICE_HREF = "/countries/mexico/jalisco/exam?mode=practice&start=1";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -61,12 +73,14 @@ const features = [
 >
   <Hero
     title="Study smart. Drive legal."
-    subtitle="The bilingual study companion for English-speaking expats preparing for foreign driver's license exams. Practice with real questions, smart flashcards, and vocabulary drills."
+    subtitle="Plan on a Spanish-only exam. Practice the 103 official Jalisco questions with clear English beside every line."
     ctaText="Start a practice exam"
     ctaHref="/countries/mexico/jalisco/exam?mode=practice&start=1"
     secondaryText="See the Jalisco guide"
     secondaryHref="/countries/mexico/jalisco/"
-  />
+  >
+    <HeroQuiz client:idle questions={sampleQuestions} bankSize={bank.length} practiceHref={PRACTICE_HREF} />
+  </Hero>
 
   <!-- Features -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

@@ -11,6 +11,7 @@ import questions from "../../../content/countries/mexico/jalisco/questions.json"
 import vocabulary from "../../../content/countries/mexico/jalisco/vocabulary.json";
 import trapWords from "../../../content/countries/mexico/jalisco/trap-words.json";
 import signs from "../../../public/data/jalisco/sign-metadata.json";
+import signCredits from "../../../content/countries/mexico/jalisco/sign-credits.json";
 import { buildAllowlist, normalizeForAllowlist } from "../server/tts";
 
 const root = path.resolve(__dirname, "../../..");
@@ -195,5 +196,32 @@ describe("TTS allowlist covers everything the app speaks", () => {
   });
   it("rejects arbitrary text", () => {
     expect(allow.has(normalizeForAllowlist("Lee este anuncio de mi negocio gratis"))).toBe(false);
+  });
+});
+
+describe("sign images and credits", () => {
+  const byId = new Map(signCredits.map((c) => [c.id, c]));
+
+  it("every served sign image exists on disk", () => {
+    const missing = signs.filter((s) => !fs.existsSync(path.join(root, "public", s.signFile))).map((s) => s.id);
+    expect(missing).toEqual([]);
+  });
+
+  it("every served sign has exactly one credit", () => {
+    expect(signs.filter((s) => !byId.has(s.id)).map((s) => s.id)).toEqual([]);
+    expect(signCredits.length).toBe(new Set(signCredits.map((c) => c.id)).size);
+  });
+
+  it("every Commons image names its file, author and license", () => {
+    const incomplete = signCredits
+      .filter((c) => c.source === "wikimedia-commons")
+      .filter((c) => !c.title || !c.author || !c.license || !c.sourceUrl?.startsWith("https://commons.wikimedia.org/wiki/File:"))
+      .map((c) => c.id);
+    expect(incomplete).toEqual([]);
+  });
+
+  it("share-alike images carry a license link", () => {
+    const noLink = signCredits.filter((c) => c.license.startsWith("CC") && !c.licenseUrl).map((c) => c.id);
+    expect(noLink).toEqual([]);
   });
 });

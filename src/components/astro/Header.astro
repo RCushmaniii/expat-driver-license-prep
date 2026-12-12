@@ -1,19 +1,29 @@
 ---
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const BASE = "/countries/mexico/jalisco";
 
-const navLinks = [
-  { href: "/countries/mexico/jalisco/", label: "Jalisco Guide" },
-  { href: "/countries/mexico/jalisco/exam", label: "Practice Exam" },
-  { href: "/countries/mexico/jalisco/study", label: "Flashcards" },
-  { href: "/countries/mexico/jalisco/vocabulary", label: "Vocabulary" },
-  { href: "/countries/mexico/jalisco/signs", label: "Road Signs" },
-  { href: "/countries/mexico/jalisco/trap-words", label: "Trap Words" },
-  { href: "/progress", label: "Progress" },
+const studyLinks = [
+  { href: `${BASE}/exam`, label: "Practice Exam" },
+  { href: `${BASE}/study`, label: "Flashcards" },
+  { href: `${BASE}/vocabulary`, label: "Vocabulary" },
+  { href: `${BASE}/signs`, label: "Road Signs" },
+  { href: `${BASE}/trap-words`, label: "Trap Words" },
 ];
+
+const guideLinks = [
+  { href: BASE, label: "Jalisco overview" },
+  { href: `${BASE}/process`, label: "How to get your license" },
+  { href: `${BASE}/insurance`, label: "Auto insurance" },
+  { href: `${BASE}/rental`, label: "Renting a car" },
+];
+
+const progressLink = { href: "/progress", label: "Progress" };
+const isCurrent = (href: string) => currentPath === href;
+const inGuides = guideLinks.some((l) => isCurrent(l.href));
 ---
 
 <header class="sticky top-0 z-50 bg-surface-white/95 backdrop-blur border-b border-border">
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main">
     <div class="flex items-center justify-between h-16">
       <!-- Brand -->
       <a href="/" class="flex items-center gap-2 text-navy font-bold text-xl hover:text-navy-light transition-colors">
@@ -23,55 +33,149 @@ const navLinks = [
 
       <!-- Desktop Nav -->
       <div class="hidden lg:flex items-center gap-1">
-        {navLinks.map((link) => (
-          <a
-            href={link.href}
+        {
+          studyLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={isCurrent(link.href) ? "page" : undefined}
+              class:list={[
+                "px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                isCurrent(link.href) ? "bg-navy text-white" : "text-text-secondary hover:text-navy hover:bg-surface",
+              ]}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+        <details class="relative group" id="guides-menu">
+          <summary
             class:list={[
-              "px-3 py-2 rounded-lg text-sm font-medium transition-colors",
-              currentPath === link.href || currentPath === link.href + "/"
-                ? "bg-navy text-white"
-                : "text-text-secondary hover:text-navy hover:bg-surface",
+              "list-none cursor-pointer select-none px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1 [&::-webkit-details-marker]:hidden",
+              inGuides ? "bg-navy text-white" : "text-text-secondary hover:text-navy hover:bg-surface",
             ]}
           >
-            {link.label}
-          </a>
-        ))}
+            Guides
+            <svg class="w-4 h-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </summary>
+          <div class="absolute right-0 mt-2 w-64 rounded-xl border border-border bg-surface-white p-2 shadow-lg">
+            {
+              guideLinks.map((link) => (
+                <a
+                  href={link.href}
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  class:list={[
+                    "block rounded-lg px-3 py-2.5 text-sm font-medium",
+                    isCurrent(link.href) ? "bg-surface text-navy" : "text-text-secondary hover:bg-surface hover:text-navy",
+                  ]}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+          </div>
+        </details>
+        <a
+          href={progressLink.href}
+          aria-current={isCurrent(progressLink.href) ? "page" : undefined}
+          class:list={[
+            "px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+            isCurrent(progressLink.href) ? "bg-navy text-white" : "text-text-secondary hover:text-navy hover:bg-surface",
+          ]}
+        >
+          {progressLink.label}
+        </a>
       </div>
 
       <!-- Mobile Hamburger -->
       <button
         id="mobile-menu-btn"
-        class="lg:hidden touch-target flex items-center justify-center text-navy"
+        type="button"
+        class="lg:hidden touch-target -mr-2 flex items-center justify-center text-navy"
         aria-label="Open navigation menu"
         aria-expanded="false"
+        aria-controls="mobile-menu"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
           <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
     </div>
-
-    <!-- Mobile Nav -->
-    <div id="mobile-menu" class="hidden lg:hidden pb-4">
-      <div class="flex flex-col gap-1">
-        {navLinks.map((link) => (
-          <a
-            href={link.href}
-            class:list={[
-              "px-3 py-3 rounded-lg text-sm font-medium transition-colors touch-target",
-              currentPath === link.href || currentPath === link.href + "/"
-                ? "bg-navy text-white"
-                : "text-text-secondary hover:text-navy hover:bg-surface",
-            ]}
-          >
-            {link.label}
-          </a>
-        ))}
-      </div>
-    </div>
   </nav>
+
 </header>
+
+<!-- Mobile Nav: covers the page below the header instead of pushing it down.
+   Kept outside <header>: its backdrop-blur would make it the containing block
+   for this fixed panel and collapse it to the header's height. -->
+<div
+  id="mobile-menu"
+  class="hidden lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-surface-white border-t border-border"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 space-y-6">
+    <a href={`${BASE}/exam?mode=practice&start=1`} class="btn-primary w-full">Start a practice exam</a>
+
+    <section>
+      <h2 class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">Study</h2>
+      <ul>
+        {
+          studyLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+                class:list={[
+                  "flex min-h-12 items-center rounded-lg border-l-4 px-3 text-base font-medium",
+                  isCurrent(link.href) ? "border-navy bg-surface text-navy" : "border-transparent text-navy hover:bg-surface",
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">Guides</h2>
+      <ul>
+        {
+          guideLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+                class:list={[
+                  "flex min-h-12 items-center rounded-lg border-l-4 px-3 text-base font-medium",
+                  isCurrent(link.href) ? "border-navy bg-surface text-navy" : "border-transparent text-navy hover:bg-surface",
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">You</h2>
+      <a
+        href={progressLink.href}
+        aria-current={isCurrent(progressLink.href) ? "page" : undefined}
+        class:list={[
+          "flex min-h-12 items-center rounded-lg border-l-4 px-3 text-base font-medium",
+          isCurrent(progressLink.href) ? "border-navy bg-surface text-navy" : "border-transparent text-navy hover:bg-surface",
+        ]}
+      >
+        Your progress
+      </a>
+    </section>
+  </div>
+</div>
 
 <script>
   const btn = document.getElementById("mobile-menu-btn");
@@ -79,10 +183,31 @@ const navLinks = [
   const hamburger = document.getElementById("hamburger-icon");
   const close = document.getElementById("close-icon");
 
-  btn?.addEventListener("click", () => {
-    const isOpen = menu?.classList.toggle("hidden") === false;
-    btn.setAttribute("aria-expanded", String(isOpen));
-    hamburger?.classList.toggle("hidden", isOpen);
-    close?.classList.toggle("hidden", !isOpen);
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle("hidden", !open);
+    btn?.setAttribute("aria-expanded", String(open));
+    btn?.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    hamburger?.classList.toggle("hidden", open);
+    close?.classList.toggle("hidden", !open);
+    // Keep the page behind the open menu from scrolling.
+    document.documentElement.classList.toggle("overflow-hidden", open);
+  };
+
+  btn?.addEventListener("click", () => setOpen(menu?.classList.contains("hidden") ?? false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu?.classList.contains("hidden")) {
+      setOpen(false);
+      btn?.focus();
+    }
+  });
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
+
+  // Desktop Guides dropdown: close on outside click or Escape.
+  const guides = document.getElementById("guides-menu") as HTMLDetailsElement | null;
+  document.addEventListener("click", (e) => {
+    if (guides?.open && !guides.contains(e.target as Node)) guides.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && guides?.open) guides.open = false;
   });
 </script>
