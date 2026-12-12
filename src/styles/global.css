@@ -42,7 +42,7 @@
   /* Text */
   --color-text-primary: #0F172A;
   --color-text-secondary: #475569;
-  --color-text-muted: #94A3B8;
+  --color-text-muted: #64748B; /* slate-500: 4.6:1 on white, WCAG AA for body text */
 
   /* Status */
   --color-success: #15803D;
@@ -65,6 +65,7 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+@layer base {
 /* Base styles */
 html {
   scroll-behavior: smooth;
@@ -79,7 +80,12 @@ body {
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-navy;
 }
+}
 
+/* Component classes live in the components layer so utility classes on the
+   same element (bg-navy, p-4, border-navy…) win, as Tailwind 4 intends.
+   Unlayered, these rules beat every utility and silently cancel them. */
+@layer components {
 /* Touch target minimum */
 .touch-target {
   min-height: 48px;
@@ -145,6 +151,7 @@ button.card:hover,
   min-height: 48px;
   min-width: 48px;
 }
+}
 
 /* Lightbox animations */
 @keyframes fade-in {
@@ -171,9 +178,11 @@ button.card:hover,
   50% { transform: scaleY(1); }
 }
 
+@layer components {
 /* Keyboard shortcut hint chip */
 .kbd {
   @apply inline-flex items-center justify-center min-w-5 h-5 px-1 rounded border border-border bg-surface text-[10px] font-semibold text-text-muted leading-none;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

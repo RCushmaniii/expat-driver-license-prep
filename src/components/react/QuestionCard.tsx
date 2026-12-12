@@ -175,7 +175,7 @@ export default function QuestionCard({
               <button
                 type="button"
                 onClick={() => setExplainInSpanish((v) => !v)}
-                className="text-xs font-medium text-navy/70 hover:text-navy underline underline-offset-2"
+                className="-my-2 px-1 py-2 text-xs font-medium text-navy/70 hover:text-navy underline underline-offset-2"
               >
                 {explainInSpanish ? "Read in English" : "Leer en español"}
               </button>

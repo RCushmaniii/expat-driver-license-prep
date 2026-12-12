@@ -28,7 +28,6 @@ const jsonLd = {
 };
 
 const breadcrumbs = [
-  { label: "Mexico", href: "#" },
   { label: "Jalisco", href: "/countries/mexico/jalisco/" },
   { label: "Car Rental" },
 ];
@@ -42,7 +41,7 @@ const breadcrumbs = [
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb items={breadcrumbs} />
 
-    <div class="card">
+    <div class="sm:rounded-lg sm:border sm:border-border sm:bg-surface-white sm:p-8 sm:shadow-sm">
       <ProcessGuide markdown={rentalMarkdown} />
     </div>
 

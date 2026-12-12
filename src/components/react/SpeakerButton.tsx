@@ -41,7 +41,7 @@ export default function SpeakerButton({ text, size = "sm", label, nested = false
 
   const classes = `inline-flex items-center justify-center gap-1 rounded-md shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
     playing ? "text-navy" : "text-navy/55 hover:text-navy"
-  } ${label ? "px-2 py-1 text-xs font-medium border border-border hover:border-navy/40 bg-surface-white" : "p-1 -m-1"} ${className}`;
+  } ${label ? "px-2 py-1 text-xs font-medium border border-border hover:border-navy/40 bg-surface-white" : "p-3 -m-2"} ${className}`;
 
   const icon = playing ? (
     <span className={`${px} flex items-end justify-center gap-[2px]`} aria-hidden="true">

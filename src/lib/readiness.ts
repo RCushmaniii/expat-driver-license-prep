@@ -109,7 +109,7 @@ function computeFactors(
     examPerformance: calcExamPerformance(progress),
     categoryCoverage: calcCategoryCoverage(progress, questions),
     questionCoverage: calcQuestionCoverage(progress, questions),
-    srMastery: calcSRMastery(progress),
+    srMastery: calcSRMastery(progress, questions.length),
     vocabMastery: calcVocabMastery(progress, totalVocabTerms),
   };
 }
@@ -184,16 +184,18 @@ function calcQuestionCoverage(
  * SM-2 ease factor ranges from 1.3 (hard) to ~3.0+ (easy).
  * Default starting EF is 2.5. We normalize to 0–100.
  */
-function calcSRMastery(progress: StudyProgress): number {
+function calcSRMastery(progress: StudyProgress, totalQuestions: number): number {
   const cards = Object.values(progress.srCards);
-  if (cards.length === 0) return 0;
+  if (cards.length === 0 || totalQuestions === 0) return 0;
 
   const avgEF =
     cards.reduce((sum, c) => sum + c.easeFactor, 0) / cards.length;
 
   // Normalize: EF 1.3 = 0%, EF 2.5 = 70%, EF 3.0+ = 100%
   const normalized = Math.max(0, Math.min(100, ((avgEF - 1.3) / 1.7) * 100));
-  return Math.round(normalized);
+  // Scale by how much of the bank has been studied, so one easy card is not "76% mastery".
+  const coverage = Math.min(1, cards.length / totalQuestions);
+  return Math.round(normalized * coverage);
 }
 
 /**
