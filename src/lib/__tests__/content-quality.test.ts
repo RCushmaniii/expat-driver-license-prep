@@ -97,6 +97,32 @@ describe("Spanish text", () => {
   });
 });
 
+describe("current-law notes", () => {
+  const noted = questions.filter((q) => "current_law" in q);
+  const iberian = /\b(coger|coche|aparcar|móvil|carné|carnet|maletero|neumático|vosotros)\b/i;
+
+  it("are complete, cite the official law text, and use Mexican Spanish", () => {
+    expect(noted.length).toBeGreaterThan(0);
+    for (const q of noted) {
+      const n = (q as { current_law: Record<string, string> }).current_law;
+      expect(Object.keys(n).sort(), q.id).toEqual(["citation", "en", "es", "source_url"]);
+      expect(n.en.length, q.id).toBeGreaterThan(40);
+      expect(n.es.length, q.id).toBeGreaterThan(40);
+      expect(n.citation, q.id).toMatch(/\bart/);
+      expect(n.source_url, q.id).toMatch(/^https:\/\/congresoweb\.congresojal\.gob\.mx\//);
+      expect(iberian.test(n.es), q.id).toBe(false);
+      expect(missingAccents(n.es), q.id).toEqual([]);
+      expect(n.en + n.es, q.id).not.toMatch(/--/);
+    }
+  });
+
+  it("replace the old inline update sentences", () => {
+    for (const q of questions) {
+      expect(q.explanation_en + q.explanation_es, q.id).not.toMatch(/2026 update|Actualización 2026/);
+    }
+  });
+});
+
 describe("English translations give no answer hints", () => {
   it("no bracket or [IMAGE] tags in translated questions", () => {
     for (const q of questions) {

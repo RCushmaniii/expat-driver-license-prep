@@ -17,7 +17,7 @@ const html = await marked.parse(markdown);
   @reference "../../styles/global.css";
 
   .prose {
-    @apply text-text-primary leading-relaxed;
+    @apply text-base text-text-primary leading-relaxed;
   }
   .prose :global(h1) {
     @apply text-2xl sm:text-3xl font-bold text-navy mt-8 mb-4;
@@ -35,8 +35,22 @@ const html = await marked.parse(markdown);
   .prose :global(ol) {
     @apply mb-4 pl-6;
   }
+  /* Tailwind's reset removes list markers; put them back. */
+  .prose :global(ul) {
+    @apply list-disc;
+  }
+  .prose :global(ol) {
+    @apply list-decimal;
+  }
   .prose :global(li) {
-    @apply mb-2;
+    @apply mb-2 marker:text-navy-light;
+  }
+  /* GitHub-style checklists ("- [ ] item"): no bullet, a real-size box aligned to the text. */
+  .prose :global(li:has(> input[type="checkbox"])) {
+    @apply relative -ml-6 list-none pl-8;
+  }
+  .prose :global(li > input[type="checkbox"]) {
+    @apply absolute left-0 top-1 m-0 h-5 w-5 accent-navy;
   }
   .prose :global(strong) {
     @apply font-semibold;
@@ -44,8 +58,13 @@ const html = await marked.parse(markdown);
   .prose :global(a) {
     @apply text-navy-light underline hover:text-navy;
   }
+  /* Tables scroll sideways on narrow screens instead of crushing every cell. */
   .prose :global(table) {
-    @apply w-full border-collapse mb-6 text-sm;
+    @apply block w-full overflow-x-auto border-collapse mb-6 text-sm sm:table;
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    @apply min-w-32;
   }
   .prose :global(th) {
     @apply bg-surface text-left px-3 py-2 border border-border font-semibold text-navy;

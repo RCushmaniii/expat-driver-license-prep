@@ -21,7 +21,6 @@ const jsonLd = {
 };
 
 const breadcrumbs = [
-  { label: "Mexico", href: "#" },
   { label: "Jalisco", href: "/countries/mexico/jalisco/" },
   { label: "Practice Exam" },
 ];
@@ -35,14 +34,7 @@ const breadcrumbs = [
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb items={breadcrumbs} />
 
-    <div class="mb-6">
-      <ContentProvenance
-        label="Question bank audited against official answer keys"
-        date={regionMeta.last_content_update}
-        sourceName="Secretaría de Transporte Jalisco"
-        sourceUrl={regionMeta.official_source_url}
-      />
-    </div>
+    <h1 class="text-2xl sm:text-3xl font-bold text-navy mb-5">Jalisco practice exam</h1>
 
     <ExamSimulator
       client:load
@@ -51,5 +43,14 @@ const breadcrumbs = [
       timeLimitMinutes={regionMeta.exam_format.time_limit_minutes}
       region="jalisco"
     />
+
+    <div class="mt-8">
+      <ContentProvenance
+        label="Question bank audited against official answer keys"
+        date={regionMeta.last_content_update}
+        sourceName="Secretaría de Transporte Jalisco"
+        sourceUrl={regionMeta.official_source_url}
+      />
+    </div>
   </div>
 </MainLayout>

@@ -3,6 +3,7 @@ import type { StudyProgress, ExamAttempt } from "@lib/types";
 import { getProgress, getStats, clearProgress } from "@lib/progress-store";
 import { loadQuestions } from "@lib/question-bank";
 import { computeReadiness } from "@lib/readiness";
+import { loadSession } from "@lib/exam-session";
 import type { ReadinessAssessment, ConfidenceLevel } from "@lib/readiness";
 
 export default function ProgressDashboard() {
@@ -44,6 +45,22 @@ export default function ProgressDashboard() {
     stats.totalExams > 0 || stats.cardsStudied > 0 || stats.vocabTermsSeen > 0;
 
   if (!hasData) {
+    const unfinished = loadSession();
+    if (unfinished) {
+      const answered = Object.keys(unfinished.answers).length;
+      return (
+        <div className="card text-center py-12">
+          <h2 className="text-2xl font-bold text-navy mb-4">Finish your first exam to see your progress</h2>
+          <p className="text-text-secondary mb-6">
+            You have answered {answered} of {unfinished.questionIds.length} questions. Your score and readiness appear
+            here when you finish.
+          </p>
+          <a href="/countries/mexico/jalisco/exam" className="btn-primary">
+            Resume exam
+          </a>
+        </div>
+      );
+    }
     return (
       <div className="card text-center py-12">
         <h2 className="text-2xl font-bold text-navy mb-4">No study data yet</h2>
@@ -52,8 +69,8 @@ export default function ProgressDashboard() {
           flashcards, or vocabulary drill.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="/countries/mexico/jalisco/exam" className="btn-primary">
-            Practice Exam
+          <a href="/countries/mexico/jalisco/exam?mode=practice&start=1" className="btn-primary">
+            Start a practice exam
           </a>
           <a href="/countries/mexico/jalisco/study" className="btn-secondary">
             Flashcards
@@ -126,14 +143,16 @@ export default function ProgressDashboard() {
         <div className="card text-center">
           <div
             className={`text-3xl font-bold ${
-              stats.passRate >= 80
-                ? "text-success"
-                : stats.passRate >= 50
-                  ? "text-warning"
-                  : "text-error"
+              stats.totalExams === 0
+                ? "text-text-muted"
+                : stats.passRate >= 80
+                  ? "text-success"
+                  : stats.passRate >= 50
+                    ? "text-warning"
+                    : "text-error"
             }`}
           >
-            {stats.passRate}%
+            {stats.totalExams === 0 ? "—" : `${stats.passRate}%`}
           </div>
           <div className="text-sm text-text-muted mt-1">Pass rate</div>
         </div>
@@ -175,41 +194,15 @@ export default function ProgressDashboard() {
         </div>
       )}
 
-      {/* SR Overview */}
-      {stats.cardsStudied > 0 && (
-        <div className="card">
-          <h3 className="font-semibold text-navy mb-4">Spaced repetition</h3>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <div className="text-sm text-text-muted mb-1">
-                Cards in system
-              </div>
-              <div className="text-xl font-bold text-navy">
-                {stats.cardsStudied}
-              </div>
-            </div>
-            <div>
-              <div className="text-sm text-text-muted mb-1">
-                Due for review
-              </div>
-              <div
-                className={`text-xl font-bold ${
-                  stats.cardsDue > 0 ? "text-warning" : "text-success"
-                }`}
-              >
-                {stats.cardsDue}
-              </div>
-            </div>
-          </div>
-          {stats.cardsDue > 0 && (
-            <a
-              href="/countries/mexico/jalisco/study"
-              className="btn-primary mt-4 w-full sm:w-auto"
-            >
-              Study {stats.cardsDue} due card
-              {stats.cardsDue !== 1 ? "s" : ""}
-            </a>
-          )}
+      {/* Due flashcards (the counts themselves are in the overview above) */}
+      {stats.cardsDue > 0 && (
+        <div className="card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="font-medium text-navy">
+            {stats.cardsDue} flashcard{stats.cardsDue !== 1 ? "s are" : " is"} due for review
+          </p>
+          <a href="/countries/mexico/jalisco/study" className="btn-primary w-full sm:w-auto">
+            Review now
+          </a>
         </div>
       )}
 

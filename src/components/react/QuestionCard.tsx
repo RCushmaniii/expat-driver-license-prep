@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Question, DisplayMode } from "@lib/types";
 import { categoryDisplayName } from "@lib/question-bank";
 import SpeakerButton from "./SpeakerButton";
+import CurrentLawNote from "./CurrentLawNote";
 
 interface Props {
   question: Question;
@@ -174,7 +175,7 @@ export default function QuestionCard({
               <button
                 type="button"
                 onClick={() => setExplainInSpanish((v) => !v)}
-                className="text-xs font-medium text-navy/70 hover:text-navy underline underline-offset-2"
+                className="-my-2 px-1 py-2 text-xs font-medium text-navy/70 hover:text-navy underline underline-offset-2"
               >
                 {explainInSpanish ? "Read in English" : "Leer en español"}
               </button>
@@ -182,6 +183,10 @@ export default function QuestionCard({
             <p lang={explainInSpanish ? "es" : "en"} className="text-sm text-text-secondary leading-relaxed">
               {explainInSpanish ? question.explanation_es : question.explanation_en}
             </p>
+
+            {question.current_law && (
+              <CurrentLawNote note={question.current_law} lang={explainInSpanish ? "es" : "en"} />
+            )}
 
             {question.vocabulary.length > 0 && (
               <div className="mt-3 pt-3 border-t border-border">

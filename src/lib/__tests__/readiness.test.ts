@@ -162,9 +162,9 @@ describe("computeReadiness", () => {
       expect(result.factors.srMastery).toBe(0);
     });
 
-    it("calculates mastery from average ease factor", () => {
+    it("scales ease-factor mastery by the share of the bank studied", () => {
       const progress = emptyProgress();
-      // EF 2.5 → (2.5 - 1.3) / 1.7 * 100 = 70.6%
+      // EF 2.5 → (2.5 - 1.3) / 1.7 * 100 = 70.6%, times 1 of 10 questions studied = 7.1%
       progress.srCards["q-001"] = {
         id: "q-001",
         easeFactor: 2.5,
@@ -175,7 +175,7 @@ describe("computeReadiness", () => {
       };
 
       const result = computeReadiness(progress, QUESTIONS, 0);
-      expect(result.factors.srMastery).toBe(71);
+      expect(result.factors.srMastery).toBe(7);
     });
   });
 

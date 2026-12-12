@@ -117,16 +117,18 @@ SETRAN doesn't publish a retake policy (waiting period, fees or attempt limits).
 
 ## What's Changed Since the Official Question Bank
 
-The official question bank dates from around 2013, and Jalisco's laws have changed since. On the exam, **always choose the official answer** — but know what's current when you're actually driving:
+The official question bank dates from around 2013, and Jalisco's laws have changed since. On the exam, **always choose the official answer**, but know what's current when you're actually driving:
 
-- **The law:** Jalisco now runs on the *Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco* (2022) and its regulation. Questions that name older laws still use the old names.
-- **Fines** are set in **UMA** (Mexico's indexed unit, $117.31 MXN per day in 2026), not days of minimum wage.
-- **Insurance:** third-party liability insurance is mandatory. Driving without it is fined 10–30 UMA (about $1,170–$3,520 MXN).
-- **Alcohol** is measured by breathalyzer: the reported limit is 0.25 mg/L of exhaled air, with detention at higher levels.
+- **The law:** Jalisco now runs on the *Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco* (2022) and its regulation (2023). Questions that name older laws still use the old names.
+- **Fines** are set in **UMA** (Mexico's indexed unit, $117.31 MXN per day in 2026), not days of minimum wage. Pay within 30 business days for 50% off, or within business days 31 to 50 for 25% off.
+- **Insurance:** third-party liability insurance is mandatory, with minimum coverage of 4,000 UMA (25,000 UMA in case of death). Driving without it is fined 10–30 UMA, cancelled if you show a valid policy within 20 business days.
+- **Alcohol** is measured in exhaled air. From 0.25 mg/L you are fined; from 0.41 mg/L you face 12 to 36 hours of detention and the car is impounded. A second offense within two years cancels the license permanently.
+- **Speed:** 30 km/h on secondary and local streets, 50 km/h where no limit is posted, and 20 km/h near schools at arrival and dismissal times.
+- **Turning on red** is allowed only from a one-way street onto another one-way street, and only where a sign expressly permits it.
 - **Phones:** handheld use while driving is banned; hands-free is allowed.
-- **Children** under 12 or under 1.45 m ride in the back in a child seat.
+- **Children** under 12, or shorter than 1.50 m, ride in the back in a car seat or booster.
 
-*Driving rules above are from 2026 Mexican news reports citing the current law — verify specifics before relying on them.*
+*Checked against the [official text of the law](https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Leyes/Documentos_PDF-Leyes/Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-091226.pdf) and [its regulation](https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Reglamentos/Documentos_PDF-Reglamentos/Reglamento%20de%20la%20Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-230224.pdf) on December 12, 2026. Practice questions affected by these changes show a "Current law" note after you answer.*
 
 ## Frequently Asked Questions
 
@@ -163,4 +165,4 @@ A Mexican license is valid for driving in most U.S. states (rules vary by state)
 
 ---
 
-*Last updated: 2026-12-11. Fees, requirements and procedures change. Verify current requirements with the Secretaría de Transporte before your visit.*
+*Last updated: 2026-12-12. Fees, requirements and procedures change. Verify current requirements with the Secretaría de Transporte before your visit.*

@@ -157,8 +157,14 @@
         "is_correct": true
       }
     ],
-    "explanation_en": "A first offense of driving at the third degree of intoxication is penalized with 36 hours of administrative detention, plus the corresponding fines. The detention is non-commutable: it cannot be exchanged for a fine, so the full 36 hours must be served. License suspension or cancellation is not the penalty the law sets for this case. 2026 update: the current law measures alcohol by breathalyzer (limit 0.25 mg/L of exhaled air), and 2026 reports describe 24 to 36 hours of detention at the highest levels. On the exam, choose the official answer: 36 hours.",
-    "explanation_es": "A quien conduce por primera vez en tercer grado de ebriedad se le sanciona con 36 horas de arresto administrativo, además de las multas correspondientes. El arresto es inconmutable: no puede cambiarse por una multa, así que deben cumplirse las 36 horas completas. La suspensión o cancelación de la licencia no es la sanción que la ley establece para este caso. Actualización 2026: la ley vigente mide el alcohol con alcoholímetro (límite de 0.25 mg/L de aire espirado) y reportes de 2026 describen arresto de 24 a 36 horas en los niveles más altos. En el examen, elija la respuesta oficial: 36 horas.",
+    "explanation_en": "A first offense of driving at the third degree of intoxication is penalized with 36 hours of administrative detention, plus the corresponding fines. The detention is non-commutable: it cannot be exchanged for a fine, so the full 36 hours must be served. License suspension or cancellation is not the penalty the law sets for this case.",
+    "explanation_es": "A quien conduce por primera vez en tercer grado de ebriedad se le sanciona con 36 horas de arresto administrativo, además de las multas correspondientes. El arresto es inconmutable: no puede cambiarse por una multa, así que deben cumplirse las 36 horas completas. La suspensión o cancelación de la licencia no es la sanción que la ley establece para este caso.",
+    "current_law": {
+      "en": "Penalties now depend on the breath-alcohol level, not “degrees.” From 0.25 to 0.40 mg/L: a fine of 150 to 200 UMA (Mexico's indexed unit for fines). From 0.41 to 0.65 mg/L: 12 to 24 hours of detention that cannot be exchanged for a fine, and the car goes to the impound lot. Above 0.65 mg/L: 24 to 36 hours. A second offense within two years cancels the license permanently.",
+      "es": "La sanción ahora depende del alcohol en aire espirado, ya no de “grados”. De 0.25 a 0.40 mg/L: multa de 150 a 200 UMA. De 0.41 a 0.65 mg/L: arresto inconmutable de 12 a 24 horas y su auto se envía al depósito. Más de 0.65 mg/L: arresto de 24 a 36 horas. Si reincide en un plazo de dos años, la licencia se cancela de forma definitiva.",
+      "citation": "Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco, arts. 374, 376",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Leyes/Documentos_PDF-Leyes/Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-091226.pdf"
+    },
     "vocabulary": [
       {
         "es": "vehículo automotor",
@@ -223,6 +229,12 @@
     ],
     "explanation_en": "Paying a traffic fine within the first 5 business days earns a 50% discount. Don't confuse business days with calendar days: weekends and holidays do not count.",
     "explanation_es": "Si paga una multa de tránsito dentro de los primeros 5 días hábiles, obtiene un descuento del 50%. No confunda días hábiles con días naturales: los fines de semana y los días festivos no cuentan.",
+    "current_law": {
+      "en": "The 50% discount now applies if you pay within the first 30 business days, so paying within 5 days still qualifies. From business day 31 to 50, the discount is 25%.",
+      "es": "El descuento de 50% ahora aplica si paga dentro de los primeros 30 días hábiles, así que pagar en 5 días sigue contando. Del día hábil 31 al 50, el descuento es de 25%.",
+      "citation": "Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco, art. 392",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Leyes/Documentos_PDF-Leyes/Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-091226.pdf"
+    },
     "vocabulary": [
       {
         "es": "infracción",
@@ -341,8 +353,14 @@
         "is_correct": true
       }
     ],
-    "explanation_en": "A pickup may carry only the number of people specified on its vehicle registration card. It does not depend on how many can sit down or who has protective equipment; the registration card sets the legal limit for that specific vehicle. 2026 update: the law named in this question has since been replaced; the law in force is the Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco (2022). The exam answer is unchanged.",
-    "explanation_es": "Una pick up solo puede transportar el número de personas que especifica su tarjeta de circulación. No depende de cuántas personas puedan ir sentadas ni de quién tenga equipo de protección; la tarjeta de circulación fija el límite legal para ese vehículo en particular. Actualización 2026: la ley que menciona esta pregunta fue reemplazada; la vigente es la Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco (2022). La respuesta del examen no cambia.",
+    "explanation_en": "A pickup may carry only the number of people specified on its vehicle registration card. It does not depend on how many can sit down or who has protective equipment; the registration card sets the legal limit for that specific vehicle.",
+    "explanation_es": "Una pick up solo puede transportar el número de personas que especifica su tarjeta de circulación. No depende de cuántas personas puedan ir sentadas ni de quién tenga equipo de protección; la tarjeta de circulación fija el límite legal para ese vehículo en particular.",
+    "current_law": {
+      "en": "The law named in this question has been replaced by the Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco (2022). The rule is unchanged: the registration card sets the passenger limit.",
+      "es": "La ley que menciona esta pregunta fue reemplazada por la Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco (2022). La regla no cambia: la tarjeta de circulación fija el límite de pasajeros.",
+      "citation": "Ley de Movilidad, Seguridad Vial y Transporte del Estado de Jalisco, art. 364",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Leyes/Documentos_PDF-Leyes/Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-091226.pdf"
+    },
     "vocabulary": [
       {
         "es": "pick up",
@@ -841,8 +859,14 @@
         "is_correct": true
       }
     ],
-    "explanation_en": "Under the transit law, driving drunk or under the influence of drugs is a traffic violation and an administrative offense. It is handled administratively, with fines and detention, rather than as a crime. That is why “a traffic violation and a crime” is the tempting wrong answer.",
-    "explanation_es": "Según la ley de tránsito, manejar en estado de ebriedad o bajo el influjo de drogas es una infracción y una falta administrativa. Se atiende por la vía administrativa, con multas y arresto, y no como un delito. Por eso “infracción y delito” es la respuesta incorrecta que más confunde.",
+    "explanation_en": "Under the transit law in the official guide, driving drunk or under the influence of drugs is a traffic violation and an administrative offense, penalized with fines and detention. That is the official answer; “a traffic violation and a crime” is the tempting wrong option.",
+    "explanation_es": "Según la ley de tránsito de la guía oficial, manejar en estado de ebriedad o bajo el influjo de drogas es una infracción y una falta administrativa, que se sanciona con multas y arresto. Esa es la respuesta oficial; “infracción y delito” es la opción incorrecta que más confunde.",
+    "current_law": {
+      "en": "In some cases, such as when another traffic violation is also committed, driving with more than 0.65 mg/L of breath alcohol or under drugs that impair driving can also be prosecuted as a traffic crime: 60 to 120 days of community service, a fine of 150 to 250 UMA, and a driving ban of 3 months to 2 years.",
+      "es": "En algunos casos, por ejemplo cuando además se comete otra infracción de tránsito, manejar con más de 0.65 mg/L de alcohol en aire espirado o bajo el influjo de drogas que afecten su capacidad para manejar también puede perseguirse como delito de tránsito: de 60 a 120 jornadas de trabajo comunitario, multa de 150 a 250 UMA e inhabilitación para manejar de 3 meses a 2 años.",
+      "citation": "Código Penal para el Estado Libre y Soberano de Jalisco, art. 122",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/C%F3digos/Documentos_PDF-C%F3digos/C%F3digo%20Penal%20para%20el%20Estado%20Libre%20y%20Soberano%20de%20Jalisco%20-271026.pdf"
+    },
     "vocabulary": [
       {
         "es": "estado de ebriedad",
@@ -1027,6 +1051,12 @@
     ],
     "explanation_en": "A child under three may ride in the front seat only if the vehicle has no rear seats and the child is in a proper car seat. Holding a child in your arms is never acceptable, even if you are wearing a seat belt. In a crash, the force would tear the child from your arms.",
     "explanation_es": "Un menor de tres años solo puede ir en el asiento delantero si el vehículo no tiene asientos traseros y el niño va en un asiento de seguridad adecuado. Llevar a un niño en brazos nunca es aceptable, aunque usted lleve puesto el cinturón de seguridad. En un choque, la fuerza del impacto arrancaría al niño de sus brazos.",
+    "current_law": {
+      "en": "The rule now covers all children under 12, not only under 3. They ride in the back seat in a car seat or booster suited to their weight and height. Only in a vehicle with no back seat may they ride in front, properly restrained, with the passenger airbag turned off if the car allows it.",
+      "es": "La regla ahora aplica a todos los menores de 12 años, no solo a los menores de 3. Deben viajar en el asiento trasero, en silla o asiento elevador adecuado a su peso y talla. Solo si el vehículo no tiene asientos traseros pueden ir adelante, con el sistema de retención adecuado y la bolsa de aire del copiloto desactivada, si el auto lo permite.",
+      "citation": "Reglamento de la Ley de Movilidad, arts. 78–80",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Reglamentos/Documentos_PDF-Reglamentos/Reglamento%20de%20la%20Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-230224.pdf"
+    },
     "vocabulary": [
       {
         "es": "menor de tres años",
@@ -1283,6 +1313,12 @@
     ],
     "explanation_en": "A chauffeur license is required to drive any cargo vehicle with a load capacity of up to 3,500 kilograms, or public service cars. It is a step above the standard driver's license (automovilista) that most drivers hold. The public transportation services driver's license is a separate category.",
     "explanation_es": "Para conducir cualquier vehículo de carga con capacidad de hasta 3,500 kilogramos, o automóviles de servicio público, se requiere licencia de chofer. Es un nivel por encima de la licencia de automovilista que tiene la mayoría de los conductores. La licencia de conductor de servicios de transporte público es una categoría distinta.",
+    "current_law": {
+      "en": "The “chofer” license no longer exists. Pickups with up to 3,000 kg of cargo now need a type B+E license, vehicles with more than 3,000 kg of cargo need a C1, and taxis need a C3.",
+      "es": "Ya no existe la licencia de chofer. Para camionetas pick up de hasta 3,000 kg de carga se requiere licencia tipo B+E; para vehículos de más de 3,000 kg de carga, la C1, y para taxi, la C3.",
+      "citation": "Ley de Movilidad, art. 180; Reglamento de la Ley de Movilidad, art. 119",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Reglamentos/Documentos_PDF-Reglamentos/Reglamento%20de%20la%20Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-230224.pdf"
+    },
     "vocabulary": [
       {
         "es": "transporte de carga",
@@ -1347,6 +1383,12 @@
     ],
     "explanation_en": "A left turn on red is allowed only from one one-way street onto another, after a full stop, giving pedestrians the right of way, where no sign prohibits it, and never in a public passenger transit vehicle. The other “yes” option is wrong because it allows turning from a two-way avenue, which is not permitted.",
     "explanation_es": "La vuelta a la izquierda con semáforo en rojo solo está permitida de una calle de un solo sentido a otra, previo alto total, respetando la prelación de paso del peatón, sin señalamiento que lo prohíba y nunca en un vehículo de servicio colectivo público de pasajeros. La otra opción afirmativa es incorrecta porque permite dar vuelta desde una avenida de doble sentido, lo cual no está permitido.",
+    "current_law": {
+      "en": "The current rules are stricter: a continuous turn on red is allowed only from a one-way street onto another one-way street, and only where a sign expressly permits it. Public passenger transport may never do it.",
+      "es": "Las reglas vigentes son más estrictas: la vuelta continua con luz roja solo se permite de una calle de un solo sentido a otra de un solo sentido, y únicamente donde un señalamiento lo autorice de forma expresa. El transporte público de pasajeros nunca puede hacerla.",
+      "citation": "Reglamento de la Ley de Movilidad, art. 61",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Reglamentos/Documentos_PDF-Reglamentos/Reglamento%20de%20la%20Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-230224.pdf"
+    },
     "vocabulary": [
       {
         "es": "vuelta a la izquierda",
@@ -2231,6 +2273,12 @@
     ],
     "explanation_en": "On roads next to a school, the speed limit is 25 km/h (about 15 mph) during arrival and dismissal hours. This protects children who are crossing streets and gathering near school entrances. Remember: school zone at arrival or dismissal time means 25 km/h.",
     "explanation_es": "En vialidades que colindan con una escuela, el límite de velocidad es de 25 km/h durante los horarios de entrada y salida. Esto protege a los niños que cruzan la calle y se reúnen cerca de las entradas escolares. Recuerde: zona escolar en horario de entrada o salida significa 25 km/h.",
+    "current_law": {
+      "en": "The current limits are lower than the guide's. At school arrival and dismissal times the maximum is 20 km/h with no tolerance, and on streets bordering the school you must slow to 10 km/h.",
+      "es": "Los límites vigentes son menores que los de la guía. En horarios de entrada y salida escolar la velocidad máxima es de 20 km/h sin tolerancia, y en las calles que colindan con la escuela debe bajar a 10 km/h.",
+      "citation": "Ley de Movilidad, art. 124; Reglamento de la Ley de Movilidad, arts. 87–88",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Reglamentos/Documentos_PDF-Reglamentos/Reglamento%20de%20la%20Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-230224.pdf"
+    },
     "vocabulary": [
       {
         "es": "velocidad máxima",
@@ -2291,6 +2339,12 @@
     ],
     "explanation_en": "On city arterial roads with no posted signs, the maximum speed is 50 km/h (about 31 mph). This is the assumed limit unless signs say otherwise. Think of it as the baseline city speed.",
     "explanation_es": "En las arterias de la ciudad sin señalamiento, la velocidad máxima es de 50 km/h. Este es el límite que se aplica salvo que las señales indiquen otra cosa. Considérelo la velocidad base en la ciudad.",
+    "current_law": {
+      "en": "50 km/h is still the limit where none is posted (with no tolerance) and on primary roads without controlled access. On secondary and local streets, the current law caps speed at 30 km/h.",
+      "es": "50 km/h sigue siendo el límite donde no hay señalamiento (sin tolerancia) y en vialidades primarias sin acceso controlado. En vialidades secundarias y terciarias, la ley vigente limita la velocidad a 30 km/h.",
+      "citation": "Ley de Movilidad, art. 124; Reglamento de la Ley de Movilidad, art. 88",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Leyes/Documentos_PDF-Leyes/Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-091226.pdf"
+    },
     "vocabulary": [
       {
         "es": "velocidad máxima",
@@ -2601,8 +2655,14 @@
         "is_correct": false
       }
     ],
-    "explanation_en": "Every vehicle that is not public transportation must carry third-party liability insurance covering damage to property and persons for at least 6,000 days of minimum wage. Full coverage is not required by this rule. The legal minimum is third-party liability at the 6,000-day amount, not 1,000. 2026 update: third-party liability insurance is still mandatory under the current law, and fines are now set in UMA (Mexico's indexed unit) instead of days of minimum wage. On the exam, choose the official 6,000-day answer.",
-    "explanation_es": "Todo vehículo que no sea de transporte público debe contar con una póliza de seguro de daños a terceros en sus bienes y sus personas por al menos 6,000 días de salario mínimo. Esta regla no exige cobertura amplia. El mínimo legal es la responsabilidad civil por daños a terceros con una suma de 6,000 días, no de 1,000. Actualización 2026: el seguro de responsabilidad civil sigue siendo obligatorio con la ley vigente, y las multas ahora se fijan en UMA en lugar de días de salario mínimo. En el examen, elija la respuesta oficial de 6,000 días.",
+    "explanation_en": "Every vehicle that is not public transportation must carry third-party liability insurance covering damage to property and persons for at least 6,000 days of minimum wage. Full coverage is not required by this rule. The legal minimum is third-party liability at the 6,000-day amount, not 1,000.",
+    "explanation_es": "Todo vehículo que no sea de transporte público debe contar con una póliza de seguro de daños a terceros en sus bienes y sus personas por al menos 6,000 días de salario mínimo. Esta regla no exige cobertura amplia. El mínimo legal es la responsabilidad civil por daños a terceros con una suma de 6,000 días, no de 1,000.",
+    "current_law": {
+      "en": "Third-party liability insurance is still mandatory. The minimum is now set in UMA (Mexico's indexed unit) instead of days of minimum wage: 4,000 UMA for damage to property and persons, and 25,000 UMA in case of death.",
+      "es": "El seguro de responsabilidad civil por daños a terceros sigue siendo obligatorio. La suma mínima ahora se fija en UMA en lugar de días de salario mínimo: 4,000 UMA por daños a bienes y personas, y 25,000 UMA en caso de fallecimiento.",
+      "citation": "Reglamento de la Ley de Movilidad, art. 69",
+      "source_url": "https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/legislacion/Reglamentos/Documentos_PDF-Reglamentos/Reglamento%20de%20la%20Ley%20de%20Movilidad,%20Seguridad%20Vial%20y%20Transporte%20del%20Estado%20de%20Jalisco-230224.pdf"
+    },
     "vocabulary": [
       {
         "es": "vías públicas",

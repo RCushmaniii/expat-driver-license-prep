@@ -5,6 +5,7 @@ import { loadQuestions } from "@lib/question-bank";
 import { createCard, reviewCard, isDue, sortByPriority } from "@lib/spaced-repetition";
 import { getAllSRCards, saveSRCard } from "@lib/progress-store";
 import SpeakerButton from "./SpeakerButton";
+import CurrentLawNote from "./CurrentLawNote";
 import BilingualToggle from "./BilingualToggle";
 import VoiceSettings from "./VoiceSettings";
 
@@ -260,7 +261,7 @@ export default function FlashcardDeck() {
                   )}
                   {opt.is_correct && (
                     <span className="ml-2 text-success font-semibold text-sm">
-                      &#10003; Correct
+                      ✓ Correct
                     </span>
                   )}
                 </div>
@@ -272,6 +273,7 @@ export default function FlashcardDeck() {
               <p className="text-sm text-text-secondary leading-relaxed">
                 {currentQuestion.explanation_en}
               </p>
+              {currentQuestion.current_law && <CurrentLawNote note={currentQuestion.current_law} />}
             </div>
 
             {/* Rating buttons */}

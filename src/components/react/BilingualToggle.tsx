@@ -29,7 +29,7 @@ export default function BilingualToggle({ mode, onChange }: Props) {
           aria-checked={mode === opt.value}
           title={opt.hint}
           onClick={() => onChange(opt.value)}
-          className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+          className={`min-h-10 px-3.5 text-sm font-medium rounded-md transition-colors ${
             mode === opt.value ? "bg-navy text-white" : "text-text-secondary hover:text-navy"
           }`}
         >

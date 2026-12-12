@@ -1,9 +1,27 @@
 ---
 import MainLayout from "@layouts/MainLayout.astro";
 import Breadcrumb from "@components/astro/Breadcrumb.astro";
-import harvestedSigns from "../../public/data/jalisco/harvested-signs.json";
+import fs from "node:fs";
+import path from "node:path";
+import harvested from "../../public/data/jalisco/harvested-signs.json";
 
 const breadcrumbs = [{ label: "Attributions" }];
+
+// Credit only images the site actually serves. The harvest recorded some files as
+// .png that are stored as .svg (and vice versa), so resolve the file on disk.
+const publicDir = path.join(process.cwd(), "public");
+const onDisk = (p: string) => fs.existsSync(path.join(publicDir, p));
+const resolveFile = (p: string) =>
+  [p, p.replace(/\.png$/, ".svg"), p.replace(/\.svg$/, ".png")].find(onDisk) ?? null;
+const harvestedSigns = harvested
+  .map((s) => ({ ...s, file: resolveFile(s.localPath) }))
+  .filter((s): s is typeof s & { file: string } => s.file !== null);
+
+// Signs served from Wikimedia Commons files marked public domain (checked 2026-12-12).
+const publicDomainCodes = [
+  "SP-16", "SP-18", "SP-20", "SP-21", "SP-24", "SP-27", "SP-31", "SP-32", "SP-35", "SP-39", "SP-41",
+  "SR-15", "SR-24", "SR-29", "SR-30", "SR-31", "SR-33",
+].filter((code) => onDisk(`signs/${code}.svg`));
 
 // Group signs by category for organized display
 const categories = new Map<string, typeof harvestedSigns>();
@@ -15,6 +33,7 @@ for (const sign of harvestedSigns) {
 
 const categoryNames: Record<string, string> = {
   warning: "Warning Signs (SP — Preventivas)",
+  "construction-warning": "Construction Warning Signs (Protección en obras)",
   restrictive: "Regulatory Signs (SR — Restrictivas)",
   prohibitive: "Prohibitive Signs (SR — Prohibitivas)",
   informational: "Informational Signs",
@@ -34,20 +53,13 @@ const categoryNames: Record<string, string> = {
 
     <div class="card mb-6">
       <p class="text-text-secondary text-sm">
-        Road sign images on this site are sourced from
+        Road sign images on this site are sourced from{" "}
         <a href="https://commons.wikimedia.org/wiki/Category:SVG_road_signs_in_Mexico"
-          class="text-navy hover:underline" target="_blank" rel="noopener noreferrer">
-          Wikimedia Commons
-        </a>
-        and are licensed under the
+          class="text-navy hover:underline" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>{" "}
+        and are licensed under the{" "}
         <a href="https://creativecommons.org/licenses/by-sa/4.0/"
-          class="text-navy hover:underline" target="_blank" rel="noopener noreferrer">
-          Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-        </a> license.
-      </p>
-      <p class="text-text-muted text-xs mt-2">
-        This page is auto-generated from sign metadata at build time.
-        Last build: {new Date().toISOString().split("T")[0]}
+          class="text-navy hover:underline" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</a>{" "}
+        license, unless listed below as public domain.
       </p>
     </div>
 
@@ -76,7 +88,7 @@ const categoryNames: Record<string, string> = {
                     <td class="py-2 pr-4 font-mono text-navy">{sign.code}</td>
                     <td class="py-2 pr-4">
                       <img
-                        src={`/${sign.localPath}`}
+                        src={`/${sign.file}`}
                         alt={`Sign ${sign.code}`}
                         class="w-8 h-8 object-contain"
                         loading="lazy"
@@ -100,6 +112,33 @@ const categoryNames: Record<string, string> = {
           </div>
         </div>
       ))
+    )}
+
+    {publicDomainCodes.length > 0 && (
+      <div class="mb-8">
+        <h2 class="text-lg font-semibold text-navy mb-3">
+          Public domain signs
+          <span class="text-text-muted font-normal text-sm ml-2">({publicDomainCodes.length})</span>
+        </h2>
+        <p class="text-sm text-text-secondary mb-3">
+          These files are marked public domain on Wikimedia Commons. No attribution is required; we credit them anyway.
+        </p>
+        <ul class="flex flex-wrap gap-2">
+          {publicDomainCodes.map((code) => (
+            <li>
+              <a
+                href={`https://commons.wikimedia.org/wiki/File:MX_road_sign_${code}.svg`}
+                class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-white px-2.5 py-1.5 text-xs text-navy hover:border-navy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img src={`/signs/${code}.svg`} alt="" class="h-6 w-6 object-contain" loading="lazy" />
+                <span class="font-mono">{code}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     )}
   </div>
 </MainLayout>

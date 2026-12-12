@@ -119,7 +119,7 @@ export default function ProgressBackup() {
         {persisted ? (
           <span className="rounded-full bg-success-bg text-success font-medium px-3 py-1">Protected from automatic cleanup</span>
         ) : (
-          <button type="button" onClick={protect} className="rounded-full border border-border px-3 py-1 font-medium text-navy hover:border-navy">
+          <button type="button" onClick={protect} className="min-h-11 rounded-lg border border-navy px-4 py-2 font-medium text-navy hover:bg-surface">
             Keep my progress safe in this browser
           </button>
         )}

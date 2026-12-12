@@ -12,6 +12,16 @@ export interface VocabularyItem {
   en: string;
 }
 
+export interface CurrentLawNote {
+  en: string;
+  /** Mexican Professional Spanish, usted. */
+  es: string;
+  /** Law and article, e.g. "Ley de Movilidad, art. 392". */
+  citation: string;
+  /** Official text of the law (Congreso de Jalisco). */
+  source_url: string;
+}
+
 export interface Question {
   id: string;
   question_number: number;
@@ -27,6 +37,8 @@ export interface Question {
   options: QuestionOption[];
   explanation_en: string;
   explanation_es: string;
+  /** Where current law differs from the official guide; the exam still grades the official key. */
+  current_law?: CurrentLawNote;
   vocabulary: VocabularyItem[];
   has_image: boolean;
   image_ref: string | null;

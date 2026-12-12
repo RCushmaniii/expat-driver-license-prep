@@ -115,7 +115,7 @@ Without keys, those features degrade gracefully — the rest of the app works no
 **Phase 2 Target (Public Launch):**
 
 - 500 unique visitors/month within 3 months of launch
-- Expansion to the next regions: CDMX, then Costa Rica (waitlist live on the homepage)
+- Expansion to the next regions: CDMX, then Costa Rica
 - At least one user-reported exam pass using the tool
 
 ## Contact

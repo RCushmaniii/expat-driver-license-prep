@@ -67,6 +67,8 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
+  // Set by links like ?mode=practice&start=1 so a visitor lands on question 1, not the mode picker.
+  const autoStartRef = useRef(false);
 
   const byId = useMemo(() => new Map(allQuestions.map((q) => [q.id, q])), [allQuestions]);
   const examQuestions = useMemo(
@@ -91,6 +93,13 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
         if (m === "practice" || m === "test-day" || m === "topic" || m === "mistakes") setMode(m);
         const c = params.get("category");
         if (c && q.some((x) => x.category === c)) setCategory(c as QuestionCategory);
+        // Never auto-start the timed test-day mode: starting its clock must be a deliberate tap.
+        if (params.get("start") === "1" && m !== "test-day") {
+          autoStartRef.current = true;
+          params.delete("start");
+          const qs = params.toString();
+          window.history.replaceState(null, "", window.location.pathname + (qs ? `?${qs}` : ""));
+        }
         setLoading(false);
       })
       .catch(() => {
@@ -185,6 +194,14 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
     },
     [allQuestions, category, mistakes, questionsPerExam, timeLimitMinutes],
   );
+
+  // Deep-link auto-start, once the bank is loaded. An unfinished exam wins: the
+  // ready screen then leads with "Pick up where you left off".
+  useEffect(() => {
+    if (loading || !autoStartRef.current || view !== "ready") return;
+    autoStartRef.current = false;
+    if (!resumable) start(mode);
+  }, [loading, view, resumable, mode, start]);
 
   const resume = () => {
     if (!resumable) return;
@@ -317,7 +334,7 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
       (mode === "topic" && !category) || (mode === "mistakes" && mistakes.length === 0);
 
     return (
-      <div ref={topRef} className="space-y-5">
+      <div ref={topRef} className="space-y-5 pb-24 sm:pb-0">
         {resumable && (
           <div className="card border-navy/30 bg-navy/[0.03] flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
             <div>
@@ -418,9 +435,16 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
             </div>
           )}
 
-          <button type="button" onClick={() => start(mode)} disabled={disabled} className="btn-primary text-lg px-10 disabled:opacity-50 disabled:cursor-not-allowed">
-            {mode === "test-day" ? "Start the clock" : "Start"}
-          </button>
+          <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface-white/95 px-4 py-3 backdrop-blur sm:static sm:z-auto sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+            <button
+              type="button"
+              onClick={() => start(mode)}
+              disabled={disabled}
+              className="btn-primary w-full text-lg px-10 sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {mode === "test-day" ? "Start the clock" : `Start: ${MODE_COPY[mode].title.toLowerCase()}`}
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -507,7 +531,7 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
           position={session.currentIndex + 1}
         />
 
-        <div className="max-w-4xl mx-auto py-6">
+        <div className="max-w-4xl mx-auto py-6 pb-28 sm:pb-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <span className="text-sm font-medium text-text-secondary">
               {MODE_COPY[session.mode].title}
@@ -515,7 +539,10 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
             </span>
             {!testDay && (
               <div className="flex flex-wrap items-center gap-2">
-                <VoiceSettings />
+                {/* Phones: voice is chosen on the start screen; keep the question near the top. */}
+                <span className="hidden sm:contents">
+                  <VoiceSettings />
+                </span>
                 <BilingualToggle mode={displayMode} onChange={setDisplayMode} />
               </div>
             )}
@@ -532,25 +559,28 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
             testDay={testDay}
           />
 
-          <div className="mt-5 flex items-center justify-between gap-3">
-            {testDay ? (
-              <button
-                type="button"
-                onClick={goPrev}
-                disabled={session.currentIndex === 0}
-                className="btn-ghost px-4 disabled:opacity-40"
-              >
-                ← Anterior
-              </button>
-            ) : (
-              <span />
-            )}
-            {(testDay ? Boolean(selected) : session.revealed) && (
-              <button type="button" onClick={goNext} className="btn-primary">
-                {isLast ? (testDay ? "Terminar examen" : "See results") : testDay ? "Siguiente →" : "Next question →"}
-              </button>
-            )}
-          </div>
+          {/* Phones: the action bar is pinned to the bottom so "Next" is never a scroll away. */}
+          {(testDay || session.revealed) && (
+            <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-border bg-surface-white/95 px-4 py-3 backdrop-blur sm:static sm:z-auto sm:mt-5 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+              {testDay ? (
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  disabled={session.currentIndex === 0}
+                  className="btn-ghost px-4 disabled:opacity-40"
+                >
+                  ← Anterior
+                </button>
+              ) : (
+                <span />
+              )}
+              {(testDay ? Boolean(selected) : session.revealed) && (
+                <button type="button" onClick={goNext} className="btn-primary flex-1 sm:flex-none">
+                  {isLast ? (testDay ? "Terminar examen" : "See results") : testDay ? "Siguiente →" : "Next question →"}
+                </button>
+              )}
+            </div>
+          )}
           {testDay && (
             <p className="mt-4 text-center text-xs text-text-muted">
               Test-day mode is Spanish only on purpose. Unsure of a word? Finish first — every question is reviewed with

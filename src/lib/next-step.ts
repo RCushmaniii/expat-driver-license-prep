@@ -31,7 +31,7 @@ export function recommendNext(s: StudySnapshot): NextAction[] {
       id: "first-exam",
       title: "Find out where you stand",
       detail: "Take one practice exam. It takes about 10 minutes and shows exactly what to study.",
-      href: `${BASE}/exam?mode=practice`,
+      href: `${BASE}/exam?mode=practice&start=1`,
       cta: "Start a practice exam",
     });
     actions.push({
@@ -49,7 +49,7 @@ export function recommendNext(s: StudySnapshot): NextAction[] {
       id: "mistakes",
       title: `Fix ${s.mistakes} question${s.mistakes === 1 ? "" : "s"} you missed`,
       detail: "Answer each one correctly and it leaves the list.",
-      href: `${BASE}/exam?mode=mistakes`,
+      href: `${BASE}/exam?mode=mistakes&start=1`,
       cta: "Fix my mistakes",
     });
   }
@@ -79,7 +79,7 @@ export function recommendNext(s: StudySnapshot): NextAction[] {
       id: "practice",
       title: "Take another practice exam",
       detail: "Aim for three in a row at 90% or better before test day.",
-      href: `${BASE}/exam?mode=practice`,
+      href: `${BASE}/exam?mode=practice&start=1`,
       cta: "Practice exam",
     });
   }

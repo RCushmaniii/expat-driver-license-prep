@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getStats, getExamHistory } from "@lib/progress-store";
-import { getOutcomes, mistakeIds, loadSession } from "@lib/exam-session";
+import { getOutcomes, mistakeIds, loadSession, type ExamSession } from "@lib/exam-session";
 import { recommendNext, type NextAction } from "@lib/next-step";
 
 /**
@@ -10,7 +10,7 @@ import { recommendNext, type NextAction } from "@lib/next-step";
 export default function NextStep() {
   const [actions, setActions] = useState<NextAction[] | null>(null);
   const [summary, setSummary] = useState<string | null>(null);
-  const [resume, setResume] = useState(false);
+  const [resume, setResume] = useState<ExamSession | null>(null);
 
   useEffect(() => {
     const stats = getStats();
@@ -34,14 +34,17 @@ export default function NextStep() {
         `${stats.totalExams} exam${stats.totalExams === 1 ? "" : "s"} taken · last score ${Math.round(last * 100)}% · ${stats.cardsStudied} flashcards studied`,
       );
     }
-    setResume(loadSession() !== null);
+    setResume(loadSession());
   }, []);
 
   if (!actions) {
     return <div className="card h-40 animate-pulse" aria-hidden="true" />;
   }
 
+  // An unfinished exam is always the next step; the usual recommendation moves into the list below.
   const [primary, ...rest] = actions;
+  const listed = resume ? actions.filter((a) => a.id !== "first-exam" && a.id !== "practice") : rest;
+  const answered = resume ? Object.keys(resume.answers).length : 0;
 
   return (
     <section className="card border-navy/20" aria-labelledby="next-step-heading">
@@ -52,29 +55,33 @@ export default function NextStep() {
         {summary && <p className="text-xs text-text-muted">{summary}</p>}
       </div>
 
-      {resume && (
-        <a
-          href="/countries/mexico/jalisco/exam"
-          className="mb-4 flex items-center justify-between gap-3 rounded-lg bg-navy/[0.04] border border-navy/15 px-4 py-3 text-sm hover:border-navy/40 transition-colors"
-        >
-          <span className="text-navy font-medium">You have an unfinished exam</span>
-          <span className="text-navy-light font-semibold">Resume →</span>
-        </a>
+      {resume ? (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+          <div>
+            <p className="font-semibold text-navy text-lg leading-snug">Finish your exam</p>
+            <p className="text-sm text-text-secondary mt-1">
+              {answered} of {resume.questionIds.length} questions answered. It picks up exactly where you stopped.
+            </p>
+          </div>
+          <a href="/countries/mexico/jalisco/exam" className="btn-primary shrink-0">
+            Resume exam
+          </a>
+        </div>
+      ) : (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+          <div>
+            <p className="font-semibold text-navy text-lg leading-snug">{primary.title}</p>
+            <p className="text-sm text-text-secondary mt-1">{primary.detail}</p>
+          </div>
+          <a href={primary.href} className="btn-primary shrink-0">
+            {primary.cta}
+          </a>
+        </div>
       )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-        <div>
-          <p className="font-semibold text-navy text-lg leading-snug">{primary.title}</p>
-          <p className="text-sm text-text-secondary mt-1">{primary.detail}</p>
-        </div>
-        <a href={primary.href} className="btn-primary shrink-0">
-          {primary.cta}
-        </a>
-      </div>
-
-      {rest.length > 0 && (
+      {listed.length > 0 && (
         <ul className="mt-4 pt-4 border-t border-border divide-y divide-border">
-          {rest.map((a) => (
+          {listed.map((a) => (
             <li key={a.id}>
               <a href={a.href} className="flex items-center justify-between gap-3 py-2.5 group">
                 <span>

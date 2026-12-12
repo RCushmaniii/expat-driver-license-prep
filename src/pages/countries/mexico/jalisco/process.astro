@@ -28,7 +28,6 @@ const jsonLd = {
 };
 
 const breadcrumbs = [
-  { label: "Mexico", href: "#" },
   { label: "Jalisco", href: "/countries/mexico/jalisco/" },
   { label: "License Process" },
 ];
@@ -42,14 +41,14 @@ const breadcrumbs = [
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb items={breadcrumbs} />
 
-    <div class="card">
+    <div class="sm:rounded-lg sm:border sm:border-border sm:bg-surface-white sm:p-8 sm:shadow-sm">
       <ProcessGuide markdown={processMarkdown} />
     </div>
 
     <div class="mt-6">
       <ContentProvenance
         label="Guide last reviewed"
-        date="2026-03-03"
+        date="2026-12-12"
         sourceName="Secretaría de Transporte Jalisco"
         sourceUrl="https://www.jalisco.gob.mx/es/gobierno/funcionarios/secretaria-de-transporte"
       />
