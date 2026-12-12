@@ -4,6 +4,80 @@ Entries are newest-first. Each entry documents one Claude Code working session.
 
 ---
 
+## Open Items
+
+> Standing register. Not a dated entry — it is the CURRENT state of what is unfinished.
+> **An item leaves this list only when it has been verified end to end.**
+
+### Local `source/` folder is corrupted (all null bytes)
+
+**High** · opened 2026-12-11 · blocks: re-auditing any question against the original PDFs
+
+Every file in the gitignored `source/` folder, including `Guia.Examen.Licencia.pdf`, is zero-filled. Not in git, so not recoverable from the repo.
+
+**Next:** restore `source/` from a backup or cloud copy, or re-download the official guide from milicencia.jalisco.gob.mx.
+
+### Exam format and policies are unverified
+
+**Medium** · opened 2026-12-11 · blocks: stating the format as fact in copy
+
+20 questions / 16 to pass / 30 minutes, English availability, interpreters and retake waits have no official source. `meta.json` marks `format_verified: false` and the site hedges.
+
+**Next:** call SETRAN at (33) 3819 2400 (ext. 12419, 12425 or 12426), then update `meta.json` and the process guide.
+
+### Doubtful official answer keys kept as-is
+
+**Low** · opened 2026-12-11 · blocks: nothing; explanations are honest about it
+
+jalisco-083 (driving styles), jalisco-092 (1 mm tread vs 1.6 mm), jalisco-014 (drunk driving framed as administrative). jalisco-059 stays excluded from exams.
+
+**Next:** change a key only with a verified official source.
+
+### Astro held at ~7.4.4
+
+**Low** · opened 2026-12-11 · blocks: nothing
+
+Astro 7.5 failed the local build on the `@vercel/analytics` script. The `path-to-regexp` override must stay capped at `^6.3.0`; an open range resolves to 9.x and breaks the Vercel adapter.
+
+**Next:** retest Astro 7.5+ in the next monthly Dependabot pass.
+
+---
+
+## Session: 2026-12-11
+
+### Accomplished
+
+- PR #75 merged (ebfa68e), live on https://getexpatdrive.com and smoke-tested in production.
+- Translations: all 103 questions rewritten to `docs/TRANSLATION_STYLE.md`; toggle now Español / English / Literal (the "official government English" claim was false and is gone sitewide). Official Spanish repaired (314 stripped accents, scrambled 025 options) and shown in sentence case via new `question_es`; answer keys unchanged. Explanations and vocabulary rewritten in es-MX. 2026 updates on 003, 006, 042.
+- Practice: test-day simulation (ALL-CAPS Spanish, 30-min clock, no feedback), topic drills, fix-my-mistakes, resume after refresh, keyboard answering; Trap Words page (16 words, verbatim exam examples, quiz); hub "Your next step" panel.
+- Voice: Azure es-MX DragonHD (Dalia, Jorge) with standard-voice fallback, voice picker, slow mode. TTS route is GET, CDN-cached (production: 2.9 s miss, 345 ms hit) and returns 403 for non-study text. Fixed nested-button hydration error on signs.
+- Facts: 2026 fees, documents, simulator offices and sources verified into `meta.json`, process guide, ExamInfo and FAQ JSON-LD.
+- AI routes on `claude-haiku-5-5` (effort low, 1024 max output, text read by block type): about a tenth of the per-token price, 1.2 s vs 2.0 s in a live A/B.
+- Deps: Anthropic SDK 1.x, TS 6, Vitest 5, Astro 7.4, React 19.3, Tailwind 4.3; removed unused `@sentry/node`; closed Dependabot #69–#74 as superseded.
+- Tests 74 → 106, including a content-quality gate over every question, translation and vocab term.
+
+### Decisions Made
+
+- Did not import the official 2013 guide's 47 extra questions: no answer key, image-dependent, some copied from Spain's DGT test.
+- The PR's first CI build failed because the `path-to-regexp` security override (`>=6.3.0`, no upper bound) resolved to 9.0.1, which rejects the adapter's `/_astro/(.*)` header. Capped it at `^6.3.0`. My first guess (routing-utils version) was wrong; a direct unit call proved the real cause.
+
+### Immediate Next Steps
+
+- [ ] Restore `source/` from backup (top because of the irreversible-loss principle: the only local copy of the original PDFs is corrupted).
+- [ ] Distribution posts from `docs/DISTRIBUTION_VENUES.md` (revenue proximity).
+- [ ] Call SETRAN to verify the exam format, then update `meta.json`.
+
+### Technical Debt
+
+- The Anthropic key in local `.env.local` is invalid (401 with both auth headers); the production and preview keys work.
+- Field `question_official_en` now holds literal English; the name is historical.
+
+### Open Questions / Blockers
+
+- None blocking. See Open Items.
+
+---
+
 ## Session: 2026-07-15
 
 ### Accomplished
