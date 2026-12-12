@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Question, DisplayMode } from "@lib/types";
 import { categoryDisplayName } from "@lib/question-bank";
 import SpeakerButton from "./SpeakerButton";
+import CurrentLawNote from "./CurrentLawNote";
 
 interface Props {
   question: Question;
@@ -182,6 +183,10 @@ export default function QuestionCard({
             <p lang={explainInSpanish ? "es" : "en"} className="text-sm text-text-secondary leading-relaxed">
               {explainInSpanish ? question.explanation_es : question.explanation_en}
             </p>
+
+            {question.current_law && (
+              <CurrentLawNote note={question.current_law} lang={explainInSpanish ? "es" : "en"} />
+            )}
 
             {question.vocabulary.length > 0 && (
               <div className="mt-3 pt-3 border-t border-border">

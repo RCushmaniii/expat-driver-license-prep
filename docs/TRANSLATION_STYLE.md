@@ -51,7 +51,7 @@ test day — never to replace it, and never to hint at the answer.
 - **Lead with the rule.** Sentence one states the correct answer as a rule a driver can remember.
 - **Then why**, in 1–2 sentences. Say why the tempting wrong option is wrong when that helps.
 - **2–4 sentences total.** No filler ("It is important to note that…"), no double hyphens, no markdown.
-- **No legal claims beyond the official answer key.** Where the law has changed since the bank was written, a maintainer adds a sentence starting `2026 update:` citing the current law. Agents never invent one.
+- **No legal claims beyond the official answer key.** Where the law has changed since the bank was written, the change goes in the question's `current_law` field (`en`, `es`, `citation`, `source_url` pointing to the official text on congresoweb.congresojal.gob.mx), never in the explanation. It renders as a separate "Current law" callout that tells the user to choose the official answer on the exam. Every figure must be checked against the official law text; agents never invent one.
 - `explanation_es` mirrors `explanation_en` sentence for sentence in Mexican Professional Spanish.
 
 ## Mexican Professional Spanish (es-MX)
