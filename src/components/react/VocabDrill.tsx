@@ -4,7 +4,21 @@ import { saveVocabProgress } from "@lib/progress-store";
 import SpeakerButton from "./SpeakerButton";
 
 type DrillMode = "es-to-en" | "en-to-es" | "multiple-choice";
-type DrillState = "loading" | "ready" | "drilling" | "revealed" | "session-complete";
+type DrillState = "loading" | "drilling" | "revealed" | "session-complete";
+
+/** Short rounds: 291 terms in one sitting never ends. */
+const SESSION_SIZE = 20;
+
+const TOPIC_LABELS: Record<string, string> = {
+  "law-terms": "Law and penalties",
+  "driving-technique": "Driving technique",
+  "signs-markings": "Signs and road markings",
+  "vehicle-parts": "Vehicle parts",
+  "right-of-way": "Right of way",
+  "officer-signals": "Officer signals",
+  "parking-terms": "Parking",
+  "pedestrian-terms": "Pedestrians",
+};
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -17,7 +31,9 @@ function shuffle<T>(arr: T[]): T[] {
 
 export default function VocabDrill() {
   const [vocab, setVocab] = useState<VocabTerm[]>([]);
-  const [drillMode, setDrillMode] = useState<DrillMode>("es-to-en");
+  // Multiple choice first: it needs no setup and works for any Spanish level.
+  const [drillMode, setDrillMode] = useState<DrillMode>("multiple-choice");
+  const [topic, setTopic] = useState<string>("");
   const [state, setState] = useState<DrillState>("loading");
   const [drillTerms, setDrillTerms] = useState<VocabTerm[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -30,16 +46,18 @@ export default function VocabDrill() {
       .then((r) => r.json())
       .then((data: VocabTerm[]) => {
         setVocab(data);
-        setState("ready");
+        setAutoStart(true);
       })
       .catch(() => setState("loading"));
   }, []);
 
   const startDrill = useCallback(
-    (mode?: DrillMode) => {
+    (mode?: DrillMode, topicOverride?: string) => {
       const m = mode || drillMode;
+      const t = topicOverride ?? topic;
       setDrillMode(m);
-      const shuffled = shuffle(vocab);
+      const pool = t ? vocab.filter((v) => v.category === t) : vocab;
+      const shuffled = shuffle(pool).slice(0, SESSION_SIZE);
       setDrillTerms(shuffled);
       setCurrentIndex(0);
       setSelectedOption(null);
@@ -47,15 +65,29 @@ export default function VocabDrill() {
       setState("drilling");
       generateMCOptions(shuffled, 0, m);
     },
-    [vocab, drillMode]
+    [vocab, drillMode, topic]
   );
+
+  // Open straight into a quiz round instead of a mode picker.
+  const [autoStart, setAutoStart] = useState(false);
+  useEffect(() => {
+    if (autoStart && vocab.length) {
+      setAutoStart(false);
+      startDrill("multiple-choice");
+    }
+  }, [autoStart, vocab, startDrill]);
+
+  const topicCounts = vocab.reduce<Record<string, number>>((acc, v) => {
+    acc[v.category] = (acc[v.category] ?? 0) + 1;
+    return acc;
+  }, {});
 
   const generateMCOptions = (terms: VocabTerm[], idx: number, mode: DrillMode) => {
     if (mode !== "multiple-choice" || terms.length === 0) return;
     const current = terms[idx];
     const correctAnswer = current.term_en;
-    const others = terms
-      .filter((t) => t.term_es !== current.term_es)
+    const others = (vocab.length ? vocab : terms)
+      .filter((t) => t.term_es !== current.term_es && t.term_en !== current.term_en)
       .map((t) => t.term_en);
     const wrongOptions = shuffle(others).slice(0, 3);
     setMcOptions(shuffle([correctAnswer, ...wrongOptions]));
@@ -119,46 +151,6 @@ export default function VocabDrill() {
     );
   }
 
-  if (state === "ready") {
-    return (
-      <div className="card text-center py-10">
-        <h2 className="text-2xl font-bold text-navy mb-2">Vocabulary Drill</h2>
-        <p className="text-text-secondary mb-8 max-w-md mx-auto">
-          {vocab.length} key Spanish driving terms from the question bank.
-          Choose a drill mode to get started.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-lg mx-auto mb-8">
-          <button
-            onClick={() => startDrill("es-to-en")}
-            className="p-5 rounded-xl border-2 border-border bg-surface-white text-center hover:border-navy hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
-          >
-            <div className="text-lg font-bold text-navy group-hover:text-navy-light mb-1">ES → EN</div>
-            <div className="text-xs text-text-muted">See Spanish, recall English</div>
-          </button>
-          <button
-            onClick={() => startDrill("en-to-es")}
-            className="p-5 rounded-xl border-2 border-border bg-surface-white text-center hover:border-navy hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
-          >
-            <div className="text-lg font-bold text-navy group-hover:text-navy-light mb-1">EN → ES</div>
-            <div className="text-xs text-text-muted">See English, recall Spanish</div>
-          </button>
-          <button
-            onClick={() => startDrill("multiple-choice")}
-            className="p-5 rounded-xl border-2 border-border bg-surface-white text-center hover:border-navy hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group"
-          >
-            <div className="text-lg font-bold text-navy group-hover:text-navy-light mb-1">Quiz</div>
-            <div className="text-xs text-text-muted">Multiple choice</div>
-          </button>
-        </div>
-
-        <p className="text-xs text-text-muted">
-          Terms are sourced from the 103 official exam questions
-        </p>
-      </div>
-    );
-  }
-
   if (state === "session-complete") {
     const { correct, incorrect } = sessionStats;
     const total = correct + incorrect;
@@ -183,7 +175,7 @@ export default function VocabDrill() {
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button onClick={() => startDrill()} className="btn-primary">
-            Drill Again
+            Next {SESSION_SIZE} terms
           </button>
         </div>
       </div>
@@ -200,11 +192,32 @@ export default function VocabDrill() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      {/* Mode selector */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+      {/* Mode and topic */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <span className="text-sm text-text-muted">
           Term {currentIndex + 1} of {drillTerms.length}
         </span>
+        <label className="sr-only" htmlFor="vocab-topic">
+          Topic
+        </label>
+        <select
+          id="vocab-topic"
+          value={topic}
+          onChange={(e) => {
+            setTopic(e.target.value);
+            startDrill(undefined, e.target.value);
+          }}
+          className="h-10 rounded-lg border border-border bg-surface-white px-3 text-sm text-text-primary"
+        >
+          <option value="">All topics ({vocab.length})</option>
+          {Object.entries(TOPIC_LABELS)
+            .filter(([key]) => topicCounts[key])
+            .map(([key, label]) => (
+              <option key={key} value={key}>
+                {label} ({topicCounts[key]})
+              </option>
+            ))}
+        </select>
         <div className="inline-flex rounded-lg border border-border bg-surface-white p-1">
           {(
             [
@@ -216,7 +229,7 @@ export default function VocabDrill() {
             <button
               key={opt.value}
               onClick={() => startDrill(opt.value)}
-              className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
+              className={`min-h-10 px-3 text-sm font-medium rounded-md transition-colors ${
                 drillMode === opt.value
                   ? "bg-navy text-white"
                   : "text-text-secondary hover:text-navy"

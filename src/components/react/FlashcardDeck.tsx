@@ -6,6 +6,7 @@ import { createCard, reviewCard, isDue, sortByPriority } from "@lib/spaced-repet
 import { getAllSRCards, saveSRCard } from "@lib/progress-store";
 import SpeakerButton from "./SpeakerButton";
 import CurrentLawNote from "./CurrentLawNote";
+import AnswerOption, { OPTION_TONE } from "./AnswerOption";
 import BilingualToggle from "./BilingualToggle";
 import VoiceSettings from "./VoiceSettings";
 
@@ -169,7 +170,7 @@ export default function FlashcardDeck() {
         aria-label={isFlipped ? "Answer revealed" : "Tap to reveal answer"}
       >
         {!isFlipped ? (
-          <div className="text-center">
+          <div>
             <div className="text-xs text-text-muted uppercase tracking-wider mb-4">
               Question
             </div>
@@ -183,7 +184,7 @@ export default function FlashcardDeck() {
                 />
               </div>
             )}
-            <p className="bilingual-spanish text-lg leading-relaxed mb-3 inline-flex items-start gap-2 justify-center text-center">
+            <p className="bilingual-spanish text-lg leading-relaxed mb-3 flex items-start gap-2">
               <span lang="es">{currentQuestion.question_es || currentQuestion.question_original}</span>
               <SpeakerButton text={currentQuestion.question_es || currentQuestion.question_original} size="md" />
             </p>
@@ -197,30 +198,17 @@ export default function FlashcardDeck() {
 
             <div className="mt-6 space-y-2">
               {currentQuestion.options.map((opt) => (
-                <div key={opt.key} className="text-left p-3 rounded-lg border border-border">
-                  <span className="inline-flex items-center gap-1">
-                    <span className="font-bold text-navy mr-2">{opt.key}.</span>
-                    <span className="bilingual-spanish text-sm">
-                      {opt.text_original}
-                    </span>
-                    <SpeakerButton text={opt.text_original} size="sm" />
-                  </span>
-                  {displayMode !== "spanish" && (
-                    <p className={`mt-1 ml-6 text-sm ${displayMode === "official" ? "bilingual-official" : "bilingual-english"}`}>
-                      {displayMode === "official"
-                        ? opt.text_official_en
-                        : opt.text_translated}
-                    </p>
-                  )}
+                <div key={opt.key} className={`p-3 rounded-lg border-2 ${OPTION_TONE.idle}`}>
+                  <AnswerOption option={opt} mode={displayMode} state="idle" nestedSpeaker />
                 </div>
               ))}
             </div>
 
-            <p className="mt-6 text-sm text-text-muted">Tap to reveal answer</p>
+            <p className="mt-6 text-sm text-text-muted text-center">Tap to reveal answer</p>
           </div>
         ) : (
           <div>
-            <div className="text-xs text-text-muted uppercase tracking-wider mb-4 text-center">
+            <div className="text-xs text-text-muted uppercase tracking-wider mb-4">
               Answer
             </div>
             {currentQuestion.has_image && currentQuestion.image_ref && (
@@ -239,31 +227,15 @@ export default function FlashcardDeck() {
               {currentQuestion.options.map((opt) => (
                 <div
                   key={opt.key}
-                  className={`text-left p-3 rounded-lg border-2 ${
-                    opt.is_correct
-                      ? "border-success bg-success-bg"
-                      : "border-border"
-                  }`}
+                  className={`p-3 rounded-lg border-2 ${OPTION_TONE[opt.is_correct ? "correct" : "dimmed"]}`}
                 >
-                  <span className="inline-flex items-center gap-1">
-                    <span className="font-bold text-navy mr-2">{opt.key}.</span>
-                    <span className="bilingual-spanish text-sm">
-                      {opt.text_original}
-                    </span>
-                    <SpeakerButton text={opt.text_original} size="sm" />
-                  </span>
-                  {displayMode !== "spanish" && (
-                    <p className={`mt-1 ml-6 text-sm ${displayMode === "official" ? "bilingual-official" : "bilingual-english"}`}>
-                      {displayMode === "official"
-                        ? opt.text_official_en
-                        : opt.text_translated}
-                    </p>
-                  )}
-                  {opt.is_correct && (
-                    <span className="ml-2 text-success font-semibold text-sm">
-                      ✓ Correct
-                    </span>
-                  )}
+                  <AnswerOption
+                    option={opt}
+                    mode={displayMode}
+                    state={opt.is_correct ? "correct" : "dimmed"}
+                    nestedSpeaker
+                  />
+                  {opt.is_correct && <p className="mt-1 ml-10 text-success font-semibold text-sm">✓ Correct answer</p>}
                 </div>
               ))}
             </div>
