@@ -9,14 +9,6 @@ Entries are newest-first. Each entry documents one Claude Code working session.
 > Standing register. Not a dated entry — it is the CURRENT state of what is unfinished.
 > **An item leaves this list only when it has been verified end to end.**
 
-### Local `source/` folder is corrupted (all null bytes)
-
-**High** · opened 2026-12-11 · blocks: re-auditing any question against the original PDFs
-
-Every file in the gitignored `source/` folder, including `Guia.Examen.Licencia.pdf`, is zero-filled. Not in git, so not recoverable from the repo.
-
-**Next:** restore `source/` from a backup or cloud copy, or re-download the official guide from milicencia.jalisco.gob.mx.
-
 ### Exam format and policies are unverified
 
 **Medium** · opened 2026-12-11 · blocks: stating the format as fact in copy
@@ -39,7 +31,60 @@ jalisco-083 (driving styles), jalisco-092 (1 mm tread vs 1.6 mm), jalisco-014 (d
 
 Astro 7.5 failed the local build on the `@vercel/analytics` script. The `path-to-regexp` override must stay capped at `^6.3.0`; an open range resolves to 9.x and breaks the Vercel adapter.
 
-**Next:** retest Astro 7.5+ in the next monthly Dependabot pass.
+**Next:** retest Astro 7.5+ in the next monthly Dependabot pass. Dependabot PR #76 (astro 7.4.4 → 7.4.7, inside the pin) is open for that same pass.
+
+### Some non-exam sign images use the pre-2022 standard
+
+**Low** · opened 2026-12-12 · blocks: nothing; no exam question uses these signs
+
+SP-33 (school zone) is the old yellow diamond, not the current fluorescent yellow-green pentagon. SP-35 and SP-37 are old artwork. SR-12, SR-24 and SP-38 mean other signs under NOM-034-SCT2/SEDATU-2022. SR-11A's Spanish name may belong to SR-13 (audit 70% sure). `public/data/jalisco/harvested-signs.json` has wrong license claims and must not feed credits.
+
+**Next:** swap in current-standard Commons files for SP-33/35/37 and add their rows to `sign-credits.json` (the credits test will fail until you do).
+
+### Privacy notice gives a city, not a full domicilio
+
+**Low** · opened 2026-12-12 · blocks: nothing unless a client or regulator asks
+
+https://getexpatdrive.com/privacy names "Guadalajara, Jalisco, Mexico" by the owner's choice. The LFPDPPP asks for the responsable's domicilio. Never use a personal home address.
+
+**Next:** if it is ever challenged, add a business or virtual-office address to the "Who runs" paragraph and the `#aviso` section.
+
+### Resolved
+
+- 2026-12-12: local `source/` folder restored (PDF header verified `%PDF-`); local Anthropic key replaced and accepted by the API.
+
+---
+
+## Session: 2026-12-12
+
+### Accomplished
+
+- PR #78 (8c18ed8): clickable homepage cards, progress transfer, Spanish fixes.
+- PR #79 (b5170e2): waitlist removed; privacy policy rewritten to match the running code (Formspree, Sentry, Anthropic, Azure, Vercel, Upstash); current-law notes on 10 questions; UX review fixes.
+- PR #80 (af74c6d): homepage hero runs 5 real exam questions (`HeroQuiz.tsx`) ending in a practice-exam CTA; new header (desktop Guides dropdown, full-screen phone menu moved outside `<header>`); shared `AnswerOption.tsx` across exam, hero and flashcards; Road Signs defaults to the 14 exam signs with chip filters; Vocabulary auto-starts a 20-term quiz with a topic filter; privacy address line plus a Spanish aviso de privacidad.
+- Sign audit: all 14 exam-question signs verified pixel by pixel against Wikimedia Commons. Fixed SR-10 (now "Vuelta continua a la derecha", right turn on red where posted) and SP-12's description. New `sign-credits.json` (33 CC BY-SA 3.0 by Amateria1121, 30 public domain, 3 drawn for ExpatDrive) drives `/attributions`.
+- Tests 106 → 121. Production checked on 390 px and 1440 px: every check passed, no console errors.
+
+### Decisions Made
+
+- City-only address on the privacy page: owner's choice; LFPDPPP risk recorded in Open Items.
+- Did not change jalisco-059 even though the SR-10 mislabel may explain the disputed answer: no verified official key.
+- Left SR-11A's name: Spanish Wikipedia does not list it, and the audit was only 70% sure.
+- Phone menu sits outside the header because the header's `backdrop-blur` became the containing block for `position: fixed` and collapsed the menu to zero height.
+
+### Immediate Next Steps
+
+- [ ] Distribution posts from `docs/DISTRIBUTION_VENUES.md` (top by revenue proximity: the site is now ready to show people).
+- [ ] Call SETRAN at (33) 3819 2400 to verify the exam format, then update `meta.json`.
+- [ ] Swap current-standard images for SP-33, SP-35 and SP-37.
+
+### Technical Debt
+
+- `public/data/jalisco/harvested-signs.json` keeps wrong license claims; only `scripts/harvest-signs.mjs` uses it.
+
+### Open Questions / Blockers
+
+- None blocking. See Open Items.
 
 ---
 
