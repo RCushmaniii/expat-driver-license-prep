@@ -10,7 +10,7 @@ ExpatDrive is a bilingual study companion for English-speaking expats preparing 
 - React 19 (interactive components — quiz, flashcards, progress tracking)
 - TypeScript 6
 - Tailwind CSS 4
-- Vitest 5 (106 tests: business logic, API input validation, TTS allowlist, exam sessions, next-step logic, and a content-quality gate over every question, translation, and vocabulary term)
+- Vitest 5 (121 tests: business logic, API input validation, TTS allowlist, exam sessions, next-step logic, a content-quality gate over every question, translation, and vocabulary term, and a check that every served sign has an image and a credit)
 - Sentry (error monitoring via @sentry/astro)
 - SM-2 spaced repetition algorithm (client-side)
 - Claude API (`claude-haiku-5-5`, effort low; config in `src/lib/server/claude.ts`) for AI study coaching (readiness analysis, question explanations)
