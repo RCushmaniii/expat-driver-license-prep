@@ -10,11 +10,11 @@ ExpatDrive is a bilingual study companion for English-speaking expats preparing 
 - React 19 (interactive components — quiz, flashcards, progress tracking)
 - TypeScript 6
 - Tailwind CSS 4
-- Vitest 5 (121 tests: business logic, API input validation, TTS allowlist, exam sessions, next-step logic, a content-quality gate over every question, translation, and vocabulary term, and a check that every served sign has an image and a credit)
+- Vitest 5 (137 tests, plus 7 that run only against the real database: business logic, API input validation, the rate limiter's fallback and log scrubbing, TTS allowlist, exam sessions, next-step logic, a content-quality gate over every question, translation, and vocabulary term, and a check that every served sign has an image and a credit)
 - Sentry (error monitoring via @sentry/astro)
 - SM-2 spaced repetition algorithm (client-side)
 - Claude API (`claude-haiku-5-5`, effort low; config in `src/lib/server/claude.ts`) for AI study coaching (readiness analysis, question explanations)
-- Upstash Redis rate limiting on all paid API routes (sliding window, fail-open)
+- Neon Postgres rate limiting on all paid API routes (sliding window, one SQL statement per check via `@neondatabase/serverless`, no ORM; in-memory fallback that logs and reports to Sentry)
 - localStorage (Phase 1 persistence) → Supabase (Phase 2)
 - Vercel (deployment — static output with server-rendered API routes via @astrojs/vercel adapter)
 
@@ -90,6 +90,7 @@ node scripts/generate-og.mjs
 - **Self-hosted fonts**: Inter served from `/public/fonts/` with `font-display: swap` — no Google Fonts dependency
 - **Server routes**: API routes in `src/pages/api/` use `export const prerender = false` for server-side rendering; all other pages remain static
 - **BreadcrumbList JSON-LD**: Auto-generated from Breadcrumb component's `items` prop on all pages
+- **Rate limiting**: `src/lib/server/rate-limit.ts` counts requests in the `rate_limits` table (`db/migrations/0001_rate_limits.sql`). There is no migration runner: a migration is a SQL file applied by hand to the Neon project before the code that needs it deploys. Limits are per IP, per route, per minute and per hour; the table holds a keyed hash, never an IP. Moved off Upstash on 2026-12-18 because Upstash hibernates idle databases and the old limiter then allowed everything. `src/lib/__tests__/rate-limit.db.test.ts` checks the limiter against the real database and only runs when `RATE_LIMIT_DB_TEST=1` and `DATABASE_URL` are set. The privacy policy describes when counters are deleted; keep it true if the expiry changes.
 - **Sign credits**: `content/countries/mexico/jalisco/sign-credits.json` names the exact Wikimedia Commons file, author and license behind every served sign (matched pixel by pixel 2026-12-12); `/attributions` renders from it and a test fails if a served sign has no credit. 33 warning signs are Amateria1121's CC BY-SA 3.0 files, which require attribution by name. `public/data/jalisco/harvested-signs.json` is the old harvest record and its license claims are wrong; do not use it for credits.
 
 ## Content Schema
@@ -143,7 +144,7 @@ Required environment variables (set in Vercel dashboard):
 
 - `ANTHROPIC_API_KEY` — Claude API key for AI study features (set in production + preview)
 - `AZURE_TTS_KEY` / `AZURE_TTS_REGION` — Azure Neural TTS for pronunciation audio
-- `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` — rate limiting (auto-injected by the Vercel Upstash integration; limiter fails open if absent)
+- `DATABASE_URL` — Neon connection string for rate limiting (production only; Neon project `expatdrive`, id `flat-wildflower-27106166`). If absent or unreachable the limiter falls back to per-instance memory and says so in the logs and in Sentry. It also keys the hash that replaces IP addresses in the table, so changing the database password restarts every counter.
 
 For local development with AI features, create `.env` from `.env.example`:
 

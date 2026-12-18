@@ -198,22 +198,19 @@ importers:
         version: 3.7.7
       '@astrojs/vercel':
         specifier: ^11.0.22
-        version: 11.0.22(astro@7.4.4(@types/node@26.6.12)(@upstash/redis@1.41.1)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.3.1)
+        version: 11.0.22(astro@7.4.4(@types/node@26.6.12)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.3.1)
+      '@neondatabase/serverless':
+        specifier: ^1.2.2
+        version: 1.2.2
       '@sentry/astro':
         specifier: ^10.78.0
-        version: 10.78.0(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))(astro@7.4.4(@types/node@26.6.12)(@upstash/redis@1.41.1)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      '@upstash/ratelimit':
-        specifier: ^2.2.4
-        version: 2.2.4(@upstash/redis@1.41.1)
-      '@upstash/redis':
-        specifier: ^1.41.1
-        version: 1.41.1
+        version: 10.78.0(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))(astro@7.4.4(@types/node@26.6.12)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(react@19.3.1)
       astro:
         specifier: ~7.4.4
-        version: 7.4.4(@types/node@26.6.12)(@upstash/redis@1.41.1)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+        version: 7.4.4(@types/node@26.6.12)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       marked:
         specifier: ^18.4.1
         version: 18.4.1
@@ -967,6 +964,10 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
 
+  '@neondatabase/serverless@1.2.2':
+    resolution: {integrity: sha512-Zkq+/V9o34IKntqe8c0JMjxQ+MLF/t695x4IXHMKchHk/rn8rqpC1oZ3qouh1UFMDr/nRlrCtSlcsaxTmeclJg==}
+    engines: {node: '>=19.0.0'}
+
   '@opentelemetry/api-logs@0.220.0':
     resolution: {integrity: sha512-CmVa4ImJ+ynfrPMNaAXHET6Bhb44SwzmfyVJFq9ni2jgXJR/l7C6gfVFddNmHP+ZOkP9cf4f9DBe68qVLTHc9w==}
     engines: {node: '>=8.0.0'}
@@ -1551,18 +1552,6 @@ packages:
 
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
-
-  '@upstash/core-analytics@0.0.10':
-    resolution: {integrity: sha512-7qJHGxpQgQr9/vmeS1PktEwvNAF7TI4iJDi8Pu2CFZ9YUGHZH4fOP5TfYlZ4aVxfopnELiE4BS4FBjyK7V1/xQ==}
-    engines: {node: '>=16.0.0'}
-
-  '@upstash/ratelimit@2.2.4':
-    resolution: {integrity: sha512-k58DPxT6GOTCYhMizgRRtsHX4UmEzlVXC+hfcGG2QUcyqgvYiAu0/B+hl8AfxP61oMme5HYl7B3pRRdfYe8E4w==}
-    peerDependencies:
-      '@upstash/redis': ^1.41.1
-
-  '@upstash/redis@1.41.1':
-    resolution: {integrity: sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w==}
 
   '@vercel/analytics@2.0.1':
     resolution: {integrity: sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==}
@@ -3299,14 +3288,14 @@ snapshots:
       is-docker: 4.0.0
       package-manager-detector: 1.10.0
 
-  '@astrojs/vercel@11.0.22(astro@7.4.4(@types/node@26.6.12)(@upstash/redis@1.41.1)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.3.1)':
+  '@astrojs/vercel@11.0.22(astro@7.4.4(@types/node@26.6.12)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.3.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.13.3
       '@vercel/analytics': 2.0.1(react@19.3.1)
       '@vercel/functions': 3.13.0
       '@vercel/nft': 1.11.22
       '@vercel/routing-utils': 6.6.2
-      astro: 7.4.4(@types/node@26.6.12)(@upstash/redis@1.41.1)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      astro: 7.4.4(@types/node@26.6.12)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       rolldown: 1.2.19
       tinyglobby: 0.2.17
     transitivePeerDependencies:
@@ -3802,6 +3791,8 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
+  '@neondatabase/serverless@1.2.2': {}
+
   '@opentelemetry/api-logs@0.220.0':
     dependencies:
       '@opentelemetry/api': 1.9.1
@@ -3961,14 +3952,14 @@ snapshots:
       estree-walker: 2.0.2
       picomatch: 4.0.7
 
-  '@sentry/astro@10.78.0(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))(astro@7.4.4(@types/node@26.6.12)(@upstash/redis@1.41.1)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@sentry/astro@10.78.0(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))(astro@7.4.4(@types/node@26.6.12)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@sentry/browser': 10.78.0
       '@sentry/conventions': 0.16.0
       '@sentry/core': 10.78.0
       '@sentry/node': 10.78.0(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))
       '@sentry/vite-plugin': 5.4.1
-      astro: 7.4.4(@types/node@26.6.12)(@upstash/redis@1.41.1)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      astro: 7.4.4(@types/node@26.6.12)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@opentelemetry/core'
       - '@opentelemetry/exporter-trace-otlp-http'
@@ -4283,19 +4274,6 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@upstash/core-analytics@0.0.10':
-    dependencies:
-      '@upstash/redis': 1.41.1
-
-  '@upstash/ratelimit@2.2.4(@upstash/redis@1.41.1)':
-    dependencies:
-      '@upstash/core-analytics': 0.0.10
-      '@upstash/redis': 1.41.1
-
-  '@upstash/redis@1.41.1':
-    dependencies:
-      uncrypto: 0.1.3
-
   '@vercel/analytics@2.0.1(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
@@ -4473,7 +4451,7 @@ snapshots:
 
   assertion-error@2.0.1: {}
 
-  astro@7.4.4(@types/node@26.6.12)(@upstash/redis@1.41.1)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
+  astro@7.4.4(@types/node@26.6.12)(@vercel/functions@3.13.0)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.5.3
       '@astrojs/internal-helpers': 0.13.0
@@ -4520,7 +4498,7 @@ snapshots:
       tinyps: 0.5.2
       ultrahtml: 1.7.0
       unifont: 1.1.0
-      unstorage: 1.17.6(@upstash/redis@1.41.1)(@vercel/functions@3.13.0)
+      unstorage: 1.17.6(@vercel/functions@3.13.0)
       verkit: 0.5.0
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       vitefu: 1.1.4(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -5453,7 +5431,8 @@ snapshots:
 
   ultrahtml@1.7.0: {}
 
-  uncrypto@0.1.3: {}
+  uncrypto@0.1.3:
+    optional: true
 
   undici-types@8.9.0: {}
 
@@ -5498,7 +5477,7 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.1.0
 
-  unstorage@1.17.6(@upstash/redis@1.41.1)(@vercel/functions@3.13.0):
+  unstorage@1.17.6(@vercel/functions@3.13.0):
     dependencies:
       anymatch: 3.1.3
       chokidar: 5.0.0
@@ -5509,7 +5488,6 @@ snapshots:
       ofetch: 1.5.1
       ufo: 1.6.4
     optionalDependencies:
-      '@upstash/redis': 1.41.1
       '@vercel/functions': 3.13.0
     transitivePeerDependencies:
       - crossws

@@ -45,7 +45,7 @@ The multi-region content architecture means adding a new country or state is a c
 - **Content-as-data pattern** — Question banks, vocabulary, and region metadata stored as typed JSON files, enabling content scaling without code changes
 - **Bilingual-first design** — Every content interface supports toggling between original language and English translation, with distinct visual treatment for each language
 - **Progressive architecture** — study progress lives in localStorage, with all storage access contained in a single module (`progress-store.ts`) so the Phase 2 migration to Supabase (auth + cross-device sync) stays localized
-- **Protected AI endpoints** — server routes for AI coaching (Claude) and pronunciation audio (Azure HD Neural voices, CDN-cached and allowlisted to study content) with input validation and Upstash sliding-window rate limiting
+- **Protected AI endpoints** — server routes for AI coaching (Claude) and pronunciation audio (Azure HD Neural voices, CDN-cached and allowlisted to study content) with input validation and sliding-window rate limiting backed by Neon Postgres
 
 ## Live Demo
 
@@ -83,7 +83,7 @@ The core study features (exam, flashcards, vocabulary, signs, progress) run clie
 | ----------------------------------------------------- | ------------------------------------------------------------- |
 | `ANTHROPIC_API_KEY`                                   | AI study coaching (readiness analysis, question explanations) |
 | `AZURE_TTS_KEY` / `AZURE_TTS_REGION`                  | Pronunciation audio (Azure Neural TTS)                        |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | API rate limiting (fail-open if unset)                        |
+| `DATABASE_URL`                                        | API rate limiting (Neon Postgres; in-memory fallback if unset) |
 
 Without keys, those features degrade gracefully — the rest of the app works normally. Phase 2 will add Supabase credentials (documented when that migration happens).
 
