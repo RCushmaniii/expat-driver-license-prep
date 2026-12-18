@@ -10,7 +10,7 @@ const link = "text-navy-light underline hover:text-navy";
 >
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <h1 class="text-3xl sm:text-4xl font-bold text-navy mb-6">Privacy Policy</h1>
-    <p class="text-sm text-text-muted mb-8">Last updated: December 12, 2026</p>
+    <p class="text-sm text-text-muted mb-8">Last updated: December 18, 2026</p>
 
     <div class="space-y-6 text-text-primary leading-relaxed">
       <h2 class="text-xl font-bold text-navy">Summary</h2>
@@ -71,7 +71,10 @@ const link = "text-navy-light underline hover:text-navy";
         </li>
         <li>
           <strong>Limits on AI and audio requests.</strong> To prevent abuse, we count requests per IP
-          address in Upstash Redis. These counters are deleted automatically within about two hours.
+          address. The counters are kept in our database at Neon under a keyed one-way code, not the
+          address itself. Each counter expires within two hours. Expired counters are deleted in batches
+          as the site counts later AI or audio requests, so while the site is quiet they can remain
+          longer.
         </li>
         <li>
           <strong>Error reports.</strong> If something breaks, Sentry receives a report with technical
@@ -87,7 +90,7 @@ const link = "text-navy-light underline hover:text-navy";
         <li><strong>Formspree, Inc.</strong>: contact form delivery. <a href="https://formspree.io/legal/privacy-policy" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
         <li><strong>Anthropic, PBC</strong>: AI explanations and readiness analysis. <a href="https://www.anthropic.com/legal/privacy" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
         <li><strong>Microsoft Corporation</strong> (Azure AI Speech): pronunciation audio. <a href="https://privacy.microsoft.com/privacystatement" class={link} target="_blank" rel="noopener noreferrer">Privacy statement</a></li>
-        <li><strong>Upstash, Inc.</strong>: request limits. <a href="https://upstash.com/trust/privacy.pdf" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
+        <li><strong>Databricks, Inc.</strong> (Neon): database for request limits. <a href="https://www.databricks.com/legal/privacynotice" class={link} target="_blank" rel="noopener noreferrer">Privacy notice</a></li>
         <li><strong>Functional Software, Inc.</strong> (Sentry): error reports. <a href="https://sentry.io/privacy/" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
       </ul>
       <p>
@@ -154,7 +157,7 @@ const link = "text-navy-light underline hover:text-navy";
           conocer de forma agregada qué páginas resultan útiles. No usamos sus datos para publicidad ni los vendemos.
         </p>
         <p>
-          <strong>Proveedores y transferencias.</strong> Vercel, Formspree, Anthropic, Microsoft, Upstash y Sentry
+          <strong>Proveedores y transferencias.</strong> Vercel, Formspree, Anthropic, Microsoft, Neon (Databricks) y Sentry
           procesan datos por cuenta nuestra, en Estados Unidos, únicamente para los fines descritos en esta página.
         </p>
         <p>
