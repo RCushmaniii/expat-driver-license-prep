@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { neon } from "@neondatabase/serverless";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import * as Sentry from "@sentry/astro";
 import { createLogger } from "@lib/logger";
 import { readEnv } from "@lib/server/env";
@@ -49,23 +49,47 @@ export interface RateLimitResult {
 
 // ── Postgres (shared across instances) ───────────────────────────────
 
-type Sql = ReturnType<typeof neon>;
+type Sql = NeonQueryFunction<false, false>;
 
 let client: { url: string; sql: Sql } | null = null;
 
 /**
- * The driver throws on a malformed connection string, and its message ends
- * with the whole string, password included. That message is never used: the
- * failure is replaced by a fixed sentence here.
+ * Says whether a value is a usable connection string, without echoing it.
+ *
+ * The driver does not check the string when the client is built. It checks on
+ * the first query, and its error then reads "... is not a valid URL
+ * (connection string: <the whole value>)", password included. A value the
+ * driver would reject must therefore never reach the driver: it is refused
+ * here with a fixed sentence instead.
+ *
+ * Whitespace, control characters and quotes are refused outright. They are
+ * what a value saved with quotes around it, or pasted with a line break in
+ * it, looks like, and a line break is also what lets a secret slip past a
+ * line-based scrub of an error message.
  */
+function isUsableConnectionString(url: string): boolean {
+  if (/[\s\u0000-\u001f\u007f-\u009f\u2028\u2029"'`<>\\]/.test(url)) return false;
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  return (
+    (parsed.protocol === "postgresql:" || parsed.protocol === "postgres:") &&
+    parsed.hostname !== "" &&
+    parsed.username !== "" &&
+    parsed.password !== "" &&
+    parsed.pathname.length > 1
+  );
+}
+
 function getSql(url: string): Sql {
   if (client?.url === url) return client.sql;
-  let sql: Sql;
-  try {
-    sql = neon(url);
-  } catch {
+  if (!isUsableConnectionString(url)) {
     throw new Error("DATABASE_URL is not a valid connection string");
   }
+  const sql = neon(url);
   client = { url, sql };
   return sql;
 }
@@ -299,25 +323,41 @@ function checkInMemory(
  * Makes a failure message safe to log and to send to Sentry.
  *
  * A database driver can put the connection string, password included, into
- * its error message. Anything after the words "connection string" is dropped,
- * anything shaped like an address is dropped, and if the configured value or
- * its password still appears anywhere it is cut out by name.
+ * its error message. In this order:
+ *
+ *   1. the configured value and its password are cut out by name, while the
+ *      message is still whole and they are still findable in it
+ *   2. everything after the words "connection string" is dropped, across line
+ *      breaks of every kind (a carriage return inside the value must not end
+ *      the match early)
+ *   3. anything shaped like an address is dropped
+ *   4. only the first line is kept, at most 200 characters
+ *
+ * A malformed value never gets this far: getSql refuses it before the driver
+ * can quote it. This is the second barrier, not the first.
  */
 export function scrubFailureMessage(message: string, url?: string): string {
-  let safe = message
-    .split("\n")[0]
-    .replace(/connection string.*$/i, "connection string [removed]")
-    .replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, "[address removed]");
+  let safe = message;
 
   if (url) {
-    const secrets = [url, url.trim().replace(/^["']|["']$/g, "")];
-    const password = /:\/\/[^:/@\s]*:([^@\s]+)@/.exec(url)?.[1];
-    if (password) secrets.push(password);
+    const secrets = new Set<string>([url]);
+    try {
+      const { password } = new URL(url);
+      secrets.add(password);
+      secrets.add(decodeURIComponent(password));
+    } catch {
+      // Not parseable as a URL. The steps below still apply.
+    }
     for (const secret of secrets) {
       if (secret.length >= 4) safe = safe.split(secret).join("[removed]");
     }
   }
-  return safe.slice(0, 200);
+
+  return safe
+    .replace(/connection string[\s\S]*$/i, "connection string [removed]")
+    .replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, "[address removed]")
+    .split(/[\r\n\u2028\u2029]/)[0]
+    .slice(0, 200);
 }
 
 /** Report to Sentry once per instance, so an outage is one issue, not one per request. */

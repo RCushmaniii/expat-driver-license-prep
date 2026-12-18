@@ -125,7 +125,12 @@ describe.skipIf(!enabled)("rate limiter against the real database", () => {
     const afterFirst = await databaseNow();
     const nextWindowHalf = (Math.floor(afterFirst / windowMs) + 1.5) * windowMs;
     await sleep(nextWindowHalf - afterFirst);
-    const second = await burst();
+    // All six at once, so a slow link cannot spread them across the window.
+    const second = (
+      await Promise.all(
+        Array.from({ length: 6 }, () => checkRateLimit(scope, "198.51.100.3", 4, windowMs)),
+      )
+    ).filter((result) => result.allowed).length;
     expect(second).toBeGreaterThanOrEqual(1);
     expect(second).toBeLessThanOrEqual(3);
 

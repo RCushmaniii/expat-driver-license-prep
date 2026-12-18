@@ -72,8 +72,9 @@ const link = "text-navy-light underline hover:text-navy";
         <li>
           <strong>Limits on AI and audio requests.</strong> To prevent abuse, we count requests per IP
           address. The counters are kept in our database at Neon under a keyed one-way code, not the
-          address itself. Each counter expires within two hours and is deleted the next time the site
-          counts an AI or audio request after that, so on a quiet day it can remain longer.
+          address itself. Each counter expires within two hours. Expired counters are deleted in batches
+          as the site counts later AI or audio requests, so while the site is quiet they can remain
+          longer.
         </li>
         <li>
           <strong>Error reports.</strong> If something breaks, Sentry receives a report with technical
