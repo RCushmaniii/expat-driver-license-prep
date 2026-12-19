@@ -144,7 +144,7 @@ Required environment variables (set in Vercel dashboard):
 
 - `ANTHROPIC_API_KEY` — Claude API key for AI study features (set in production + preview)
 - `AZURE_TTS_KEY` / `AZURE_TTS_REGION` — Azure Neural TTS for pronunciation audio
-- `DATABASE_URL` — Neon connection string for rate limiting (production only; Neon project `expatdrive`, id `flat-wildflower-27106166`). If absent or unreachable the limiter falls back to per-instance memory and says so in the logs and in Sentry. It also keys the hash that replaces IP addresses in the table, so changing the database password restarts every counter.
+- `DATABASE_URL` — Neon connection string for rate limiting (production only; Neon project `expatdrive`, id `flat-wildflower-27106166`). If absent or unreachable the limiter falls back to per-instance memory and says so in the logs and in Sentry. It also keys the hash that replaces IP addresses in the table, so changing the database password restarts every counter. Cost and kill condition: the project bills by use on the Neon Launch plan (cents a month at current traffic, about $19 a month if something keeps it awake all month). Delete the Neon project if the AI and audio routes are removed or the site is retired. If its charge passes $5 in a month, find what is keeping it awake before the next bill.
 
 For local development with AI features, create `.env` from `.env.example`:
 

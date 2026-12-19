@@ -87,6 +87,7 @@ tech_stack:
   - "SM-2 Spaced Repetition"
   - "JSON Content Collections"
   - "localStorage (Phase 1)"
+  - "Neon Postgres (API rate limiting)"
   - "Vercel"
 
 complexity: "MVP"
@@ -100,7 +101,7 @@ health_status:
   ci_cd: "Y"
   health_endpoint: "n/a"
   security_headers: "Y"
-  rate_limiting: "n/a"
+  rate_limiting: "Y"
   env_validation: "Y"
   analytics: "DEFERRED"
   structured_logging: "Y"
