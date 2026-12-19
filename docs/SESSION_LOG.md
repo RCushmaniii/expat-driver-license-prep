@@ -49,16 +49,9 @@ https://getexpatdrive.com/privacy names "Guadalajara, Jalisco, Mexico" by the ow
 
 **Next:** if it is ever challenged, add a business or virtual-office address to the "Who runs" paragraph and the `#aviso` section.
 
-### The rate limiter's Sentry alarm has never fired for real
-
-**Medium** · opened 2026-12-19 · blocks: knowing about a dead limiter before the bill does
-
-The limiter reports a failed store to Sentry once per instance. That path is proven only by unit tests with Sentry mocked. On 2026-12-19 the Sentry connection in the session needed a new sign-in, so not even the project's existing issues could be read. The original failure was a silent one, so an unproven alarm is the main remaining risk.
-
-**Next:** with Sentry readable, set a deliberately unreachable `DATABASE_URL` on the Preview environment only, deploy a preview, send one request to its `/api/ai/explain`, confirm a "Rate limit store failed" issue arrives in Sentry, then remove the preview variable. Production is not touched.
-
 ### Resolved
 
+- 2026-12-19: the rate limiter's Sentry alarm. It could not have fired: server-side Sentry never ran in production (see the 2026-12-19 session). Fixed, then proven on a preview with an unreachable database: one issue (EXPAT-DRIVER-LICENSE-PREP-4) and the email alert rule triggered.
 - 2026-12-19: rate limiter after long idle. The database woke and counted a production request after about 15.5 idle hours with no fallback; Neon's pricing page states projects are not paused for inactivity.
 - 2026-12-18: rate limiter failing open in production (hibernated Upstash). Verified fixed by a live burst: 5 allowed then three 429s on `/api/ai/readiness`, counters read back from the database as 5 and 8.
 - 2026-12-12: local `source/` folder restored (PDF header verified `%PDF-`); local Anthropic key replaced and accepted by the API.
@@ -73,6 +66,9 @@ The limiter reports a failed store to Sentry once per instance. That path is pro
 - `PORTFOLIO.md` said `rate_limiting: "n/a"`, which was wrong before this work and after it. Now `"Y"`, and the stack lists Neon Postgres.
 - AGENTS.md now names the Neon project's cost and kill condition (the operating vision forbids a recurring cost without one; it was missing on 2026-12-18).
 
+- **Server-side Sentry had never worked.** Found by breaking the limiter's database on a preview: the function log had the failure, Sentry had nothing. `@sentry/astro` injects the server setup into pages only; all pages are prerendered, so no API route loaded it. In 90 days the project held one event, from a local build. `src/middleware.ts` now loads it for every server route; a test guards it. Earlier notes that the limiter "reports to Sentry" were untrue until this fix.
+- Server traces turned off in the same change: once running, the SDK attaches the visitor's IP to them. The test event was checked: no IP, no password, no query text.
+
 ### Decisions Made
 
 - The $5 a month investigate line is Claude's suggestion, not Robert's number.
@@ -80,7 +76,6 @@ The limiter reports a failed store to Sentry once per instance. That path is pro
 ### Immediate Next Steps
 
 - [ ] Distribution posts from `docs/DISTRIBUTION_VENUES.md` (top by revenue proximity).
-- [ ] Prove the Sentry alarm with the preview test in Open Items.
 
 ### Technical Debt
 
@@ -89,7 +84,7 @@ The limiter reports a failed store to Sentry once per instance. That path is pro
 
 ### Open Questions / Blockers
 
-- Sentry could not be read in this session (sign-in expired).
+- None blocking. See Open Items.
 
 ---
 
