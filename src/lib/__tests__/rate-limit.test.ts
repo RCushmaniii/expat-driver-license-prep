@@ -88,6 +88,10 @@ describe("without a database (local development, CI, previews)", () => {
     const retryAfter = Number(refused?.headers.get("Retry-After"));
     expect(retryAfter).toBeGreaterThanOrEqual(1);
     expect(retryAfter).toBeLessThanOrEqual(60);
+
+    // The refusal is logged, without the caller's IP address.
+    expect(everythingReported()).toContain("Rate limit exceeded");
+    expect(everythingReported()).not.toContain("203.0.113.7");
   });
 
   it("counts each route and each caller separately", async () => {

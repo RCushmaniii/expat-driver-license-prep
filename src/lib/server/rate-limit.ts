@@ -468,7 +468,8 @@ export async function enforceRateLimit(
 
   const blockedBy = minute.allowed ? hour : minute;
   const retryAfterSec = Math.max(1, Math.ceil(blockedBy.resetMs / 1000));
-  log.warn("Rate limit exceeded", { route, ip });
+  // No IP address here: the host keeps this log, and the limiter promises never to store one.
+  log.warn("Rate limit exceeded", { route });
   return new Response(
     JSON.stringify({ error: "Too many requests — please slow down." }),
     {

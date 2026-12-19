@@ -73,6 +73,8 @@ https://getexpatdrive.com/privacy names "Guadalajara, Jalisco, Mexico" by the ow
 - Made the study pages fast. Live Lighthouse (simulated mid-range phone) before: exam 69, flashcards 67, vocabulary 84, with page jumps of 0.31 to 0.66. Causes: a short loading box replaced by a tall screen, four font files, and Sentry's recorder and tracing loaded up front. Error-monitoring script 88 KB to 29 KB, fonts 97 KB to 36 KB. Links are fetched on hover. Trial of putting the stylesheet inside each page: no gain, not kept.
 - Browser performance traces to Sentry are off, which closes the gap with the privacy policy.
 - Fixed the accessibility faults Lighthouse found on the eight measured pages: footer, label and warning-colour contrast, heading order, checklist boxes, and a turned flashcard announced as one button.
+- The limiter no longer writes the caller's IP address to the server log when it refuses a request. The line predates the Neon move and broke the rule of never storing one; a reviewer testing the new global `expert-team` skill on the original rate-limit commit found it.
+- The way helpers were used in this repo is now a global skill, `expert-team`, in the `claude-harness` repo.
 
 ### Decisions Made
 
