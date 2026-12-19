@@ -7,7 +7,7 @@ let cachedSigns: SignMetadata[] | null = null;
 /** Load sign metadata from public JSON (client-side fetch) */
 export async function loadSignMetadata(): Promise<SignMetadata[]> {
   if (cachedSigns) return cachedSigns;
-  const response = await fetch(`${DATA_PATH}?v=${Date.now()}`);
+  const response = await fetch(DATA_PATH);
   if (!response.ok)
     throw new Error(`Failed to load sign metadata: ${response.status}`);
   cachedSigns = (await response.json()) as SignMetadata[];
@@ -54,7 +54,7 @@ export const signCategoryInfo: Record<
     nameEs: "Preventivas",
     description:
       "Yellow diamond — hazards ahead (curves, narrowing, crossroads)",
-    color: "text-amber-600",
+    color: "text-amber-700",
     bgColor: "bg-amber-50",
   },
   informational: {
@@ -78,7 +78,7 @@ export const signCategoryInfo: Record<
     nameEs: "Protección en obras",
     description:
       "Orange diamond — road construction and maintenance zones ahead",
-    color: "text-orange-600",
+    color: "text-orange-700",
     bgColor: "bg-orange-50",
   },
 };

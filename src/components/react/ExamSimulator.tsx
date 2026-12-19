@@ -24,6 +24,8 @@ import ScoreDisplay from "./ScoreDisplay";
 type View = "ready" | "in-progress" | "review" | "complete";
 
 interface Props {
+  /** Size of the question bank, known at build time so the first screen needs no data. */
+  bankSize: number;
   questionsPerExam: number;
   passingScore: number;
   timeLimitMinutes: number;
@@ -49,7 +51,7 @@ const MODE_COPY: Record<ExamMode, { title: string; blurb: string }> = {
   },
 };
 
-export default function ExamSimulator({ questionsPerExam, passingScore, timeLimitMinutes, region }: Props) {
+export default function ExamSimulator({ bankSize, questionsPerExam, passingScore, timeLimitMinutes, region }: Props) {
   const [view, setView] = useState<View>("ready");
   const [allQuestions, setAllQuestions] = useState<Question[]>([]);
   const [session, setSession] = useState<ExamSession | null>(null);
@@ -69,6 +71,8 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
   const topRef = useRef<HTMLDivElement>(null);
   // Set by links like ?mode=practice&start=1 so a visitor lands on question 1, not the mode picker.
   const autoStartRef = useRef(false);
+  // Start was tapped before the questions arrived; begin as soon as they do.
+  const [queued, setQueued] = useState(false);
 
   const byId = useMemo(() => new Map(allQuestions.map((q) => [q.id, q])), [allQuestions]);
   const examQuestions = useMemo(
@@ -82,24 +86,24 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
   }, [allQuestions]);
 
   useEffect(() => {
+    // Deep links from the hub: ?mode=mistakes | test-day | topic&category=…
+    const params = new URLSearchParams(window.location.search);
+    const m = params.get("mode");
+    if (m === "practice" || m === "test-day" || m === "topic" || m === "mistakes") setMode(m);
+    const c = params.get("category");
+    setResumable(loadSession());
+    // Never auto-start the timed test-day mode: starting its clock must be a deliberate tap.
+    if (params.get("start") === "1" && m !== "test-day") {
+      autoStartRef.current = true;
+      params.delete("start");
+      const qs = params.toString();
+      window.history.replaceState(null, "", window.location.pathname + (qs ? `?${qs}` : ""));
+    }
     loadQuestions()
       .then((q) => {
         setAllQuestions(q);
         setMistakes(mistakeIds(getOutcomes()).filter((id) => q.some((x) => x.id === id && isAnswerable(x))));
-        setResumable(loadSession());
-        // Deep links from the hub: ?mode=mistakes | test-day | topic&category=…
-        const params = new URLSearchParams(window.location.search);
-        const m = params.get("mode");
-        if (m === "practice" || m === "test-day" || m === "topic" || m === "mistakes") setMode(m);
-        const c = params.get("category");
         if (c && q.some((x) => x.category === c)) setCategory(c as QuestionCategory);
-        // Never auto-start the timed test-day mode: starting its clock must be a deliberate tap.
-        if (params.get("start") === "1" && m !== "test-day") {
-          autoStartRef.current = true;
-          params.delete("start");
-          const qs = params.toString();
-          window.history.replaceState(null, "", window.location.pathname + (qs ? `?${qs}` : ""));
-        }
         setLoading(false);
       })
       .catch(() => {
@@ -200,8 +204,16 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
   useEffect(() => {
     if (loading || !autoStartRef.current || view !== "ready") return;
     autoStartRef.current = false;
+    // Set by the inline script in exam.astro to hide the picker until now.
+    delete document.documentElement.dataset.autostart;
     if (!resumable) start(mode);
   }, [loading, view, resumable, mode, start]);
+
+  useEffect(() => {
+    if (loading || !queued) return;
+    setQueued(false);
+    if (view === "ready") start(mode);
+  }, [loading, queued, view, mode, start]);
 
   const resume = () => {
     if (!resumable) return;
@@ -309,15 +321,6 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
     }
   };
 
-  if (loading) {
-    return (
-      <div className="card py-12 animate-pulse" aria-busy="true">
-        <div className="h-6 w-48 bg-surface rounded mx-auto mb-4" />
-        <div className="h-4 w-72 bg-surface rounded mx-auto" />
-      </div>
-    );
-  }
-
   if (error) {
     return (
       <div className="card text-center py-12">
@@ -334,7 +337,7 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
       (mode === "topic" && !category) || (mode === "mistakes" && mistakes.length === 0);
 
     return (
-      <div ref={topRef} className="space-y-5 pb-24 sm:pb-0">
+      <div ref={topRef} className="space-y-5 pb-24 sm:pb-0 in-data-autostart:invisible">
         {resumable && (
           <div className="card border-navy/30 bg-navy/[0.03] flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
             <div>
@@ -407,7 +410,7 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
             </div>
           )}
 
-          {mode === "mistakes" && mistakes.length === 0 && (
+          {mode === "mistakes" && !loading && mistakes.length === 0 && (
             <p className="text-sm text-text-secondary">
               No mistakes on record yet. Take a practice exam first — anything you miss lands here.
             </p>
@@ -416,7 +419,7 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
           <ul className="text-sm text-text-secondary space-y-1">
             {(mode === "practice" || mode === "test-day") && (
               <li>
-                {questionsPerExam} random questions from the {allQuestions.length}-question bank · pass mark {passingScore}/
+                {questionsPerExam} random questions from the {bankSize}-question bank · pass mark {passingScore}/
                 {questionsPerExam} ({pct}%)
               </li>
             )}
@@ -438,11 +441,11 @@ export default function ExamSimulator({ questionsPerExam, passingScore, timeLimi
           <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface-white/95 px-4 py-3 backdrop-blur sm:static sm:z-auto sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
             <button
               type="button"
-              onClick={() => start(mode)}
-              disabled={disabled}
+              onClick={() => (loading ? setQueued(true) : start(mode))}
+              disabled={disabled || queued}
               className="btn-primary w-full text-lg px-10 sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {mode === "test-day" ? "Start the clock" : `Start: ${MODE_COPY[mode].title.toLowerCase()}`}
+              {queued ? "Loading questions…" : mode === "test-day" ? "Start the clock" : `Start: ${MODE_COPY[mode].title.toLowerCase()}`}
             </button>
           </div>
         </div>

@@ -2,6 +2,9 @@
 import MainLayout from "@layouts/MainLayout.astro";
 import Breadcrumb from "@components/astro/Breadcrumb.astro";
 import FlashcardDeck from "@components/react/FlashcardDeck";
+import type { Question } from "@lib/types";
+
+import questions from "../../../../../content/countries/mexico/jalisco/questions.json";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -24,6 +27,7 @@ const breadcrumbs = [
   title="Flashcard Study - Jalisco | ExpatDrive"
   description="Study Jalisco driver's license exam questions with smart spaced repetition flashcards. Cards adapt to what you know."
   jsonLd={jsonLd}
+  preloadData={["/data/jalisco/questions.json"]}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb items={breadcrumbs} />
@@ -35,6 +39,17 @@ const breadcrumbs = [
       </p>
     </div>
 
-    <FlashcardDeck client:load />
+    {/* The page ships with a new visitor's first card. Someone with saved cards gets their own, so hide it for them. */}
+    <script is:inline>
+      try {
+        const saved = JSON.parse(localStorage.getItem("expatdrive_progress"));
+        if (Object.keys(saved?.srCards ?? {}).length) document.documentElement.dataset.savedCards = "";
+      } catch {}
+    </script>
+
+    {/* Keeps the footer off screen while the island loads, so nothing jumps. */}
+    <div class="min-h-[75dvh]">
+      <FlashcardDeck client:load firstQuestion={questions[0] as Question} bankSize={questions.length} />
+    </div>
   </div>
 </MainLayout>

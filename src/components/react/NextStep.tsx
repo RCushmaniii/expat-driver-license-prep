@@ -7,8 +7,12 @@ import { recommendNext, type NextAction } from "@lib/next-step";
  * "Your next step" panel for the region hub. Everything is read from this
  * browser's localStorage — nothing is sent anywhere.
  */
+/** What a first-time visitor sees; also holds the card's height until saved progress is read. */
+const FIRST_VISIT = recommendNext({ totalExams: 0, recentScores: [], cardsDue: 0, cardsStudied: 0, mistakes: 0 });
+
 export default function NextStep() {
-  const [actions, setActions] = useState<NextAction[] | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [actions, setActions] = useState<NextAction[]>(FIRST_VISIT);
   const [summary, setSummary] = useState<string | null>(null);
   const [resume, setResume] = useState<ExamSession | null>(null);
 
@@ -35,11 +39,8 @@ export default function NextStep() {
       );
     }
     setResume(loadSession());
+    setLoaded(true);
   }, []);
-
-  if (!actions) {
-    return <div className="card h-40 animate-pulse" aria-hidden="true" />;
-  }
 
   // An unfinished exam is always the next step; the usual recommendation moves into the list below.
   const [primary, ...rest] = actions;
@@ -47,7 +48,7 @@ export default function NextStep() {
   const answered = resume ? Object.keys(resume.answers).length : 0;
 
   return (
-    <section className="card border-navy/20" aria-labelledby="next-step-heading">
+    <section className={`card border-navy/20 ${loaded ? "" : "invisible"}`} aria-labelledby="next-step-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
         <h2 id="next-step-heading" className="text-xl font-bold text-navy">
           Your next step

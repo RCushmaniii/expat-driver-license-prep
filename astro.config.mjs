@@ -9,6 +9,9 @@ export default defineConfig({
   site: "https://getexpatdrive.com",
   output: "static",
   adapter: vercel(),
+  // Fetch a page when the visitor hovers or focuses its link, so the click
+  // feels instant.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   integrations: [
     react(),
     // Runtime SDK options (dsn, environment, sample rates) live in
@@ -33,6 +36,12 @@ export default defineConfig({
     // with "react-dom/client does not provide an export named createRoot".
     optimizeDeps: {
       include: ["react", "react-dom", "react-dom/client", "react/jsx-runtime", "@sentry/astro"],
+    },
+    // Browser only: drop Sentry's tracing and debug code from the bundle.
+    environments: {
+      client: {
+        define: { __SENTRY_TRACING__: "false", __SENTRY_DEBUG__: "false" },
+      },
     },
     // Inline the (public-by-design) Sentry DSN and deploy environment into the
     // client bundle at build time. The browser cannot read the non-public

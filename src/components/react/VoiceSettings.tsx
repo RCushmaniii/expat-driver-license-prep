@@ -5,8 +5,7 @@ import { usePronounce } from "@lib/use-pronounce";
  * Preferences are shared app-wide and remembered between visits.
  */
 export default function VoiceSettings({ className = "" }: { className?: string }) {
-  const { voice, setVoice, slow, setSlow, isSupported } = usePronounce();
-  if (!isSupported) return null;
+  const { voice, setVoice, slow, setSlow } = usePronounce();
 
   return (
     <div className={`inline-flex items-center gap-2 text-xs ${className}`} aria-label="Audio settings">

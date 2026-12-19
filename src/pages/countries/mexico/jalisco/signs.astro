@@ -24,6 +24,7 @@ const breadcrumbs = [
   title="Road Signs - Jalisco | ExpatDrive"
   description="Study Mexican road signs for the Jalisco driver's license exam. Visual gallery with NOM-034-SCT categories and sign recognition quiz."
   jsonLd={jsonLd}
+  preloadData={["/data/jalisco/sign-metadata.json", "/data/jalisco/questions.json"]}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb items={breadcrumbs} />
@@ -36,6 +37,9 @@ const breadcrumbs = [
       </p>
     </div>
 
-    <RoadSignsStudy client:load />
+    {/* Keeps the footer off screen while the island loads, so nothing jumps. */}
+    <div class="min-h-[75dvh]">
+      <RoadSignsStudy client:load />
+    </div>
   </div>
 </MainLayout>

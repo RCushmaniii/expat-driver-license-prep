@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 /**
  * Pronunciation, backed by Azure Neural TTS (HD Mexican Spanish voices) through
@@ -143,12 +143,8 @@ const serverSnapshot: State = { speakingText: null, voice: "dalia", slow: false 
 export function usePronounce() {
   const snap = useSyncExternalStore(subscribe, getSnapshot, () => serverSnapshot);
 
-  // False during SSR + first client render (avoids a hydration mismatch).
-  const [isSupported, setIsSupported] = useState(false);
-  useEffect(() => {
-    loadPrefs();
-    setIsSupported(true);
-  }, []);
+  // Saved preferences load after hydration, so the prebuilt HTML always matches.
+  useEffect(loadPrefs, []);
 
   const setVoice = useCallback((voice: VoiceId) => {
     emit({ voice });
@@ -164,7 +160,6 @@ export function usePronounce() {
     prefetch: prefetchText,
     speakingText: snap.speakingText,
     isSpeaking: snap.speakingText !== null,
-    isSupported,
     voice: snap.voice,
     slow: snap.slow,
     setVoice,

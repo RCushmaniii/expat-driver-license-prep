@@ -21,8 +21,8 @@ interface Props {
  * animates, and tapping it again stops it.
  */
 export default function SpeakerButton({ text, size = "sm", label, nested = false, className = "" }: Props) {
-  const { speak, prefetch, speakingText, isSupported } = usePronounce();
-  if (!isSupported || !text) return null;
+  const { speak, prefetch, speakingText } = usePronounce();
+  if (!text) return null;
 
   const playing = speakingText === text;
   const px = size === "sm" ? "w-4 h-4" : "w-5 h-5";
@@ -40,7 +40,7 @@ export default function SpeakerButton({ text, size = "sm", label, nested = false
   };
 
   const classes = `inline-flex items-center justify-center gap-1 rounded-md shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
-    playing ? "text-navy" : "text-navy/55 hover:text-navy"
+    playing ? "text-navy" : "text-navy/70 hover:text-navy"
   } ${label ? "px-2 py-1 text-xs font-medium border border-border hover:border-navy/40 bg-surface-white" : "p-3 -m-2"} ${className}`;
 
   const icon = playing ? (

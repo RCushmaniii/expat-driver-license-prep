@@ -17,7 +17,16 @@ import ProgressBackup from "@components/react/ProgressBackup";
       </p>
     </div>
 
-    <ProgressDashboard client:idle />
+    {/* Hold the dashboard's height while it loads so the backup section does not jump:
+        a full screen with saved progress, the height of the empty card without. */}
+    <script is:inline>
+      try {
+        if (localStorage.getItem("expatdrive_progress")) document.documentElement.dataset.savedProgress = "";
+      } catch {}
+    </script>
+    <div class="min-h-[26rem] sm:min-h-[16rem] in-data-saved-progress:min-h-dvh!">
+      <ProgressDashboard client:load />
+    </div>
 
     <div class="mt-8">
       <ProgressBackup client:idle />
