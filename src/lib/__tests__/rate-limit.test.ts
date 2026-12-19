@@ -171,7 +171,7 @@ describe("when the database does not answer", () => {
     expect(everythingReported()).not.toContain(PASSWORD);
   });
 
-  it("gives up after 2 seconds and falls back", async () => {
+  it("gives up after 5 seconds and falls back", async () => {
     vi.useFakeTimers();
     const fetchStub = vi.fn().mockReturnValue(new Promise(() => {}));
     vi.stubGlobal("fetch", fetchStub);
@@ -184,14 +184,14 @@ describe("when the database does not answer", () => {
       return result;
     });
 
-    await vi.advanceTimersByTimeAsync(1_900);
+    await vi.advanceTimersByTimeAsync(4_900);
     expect(settled).toBe(false);
     await vi.advanceTimersByTimeAsync(200);
 
     const result = await pending;
     expect(result.allowed).toBe(true);
     expect(fetchStub).toHaveBeenCalledTimes(1);
-    expect(String(errorSpy.mock.calls[0][0])).toContain("no answer after 2000 ms");
+    expect(String(errorSpy.mock.calls[0][0])).toContain("no answer after 5000 ms");
   });
 });
 

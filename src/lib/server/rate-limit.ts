@@ -30,8 +30,16 @@ const log = createLogger("rate-limit");
  * Env: DATABASE_URL (Neon connection string, production only).
  */
 
-/** How long a request waits for the database before falling back. */
-const STORE_TIMEOUT_MS = 2_000;
+/**
+ * How long a request waits for the database before falling back.
+ *
+ * Was 2 seconds. On this quiet site the usual visitor finds both the function
+ * and the database asleep, and on 2026-12-19 the database then took about 2.2
+ * and 3.5 seconds to answer in production: each time a false alarm in Sentry
+ * and one request on the in-memory fallback. Awake, it answers in well under
+ * a second, so the longer wait is only felt when the database is down.
+ */
+const STORE_TIMEOUT_MS = 5_000;
 const MINUTE_MS = 60_000;
 const HOUR_MS = 3_600_000;
 
