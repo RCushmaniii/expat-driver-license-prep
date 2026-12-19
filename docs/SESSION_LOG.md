@@ -69,6 +69,8 @@ https://getexpatdrive.com/privacy names "Guadalajara, Jalisco, Mexico" by the ow
 - **Server-side Sentry had never worked.** Found by breaking the limiter's database on a preview: the function log had the failure, Sentry had nothing. `@sentry/astro` injects the server setup into pages only; all pages are prerendered, so no API route loaded it. In 90 days the project held one event, from a local build. `src/middleware.ts` now loads it for every server route; a test guards it. Earlier notes that the limiter "reports to Sentry" were untrue until this fix.
 - Server traces turned off in the same change: once running, the SDK attaches the visitor's IP to them. The test event was checked: no IP, no password, no query text.
 
+- The working alarm caught a real fault within minutes: with both the function and the database asleep, the database answered after about 2.2 and 3.5 seconds, past the 2 second wait, so those requests used the in-memory fallback (issue EXPAT-DRIVER-LICENSE-PREP-5). Neon's wake time ranged from 0.3 to 2.1 seconds over seven wakes. Wait raised to 5 seconds.
+
 ### Decisions Made
 
 - The $5 a month investigate line is Claude's suggestion, not Robert's number.
