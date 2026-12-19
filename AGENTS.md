@@ -10,8 +10,8 @@ ExpatDrive is a bilingual study companion for English-speaking expats preparing 
 - React 19 (interactive components — quiz, flashcards, progress tracking)
 - TypeScript 6
 - Tailwind CSS 4
-- Vitest 5 (153 tests, plus 7 that run only against the real database: business logic, API input validation, the rate limiter's fallback and log scrubbing, TTS allowlist, exam sessions, next-step logic, a content-quality gate over every question, translation, and vocabulary term, and a check that every served sign has an image and a credit)
-- Sentry (error monitoring via @sentry/astro)
+- Vitest 5 (154 tests, plus 7 that run only against the real database: business logic, API input validation, the rate limiter's fallback and log scrubbing, TTS allowlist, exam sessions, next-step logic, a content-quality gate over every question, translation, and vocabulary term, and a check that every served sign has an image and a credit)
+- Sentry (error monitoring via @sentry/astro). The server side is started by `src/middleware.ts`, because the integration only loads `sentry.server.config.ts` from pages and every page is prerendered. Server reports errors only: traces would send visitor IPs, which the privacy policy does not cover.
 - SM-2 spaced repetition algorithm (client-side)
 - Claude API (`claude-haiku-5-5`, effort low; config in `src/lib/server/claude.ts`) for AI study coaching (readiness analysis, question explanations)
 - Neon Postgres rate limiting on all paid API routes (sliding window, one SQL statement per check via `@neondatabase/serverless`, no ORM; in-memory fallback that logs and reports to Sentry)
