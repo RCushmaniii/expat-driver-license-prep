@@ -9,6 +9,8 @@ import type { ReadinessAssessment, ConfidenceLevel } from "@lib/readiness";
 export default function ProgressDashboard() {
   const [progress, setProgress] = useState<StudyProgress | null>(null);
   const [totalVocab, setTotalVocab] = useState(0);
+  // The readiness card sits above the rest, so wait for it instead of pushing the page down.
+  const [settled, setSettled] = useState(false);
   const [readiness, setReadiness] = useState<ReadinessAssessment | null>(null);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [aiAnalysis, setAiAnalysis] = useState<string | null>(null);
@@ -29,16 +31,19 @@ export default function ProgressDashboard() {
     ]).then(([qs, vocabCount]) => {
       setTotalVocab(vocabCount);
       setReadiness(computeReadiness(prog, qs, vocabCount));
-    });
+    })
+      // Without the question bank the dashboard still works, minus readiness.
+      .catch(() => {})
+      .finally(() => setSettled(true));
   }, []);
 
-  if (!progress) {
-    return (
-      <div className="card text-center py-12">
-        <div className="text-text-muted">Loading progress...</div>
-      </div>
-    );
-  }
+  const loadingCard = (
+    <div className="card text-center py-12">
+      <div className="text-text-muted">Loading progress...</div>
+    </div>
+  );
+
+  if (!progress) return loadingCard;
 
   const stats = getStats();
   const hasData =
@@ -82,6 +87,8 @@ export default function ProgressDashboard() {
       </div>
     );
   }
+
+  if (!settled) return loadingCard;
 
   const handleAiAnalysis = async () => {
     if (!readiness) return;

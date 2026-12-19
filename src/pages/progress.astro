@@ -8,6 +8,7 @@ import ProgressBackup from "@components/react/ProgressBackup";
   title="Study Progress | ExpatDrive"
   description="Track your study progress for the driver's license exam."
   noindex={true}
+  preloadData={["/data/jalisco/questions.json", "/data/jalisco/vocabulary.json"]}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="mb-6">
@@ -18,13 +19,13 @@ import ProgressBackup from "@components/react/ProgressBackup";
     </div>
 
     {/* Hold the dashboard's height while it loads so the backup section does not jump:
-        a full screen with saved progress, the height of the empty card without. */}
+        most of a screen with saved progress, the height of the empty card without. */}
     <script is:inline>
       try {
         if (localStorage.getItem("expatdrive_progress")) document.documentElement.dataset.savedProgress = "";
       } catch {}
     </script>
-    <div class="min-h-[26rem] sm:min-h-[16rem] in-data-saved-progress:min-h-dvh!">
+    <div class="min-h-[26rem] sm:min-h-[16rem] in-data-saved-progress:min-h-[75dvh]!">
       <ProgressDashboard client:load />
     </div>
 
