@@ -268,10 +268,10 @@ function GalleryTab({
 
         return (
           <div key={cat} className="mb-8">
-            <h3 className={`text-base font-semibold ${info.color}`}>
+            <h2 className={`text-base font-semibold ${info.color}`}>
               <span lang="es">{info.nameEs}</span>
               <span className="text-text-secondary font-normal text-sm ml-2">{info.name} · {catSigns.length}</span>
-            </h3>
+            </h2>
             <p className="text-sm text-text-secondary mb-3">{info.description}</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {catSigns.map((sign) => (

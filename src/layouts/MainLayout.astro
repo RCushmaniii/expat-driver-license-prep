@@ -10,15 +10,16 @@ interface Props {
   description: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown>;
+  preloadData?: string[];
 }
 
-const { title, description, noindex = false, jsonLd } = Astro.props;
+const { title, description, noindex = false, jsonLd, preloadData } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <BaseHead title={title} description={description} />
+    <BaseHead title={title} description={description} preloadData={preloadData} />
     <SEO title={title} description={description} noindex={noindex} jsonLd={jsonLd} />
   </head>
   <body class="min-h-dvh flex flex-col bg-surface">

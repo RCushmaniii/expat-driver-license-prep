@@ -4,9 +4,11 @@ import Analytics from "@vercel/analytics/astro";
 interface Props {
   title: string;
   description: string;
+  /** JSON files the page's island fetches, so they download alongside the scripts. */
+  preloadData?: string[];
 }
 
-const { title, description } = Astro.props;
+const { title, description, preloadData = [] } = Astro.props;
 ---
 
 <meta charset="UTF-8" />
@@ -17,8 +19,8 @@ const { title, description } = Astro.props;
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="theme-color" content="#0F2A44" />
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site description" />
-<link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/Inter-Bold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin />
+{preloadData.map((href) => <link rel="preload" href={href} as="fetch" crossorigin />)}
 
 <title>{title}</title>
 <Analytics />

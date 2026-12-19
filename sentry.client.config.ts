@@ -8,7 +8,6 @@ import * as Sentry from "@sentry/astro";
 Sentry.init({
   dsn: __SENTRY_DSN__,
   environment: __SENTRY_ENVIRONMENT__,
-  tracesSampleRate: 0.2,
   replaysSessionSampleRate: 0,
   replaysOnErrorSampleRate: 1.0,
   // Errors thrown by scripts the browser injects into our pages. These are not
@@ -25,8 +24,25 @@ Sentry.init({
     // Benign layout notification the spec requires browsers to fire; not a fault.
     "ResizeObserver loop",
   ],
-  integrations: [
-    Sentry.browserTracingIntegration(),
-    Sentry.replayIntegration(),
-  ],
 });
+
+// The replay recorder is most of Sentry's weight, so it loads once the page is
+// done and the browser is idle. An error before that is still reported, only
+// without a recording. No performance traces: /privacy does not cover them, so
+// update that page before adding browserTracingIntegration (and the
+// __SENTRY_TRACING__ flag in astro.config.mjs).
+function loadReplay() {
+  import("./src/lib/sentry-replay")
+    .then(({ replayIntegration }) => Sentry.addIntegration(replayIntegration()))
+    .catch(() => {
+      /* Blocked or offline: error reports still work. */
+    });
+}
+
+function whenIdle() {
+  if ("requestIdleCallback" in window) requestIdleCallback(loadReplay, { timeout: 5000 });
+  else setTimeout(loadReplay, 2000);
+}
+
+if (document.readyState === "complete") whenIdle();
+else window.addEventListener("load", whenIdle, { once: true });

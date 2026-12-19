@@ -6,7 +6,8 @@ interface Props {
 }
 
 const { markdown } = Astro.props;
-const html = await marked.parse(markdown);
+// The boxes are disabled decoration; screen readers get the list itself.
+const html = (await marked.parse(markdown)).replaceAll('type="checkbox"', 'type="checkbox" aria-hidden="true"');
 ---
 
 <article class="prose max-w-none">

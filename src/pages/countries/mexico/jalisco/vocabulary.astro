@@ -24,6 +24,7 @@ const breadcrumbs = [
   title="Driving Vocabulary - Jalisco | ExpatDrive"
   description="Master key Spanish driving vocabulary for the Jalisco driver's license exam. Drill terms in both directions."
   jsonLd={jsonLd}
+  preloadData={["/data/jalisco/vocabulary.json"]}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <Breadcrumb items={breadcrumbs} />
@@ -36,6 +37,9 @@ const breadcrumbs = [
       </p>
     </div>
 
-    <VocabDrill client:load />
+    {/* Keeps the footer off screen while the island loads, so nothing jumps. */}
+    <div class="min-h-[75dvh]">
+      <VocabDrill client:load />
+    </div>
   </div>
 </MainLayout>

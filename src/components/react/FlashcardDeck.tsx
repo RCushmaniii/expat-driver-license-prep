@@ -10,12 +10,21 @@ import AnswerOption, { OPTION_TONE } from "./AnswerOption";
 import BilingualToggle from "./BilingualToggle";
 import VoiceSettings from "./VoiceSettings";
 
-type DeckState = "loading" | "studying" | "session-complete" | "all-done";
+type DeckState = "studying" | "session-complete" | "all-done";
 
-export default function FlashcardDeck() {
-  const [questions, setQuestions] = useState<Question[]>([]);
-  const [deckState, setDeckState] = useState<DeckState>("loading");
-  const [dueCards, setDueCards] = useState<SRCard[]>([]);
+interface Props {
+  /** First card of a brand-new deck, prebuilt into the page so it shows before any data loads. */
+  firstQuestion: Question;
+  /** Size of the question bank, for the card count until the deck loads. */
+  bankSize: number;
+}
+
+export default function FlashcardDeck({ firstQuestion, bankSize }: Props) {
+  const [questions, setQuestions] = useState<Question[]>([firstQuestion]);
+  const [deckState, setDeckState] = useState<DeckState>("studying");
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [dueCards, setDueCards] = useState<SRCard[]>(() => [createCard(firstQuestion.id)]);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [displayMode, setDisplayMode] = useDisplayMode("english");
@@ -26,7 +35,7 @@ export default function FlashcardDeck() {
     missed: 0,
   });
 
-  const loadDeck = useCallback(async () => {
+  const loadDeck = useCallback(async (firstLoad = false) => {
     const allQuestions = await loadQuestions();
     setQuestions(allQuestions);
 
@@ -42,7 +51,8 @@ export default function FlashcardDeck() {
 
     setDueCards(due);
     setCurrentCardIndex(0);
-    setIsFlipped(false);
+    // Keep the card open if the visitor already turned the prebuilt one over.
+    if (!firstLoad || due[0]?.id !== firstQuestion.id) setIsFlipped(false);
     setSessionStats({ reviewed: 0, gotIt: 0, notSure: 0, missed: 0 });
 
     if (due.length === 0) {
@@ -50,10 +60,14 @@ export default function FlashcardDeck() {
     } else {
       setDeckState("studying");
     }
-  }, []);
+    setLoaded(true);
+  }, [firstQuestion.id]);
 
   useEffect(() => {
-    loadDeck();
+    loadDeck(true)
+      .catch(() => setFailed(true))
+      // Set by the inline script in study.astro to hide the prebuilt card until now.
+      .finally(() => delete document.documentElement.dataset.savedCards);
   }, [loadDeck]);
 
   const currentCard = dueCards[currentCardIndex];
@@ -82,10 +96,10 @@ export default function FlashcardDeck() {
     }
   };
 
-  if (deckState === "loading") {
+  if (failed) {
     return (
       <div className="card text-center py-12">
-        <div className="text-text-muted">Loading flashcards...</div>
+        <div className="text-error">Failed to load flashcards. Please refresh the page.</div>
       </div>
     );
   }
@@ -97,7 +111,7 @@ export default function FlashcardDeck() {
         <p className="text-text-secondary mb-6">
           No cards are due for review right now. Come back later as cards become due based on your spaced repetition schedule.
         </p>
-        <button onClick={loadDeck} className="btn-secondary">
+        <button onClick={() => loadDeck()} className="btn-secondary">
           Check Again
         </button>
       </div>
@@ -126,7 +140,7 @@ export default function FlashcardDeck() {
           </div>
         </div>
 
-        <button onClick={loadDeck} className="btn-primary">
+        <button onClick={() => loadDeck()} className="btn-primary">
           Study More
         </button>
       </div>
@@ -143,11 +157,11 @@ export default function FlashcardDeck() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-4xl mx-auto in-data-saved-cards:invisible">
       {/* Session progress */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 text-sm text-text-muted">
         <span>
-          Card {currentCardIndex + 1} of {dueCards.length} due
+          Card {currentCardIndex + 1} of {loaded ? dueCards.length : bankSize} due
         </span>
         <div className="flex flex-wrap items-center gap-2">
           <VoiceSettings />
@@ -159,15 +173,15 @@ export default function FlashcardDeck() {
       <div
         className="card cursor-pointer select-none min-h-[300px] flex flex-col justify-center hover:shadow-md hover:border-navy-light/30 transition-all duration-200"
         onClick={() => !isFlipped && setIsFlipped(true)}
-        role="button"
-        tabIndex={0}
+        // Once turned over it holds real buttons, so it stops being one itself.
+        role={isFlipped ? undefined : "button"}
+        tabIndex={isFlipped ? -1 : 0}
         onKeyDown={(e) => {
           if (e.key === " " || e.key === "Enter") {
             e.preventDefault();
             if (!isFlipped) setIsFlipped(true);
           }
         }}
-        aria-label={isFlipped ? "Answer revealed" : "Tap to reveal answer"}
       >
         {!isFlipped ? (
           <div>
@@ -254,18 +268,21 @@ export default function FlashcardDeck() {
               <div className="flex justify-center gap-3">
                 <button
                   onClick={() => handleRate("missed-it")}
+                  disabled={!loaded}
                   className="btn bg-error-bg text-error border border-error/20 hover:bg-error hover:text-white"
                 >
                   Missed it
                 </button>
                 <button
                   onClick={() => handleRate("not-sure")}
+                  disabled={!loaded}
                   className="btn bg-warning-bg text-warning border border-warning/20 hover:bg-warning hover:text-white"
                 >
                   Not sure
                 </button>
                 <button
                   onClick={() => handleRate("got-it")}
+                  disabled={!loaded}
                   className="btn bg-success-bg text-success border border-success/20 hover:bg-success hover:text-white"
                 >
                   Got it

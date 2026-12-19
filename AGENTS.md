@@ -37,7 +37,7 @@ expatdrive/
 │   └── countries/mexico/jalisco/  # Question bank, vocabulary, process guide, insurance/rental guides, metadata
 ├── public/
 │   ├── data/jalisco/             # Client-side JSON (questions.json, vocabulary.json)
-│   ├── fonts/                    # Self-hosted Inter WOFF2 (400, 500, 600, 700)
+│   ├── fonts/                    # Self-hosted Inter, one variable WOFF2 (400 to 700)
 │   ├── signs/                    # Road sign SVGs (15 Mexican NOM-034-SCT-2 signs)
 │   ├── favicon.svg               # Navy steering wheel with road motif
 │   ├── og-image.png              # 1200x630 social sharing image
@@ -87,7 +87,8 @@ node scripts/generate-og.mjs
 - **SM-2 spaced repetition**: Modified SM-2 algorithm with 3-tier rating (Got it / Not sure / Missed it)
 - **Multi-region scaling**: Adding a new country/state requires only content files — no code changes
 - **localStorage wrapper**: `progress-store.ts` abstracts storage to enable future Supabase migration
-- **Self-hosted fonts**: Inter served from `/public/fonts/` with `font-display: swap` — no Google Fonts dependency
+- **Self-hosted fonts**: Inter served from `/public/fonts/` with `font-display: swap` — no Google Fonts dependency. Fonts are cached for a year as immutable, so a changed file needs a new name.
+- **Speed rules** (2026-12-19): a study page must show real content from the prebuilt HTML, not a loading box, and nothing may jump when its data arrives. The exam picker and a new visitor's first flashcard are prebuilt; small inline scripts in `exam.astro`, `study.astro` and `progress.astro` set `data-autostart`, `data-saved-cards` and `data-saved-progress` on `<html>` before paint so returning visitors never see the wrong one. JSON an island needs goes in the layout's `preloadData`. Sentry's recorder loads after the page (`src/lib/sentry-replay.ts`); performance traces are off because the privacy policy does not cover them. `/signs` and `/images` are cached for a day, so a replaced picture can take that long to reach returning visitors.
 - **Server routes**: API routes in `src/pages/api/` use `export const prerender = false` for server-side rendering; all other pages remain static
 - **BreadcrumbList JSON-LD**: Auto-generated from Breadcrumb component's `items` prop on all pages
 - **Rate limiting**: `src/lib/server/rate-limit.ts` counts requests in the `rate_limits` table (`db/migrations/0001_rate_limits.sql`). There is no migration runner: a migration is a SQL file applied by hand to the Neon project before the code that needs it deploys. Limits are per IP, per route, per minute and per hour; the table holds a keyed hash, never an IP. Moved off Upstash on 2026-12-18 because Upstash hibernates idle databases and the old limiter then allowed everything. `src/lib/__tests__/rate-limit.db.test.ts` checks the limiter against the real database and only runs when `RATE_LIMIT_DB_TEST=1` and `DATABASE_URL` are set. The privacy policy describes when counters are deleted; keep it true if the expiry changes.

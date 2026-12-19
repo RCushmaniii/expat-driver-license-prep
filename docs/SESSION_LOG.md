@@ -70,6 +70,9 @@ https://getexpatdrive.com/privacy names "Guadalajara, Jalisco, Mexico" by the ow
 - Server traces turned off in the same change: once running, the SDK attaches the visitor's IP to them. The test event was checked: no IP, no password, no query text.
 
 - The working alarm caught a real fault within minutes: with both the function and the database asleep, the database answered after about 2.2 and 3.5 seconds, past the 2 second wait, so those requests used the in-memory fallback (issue EXPAT-DRIVER-LICENSE-PREP-5). Neon's wake time ranged from 0.3 to 2.1 seconds over seven wakes. Wait raised to 5 seconds.
+- Made the study pages fast. Live Lighthouse (simulated mid-range phone) before: exam 69, flashcards 67, vocabulary 84, with page jumps of 0.31 to 0.66. Causes: a short loading box replaced by a tall screen, four font files, and Sentry's recorder and tracing loaded up front. Error-monitoring script 88 KB to 29 KB, fonts 97 KB to 36 KB. Links are fetched on hover. Trial of putting the stylesheet inside each page: no gain, not kept.
+- Browser performance traces to Sentry are off, which closes the gap with the privacy policy.
+- Fixed the accessibility faults Lighthouse found on the eight measured pages: footer, label and warning-colour contrast, heading order, checklist boxes, and a turned flashcard announced as one button.
 
 ### Decisions Made
 
