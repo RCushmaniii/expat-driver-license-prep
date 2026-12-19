@@ -49,9 +49,55 @@ https://getexpatdrive.com/privacy names "Guadalajara, Jalisco, Mexico" by the ow
 
 **Next:** if it is ever challenged, add a business or virtual-office address to the "Who runs" paragraph and the `#aviso` section.
 
+### Rate limiter's database has not been tested after weeks idle
+
+**Low** · opened 2026-12-18 · blocks: nothing; a failure is now loud and falls back to in-memory limiting
+
+The limiter moved to Neon because Upstash hibernated after 60 idle days. Neon waking from sleep was verified after minutes (0.84 s locally, and twice from production, once after 3 idle hours), not after weeks. Neon's policy on long-idle projects on the Launch plan was not read.
+
+**Next:** in the next monthly pass, send one invalid POST to https://getexpatdrive.com/api/ai/explain, confirm a new `ai-explain` row in `rate_limits` (Neon project `expatdrive`, id `flat-wildflower-27106166`), and check Sentry for "Rate limit store failed".
+
 ### Resolved
 
+- 2026-12-18: rate limiter failing open in production (hibernated Upstash). Verified fixed by a live burst: 5 allowed then three 429s on `/api/ai/readiness`, counters read back from the database as 5 and 8.
 - 2026-12-12: local `source/` folder restored (PDF header verified `%PDF-`); local Anthropic key replaced and accepted by the API.
+
+---
+
+## Session: 2026-12-18
+
+### Accomplished
+
+- PR #82 (516e384): rate limiting moved from Upstash Redis to a new Neon Postgres project (`expatdrive`, 0.25 CU, sleeps after 5 idle minutes). One table `rate_limits`, one SQL statement per check, no ORM, driver `@neondatabase/serverless`. Limits unchanged (explain 10/50, readiness 5/30, tts 40/400 per minute/hour, per IP per route).
+- Found the cause first: the Upstash database had hibernated, its REST API answered HTTP 200 with an error body, the client threw `res.map is not a function`, and the old limiter allowed every request. Confirmed from the production function log before any change.
+- Table stores a keyed hash (HMAC-SHA-256, keyed by the connection string), never an IP. 2 second wait, then in-memory fallback that logs each failed check and reports to Sentry once per instance.
+- Verified on the real database (7 checks, throwaway keys) and in production (burst past the readiness limit, row counts read from the database; a request with the database asleep was counted with no fallback).
+- Independent review found a real leak: a malformed `DATABASE_URL` containing a line break could carry its password past the log scrub. Fixed before merge: malformed values are refused before the driver sees them.
+- Privacy policy, README and AGENTS.md name Neon (Databricks, Inc.) in place of Upstash. Upstash store `expatdrive-ratelimit` deleted from Vercel with Robert's yes; its `KV_*` and `REDIS_URL` variables went with it.
+- Tests 121 → 153, plus 7 that run only against the real database (`RATE_LIMIT_DB_TEST=1`).
+
+### Decisions Made
+
+- Neon over a keep-alive ping for Upstash: one less thing to keep awake; Robert approved a new Neon project on condition it stay cheap and simple (nobody uses the app yet).
+- No ORM and no migration runner for one table: migrations are SQL files in `db/migrations/` applied by hand before the code deploys.
+- `DATABASE_URL` set for production only; previews use the in-memory fallback.
+- `@neondatabase/serverless` 1.2.2 validates the connection string on the first query, not at construction, and its error quotes the whole string. That is why the code validates the value itself.
+
+### Immediate Next Steps
+
+- [ ] Distribution posts from `docs/DISTRIBUTION_VENUES.md` (top by revenue proximity; nothing that pays is at risk in this repo).
+- [ ] Call SETRAN at (33) 3819 2400 to verify the exam format, then update `meta.json`.
+- [ ] Monthly pass: run the idle check in Open Items for the rate limiter's database.
+
+### Technical Debt
+
+- A refused caller can be re-admitted slightly earlier within a window than under the old per-instance cache, as the previous window's weight decays.
+- Changing the database password (or any character of `DATABASE_URL`) restarts every counter, because the string keys the hash.
+- The Sentry report for a failed store is unit-tested with a mock, never fired in production. The audio route was not burst-tested live.
+
+### Open Questions / Blockers
+
+- None blocking. See Open Items.
 
 ---
 
