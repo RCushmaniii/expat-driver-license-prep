@@ -8,6 +8,7 @@
  */
 
 export const KEY_PREFIX = "expatdrive";
+export const ERASED_SIGNAL = "expatdrive:erased";
 const APP = "expatdrive";
 const VERSION = 1;
 const GZIP_PREFIX = "ED1.";
@@ -126,6 +127,27 @@ export function readLocalProgress(): Record<string, string> {
     // storage unavailable (private mode on some browsers)
   }
   return out;
+}
+
+export function hasLocalProgress(): boolean {
+  return Object.keys(readLocalProgress()).length > 0;
+}
+
+/**
+ * Erases everything ExpatDrive keeps in this browser, settings included. The
+ * privacy policy promises exactly this, so a new storage key must start with
+ * KEY_PREFIX. False when the browser refused.
+ */
+export function clearLocalProgress(): boolean {
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith(KEY_PREFIX)) localStorage.removeItem(k);
+    // Set and removed at once: tells other open tabs (erase-watch.ts) and leaves nothing behind.
+    localStorage.setItem(ERASED_SIGNAL, "1");
+    localStorage.removeItem(ERASED_SIGNAL);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** Replaces this device's progress with the payload's. */

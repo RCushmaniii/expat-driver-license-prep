@@ -111,7 +111,7 @@ export default function ProgressBackup() {
       <h2 id="backup-heading" className="text-lg font-bold text-navy">Your progress is saved on this device</h2>
       <p className="mt-1 text-sm text-text-secondary">
         ExpatDrive remembers your exams, flashcards, mistakes and settings in this browser. No account needed, and
-        nothing is sent to us. It won't follow you to another phone or computer on its own, so move it with a
+        this saved copy is never uploaded to us. It won't follow you to another phone or computer on its own, so move it with a
         transfer code.
       </p>
 

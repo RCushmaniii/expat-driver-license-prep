@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import type { StudyProgress, ExamAttempt } from "@lib/types";
-import { getProgress, getStats, clearProgress } from "@lib/progress-store";
+import { getProgress, getStats } from "@lib/progress-store";
 import { loadQuestions } from "@lib/question-bank";
 import { computeReadiness } from "@lib/readiness";
 import { loadSession } from "@lib/exam-session";
@@ -12,7 +12,6 @@ export default function ProgressDashboard() {
   // The readiness card sits above the rest, so wait for it instead of pushing the page down.
   const [settled, setSettled] = useState(false);
   const [readiness, setReadiness] = useState<ReadinessAssessment | null>(null);
-  const [showClearConfirm, setShowClearConfirm] = useState(false);
   const [aiAnalysis, setAiAnalysis] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
@@ -119,13 +118,6 @@ export default function ProgressDashboard() {
     } finally {
       setAiLoading(false);
     }
-  };
-
-  const handleClear = () => {
-    clearProgress();
-    setProgress(getProgress());
-    setReadiness(null);
-    setShowClearConfirm(false);
   };
 
   return (
@@ -237,41 +229,6 @@ export default function ProgressDashboard() {
           </div>
         </div>
       )}
-
-      {/* Clear data */}
-      <div className="card">
-        <h3 className="font-semibold text-navy mb-2">Data management</h3>
-        <p className="text-sm text-text-secondary mb-4">
-          All study data is stored locally in your browser. No data is sent to
-          any server.
-        </p>
-        {showClearConfirm ? (
-          <div className="flex items-center gap-3">
-            <span className="text-sm text-error font-medium">
-              This will permanently delete all your progress.
-            </span>
-            <button
-              onClick={handleClear}
-              className="btn bg-error text-white hover:bg-error/90 text-sm py-2 px-4"
-            >
-              Confirm Delete
-            </button>
-            <button
-              onClick={() => setShowClearConfirm(false)}
-              className="btn-ghost text-sm py-2 px-4"
-            >
-              Cancel
-            </button>
-          </div>
-        ) : (
-          <button
-            onClick={() => setShowClearConfirm(true)}
-            className="text-sm text-error hover:underline"
-          >
-            Clear all study data
-          </button>
-        )}
-      </div>
     </div>
   );
 }

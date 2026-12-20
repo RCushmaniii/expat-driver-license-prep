@@ -47,7 +47,7 @@ SP-33 (school zone) is the old yellow diamond, not the current fluorescent yello
 
 https://getexpatdrive.com/privacy names "Guadalajara, Jalisco, Mexico" by the owner's choice. The LFPDPPP asks for the responsable's domicilio. Never use a personal home address.
 
-**Next:** if it is ever challenged, add a business or virtual-office address to the "Who runs" paragraph and the `#aviso` section.
+**Next:** if it is ever challenged, add a business or virtual-office address to the "Who runs" paragraph, the `#aviso` section and the contact form notice. A lawyer would also need to say whether the trade name "CushLabs AI Services" is enough as the responsable's identity.
 
 ### Resolved
 
@@ -67,7 +67,7 @@ https://getexpatdrive.com/privacy names "Guadalajara, Jalisco, Mexico" by the ow
 - AGENTS.md now names the Neon project's cost and kill condition (the operating vision forbids a recurring cost without one; it was missing on 2026-12-18).
 
 - **Server-side Sentry had never worked.** Found by breaking the limiter's database on a preview: the function log had the failure, Sentry had nothing. `@sentry/astro` injects the server setup into pages only; all pages are prerendered, so no API route loaded it. In 90 days the project held one event, from a local build. `src/middleware.ts` now loads it for every server route; a test guards it. Earlier notes that the limiter "reports to Sentry" were untrue until this fix.
-- Server traces turned off in the same change: once running, the SDK attaches the visitor's IP to them. The test event was checked: no IP, no password, no query text.
+- Server traces turned off in the same change: once running, the SDK attaches the visitor's IP to them. The test event was checked for IP, password and query text and looked clean, but the tool used does not show request headers: see the privacy line below, the IP was there.
 
 - The working alarm caught a real fault within minutes: with both the function and the database asleep, the database answered after about 2.2 and 3.5 seconds, past the 2 second wait, so those requests used the in-memory fallback (issue EXPAT-DRIVER-LICENSE-PREP-5). Neon's wake time ranged from 0.3 to 2.1 seconds over seven wakes. Wait raised to 5 seconds.
 - Made the study pages fast. Live Lighthouse (simulated mid-range phone) before: exam 69, flashcards 67, vocabulary 84, with page jumps of 0.31 to 0.66. Causes: a short loading box replaced by a tall screen, four font files, and Sentry's recorder and tracing loaded up front. Error-monitoring script 88 KB to 29 KB, fonts 97 KB to 36 KB. Links are fetched on hover. Trial of putting the stylesheet inside each page: no gain, not kept.
@@ -76,9 +76,12 @@ https://getexpatdrive.com/privacy names "Guadalajara, Jalisco, Mexico" by the ow
 - The limiter no longer writes the caller's IP address to the server log when it refuses a request. The line predates the Neon move and broke the rule of never storing one; a reviewer testing the new global `expert-team` skill on the original rate-limit commit found it.
 - The way helpers were used in this repo is now a global skill, `expert-team`, in the `claude-harness` repo.
 
+- **Every privacy statement checked against the code** (first full job for the `expert-team` skill: one privacy expert, one fresh reviewer). Proven and fixed: a server error report carried the visitor's IP (Vercel's `x-vercel-proxied-for`, which Sentry's filter misses), city, and the scores or answers sent to the AI; Sentry was contacted on every page view; "Clear all study data" left answers, the unfinished exam and settings behind, and was missing for a first unfinished exam; the server log kept readiness scores. The fresh reviewer then found that the server also sent Sentry request counts with no error, that an exam open in another tab (or reached with Back) saved itself again after an erase, and that the first tests missed most reversals; all fixed and proven in Chrome, old against new. Corrected wording on progress, about, contact and privacy in both languages, and added the short notice LFPDPPP article 16-II asks for at the contact form. The only stored server reports came from our own tests.
+
 ### Decisions Made
 
 - The $5 a month investigate line is Claude's suggestion, not Robert's number.
+- Where a small code change could keep a privacy promise, the code changed and not the promise.
 
 ### Immediate Next Steps
 

@@ -115,10 +115,8 @@ Respond with exactly 2-3 sentences assessing their readiness, then one specific 
     const text = responseText(message);
     if (!text) throw new Error(`Empty response (stop_reason: ${message.stop_reason})`);
 
+    // Never log what the student sent: /privacy says we do not keep it.
     log.info("Readiness analysis generated", {
-      readinessScore,
-      confidenceLevel,
-      examCount,
       tokensUsed: message.usage?.output_tokens,
     });
 

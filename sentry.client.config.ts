@@ -8,6 +8,9 @@ import * as Sentry from "@sentry/astro";
 Sentry.init({
   dsn: __SENTRY_DSN__,
   environment: __SENTRY_ENVIRONMENT__,
+  // Without this, Sentry is sent a "session" on every page view, error or not.
+  // /privacy says Sentry hears from us only when something breaks.
+  integrations: (defaults) => defaults.filter((i) => i.name !== "BrowserSession"),
   replaysSessionSampleRate: 0,
   replaysOnErrorSampleRate: 1.0,
   // Errors thrown by scripts the browser injects into our pages. These are not
@@ -31,9 +34,13 @@ Sentry.init({
 // without a recording. No performance traces: /privacy does not cover them, so
 // update that page before adding browserTracingIntegration (and the
 // __SENTRY_TRACING__ flag in astro.config.mjs).
+// Sentry's default keeps recording for up to an hour after the error; /privacy
+// says a few minutes. stickySession off: no recording ID is left in the tab's storage.
+const MAX_REPLAY_MS = 5 * 60 * 1000;
+
 function loadReplay() {
   import("./src/lib/sentry-replay")
-    .then(({ replayIntegration }) => Sentry.addIntegration(replayIntegration()))
+    .then(({ replayIntegration }) => Sentry.addIntegration(replayIntegration({ maxReplayDuration: MAX_REPLAY_MS, stickySession: false })))
     .catch(() => {
       /* Blocked or offline: error reports still work. */
     });

@@ -104,8 +104,8 @@ Explain conversationally why the student's answer is wrong and why the correct a
     const text = responseText(message);
     if (!text) throw new Error(`Empty response (stop_reason: ${message.stop_reason})`);
 
+    // Never log what the student sent: /privacy says we do not keep it.
     log.info("Explanation generated", {
-      questionId: body.userAnswer,
       tokensUsed: message.usage?.output_tokens,
     });
 
