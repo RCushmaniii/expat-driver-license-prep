@@ -120,15 +120,6 @@ export function getVocabProgress(): Record<string, VocabProgress> {
   return read().vocabProgress;
 }
 
-/** Clear all progress data */
-export function clearProgress(): void {
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // fail silently
-  }
-}
-
 /** Get summary stats */
 export function getStats(): {
   totalExams: number;

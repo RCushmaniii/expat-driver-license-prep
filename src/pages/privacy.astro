@@ -10,13 +10,13 @@ const link = "text-navy-light underline hover:text-navy";
 >
   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <h1 class="text-3xl sm:text-4xl font-bold text-navy mb-6">Privacy Policy</h1>
-    <p class="text-sm text-text-muted mb-8">Last updated: December 18, 2026</p>
+    <p class="text-sm text-text-muted mb-8">Last updated: December 19, 2026</p>
 
     <div class="space-y-6 text-text-primary leading-relaxed">
       <h2 class="text-xl font-bold text-navy">Summary</h2>
       <ul class="list-disc pl-6 space-y-2">
         <li>There are no accounts. Your study progress is saved in your own browser, not on our servers.</li>
-        <li>We receive your name and email only if you send us a message through the contact form.</li>
+        <li>We receive your name and contact details only if you write to us, by the contact form, email or WhatsApp.</li>
         <li>Running the site involves some technical data (such as your IP address and browser type) and error reports, handled by the service providers listed below.</li>
         <li>We do not sell your data, show ads, or use tracking cookies.</li>
       </ul>
@@ -30,7 +30,10 @@ const link = "text-navy-light underline hover:text-navy";
       </p>
 
       <h2 class="text-xl font-bold text-navy mt-8">What stays on your device</h2>
-      <p>These are stored in your browser's localStorage and never sent to us:</p>
+      <p>
+        These are stored in your browser's localStorage. None of it is sent to us, except the
+        little that the AI features need when you ask for them (described below):
+      </p>
       <ul class="list-disc pl-6 space-y-2">
         <li>Practice exam scores and history, and an unfinished exam so you can resume it</li>
         <li>Which questions you last answered wrong (for the "fix my mistakes" mode)</li>
@@ -38,7 +41,7 @@ const link = "text-navy-light underline hover:text-navy";
         <li>Your display language and voice settings</li>
       </ul>
       <p>
-        You can erase this data at any time on the Progress page or by clearing your browser data. If
+        You can erase all of this at any time on the <a href="/progress" class={link}>Progress page</a> or by clearing this site's data in your browser. If
         you use "Copy transfer code" or "Download backup file," the code or file is created in your
         browser and goes only where you send it. It is never uploaded to us.
       </p>
@@ -48,7 +51,13 @@ const link = "text-navy-light underline hover:text-navy";
         <li>
           <strong>Contact form.</strong> Your name, email, subject and message are sent through
           Formspree and delivered to us by email. We use them only to reply, and we keep them until
-          we delete the message.
+          we delete the message. Formspree also keeps a copy. If you ask us to delete your message, we
+          delete ours and have Formspree's deleted too.
+        </li>
+        <li>
+          <strong>Email and WhatsApp.</strong> If you write to us there, we receive your message and your
+          email address, or your phone number and profile name. We use them only to reply. WhatsApp
+          belongs to Meta, which handles messages under its own policy.
         </li>
         <li>
           <strong>Visiting the site.</strong> Like any website, our host (Vercel) receives standard
@@ -57,17 +66,20 @@ const link = "text-navy-light underline hover:text-navy";
         </li>
         <li>
           <strong>Usage statistics.</strong> Vercel Web Analytics counts page views and visitors in
-          aggregate. It uses no cookies and does not follow you across sites.
+          aggregate: the page, the site you came from, the type of device and browser, and an approximate
+          location. It uses no cookies and does not follow you across sites.
         </li>
         <li>
           <strong>AI explanations and readiness analysis.</strong> When you ask for one, the question,
-          its answer options and the answer you chose, or your scores and accuracy by topic, are sent
-          to Anthropic to write the response. Nothing that identifies you is included.
+          its answer options and the answer you chose, or your scores, accuracy by topic and number of
+          exams taken, are sent through our server to Anthropic to write the response. We do not include
+          your name, email or IP address, and we do not keep what was sent.
         </li>
         <li>
-          <strong>Pronunciation audio.</strong> When you play audio, the Spanish study text (for example,
-          a vocabulary word) is sent to Microsoft Azure to generate speech. Only text from the site's
-          own study material is accepted. The audio is cached so it can be reused for everyone.
+          <strong>Pronunciation audio.</strong> When you play audio, or point to or select its button so it is
+          ready to play, the Spanish study text (for example, a vocabulary word) is sent to Microsoft Azure to generate speech. Only text from the site's
+          own study material is accepted. The audio is cached so it can be reused for everyone. If it
+          is unavailable, your browser reads the text in its own voice, and some browsers do that online.
         </li>
         <li>
           <strong>Limits on AI and audio requests.</strong> To prevent abuse, we count requests per IP
@@ -77,10 +89,11 @@ const link = "text-navy-light underline hover:text-navy";
           longer.
         </li>
         <li>
-          <strong>Error reports.</strong> If something breaks, Sentry receives a report with technical
-          details such as the page, browser and error. When an error occurs, it can also include a
-          short recording of how the page changed, with all on-screen text, form entries and images
-          hidden.
+          <strong>Error reports.</strong> If something breaks, Sentry receives a report with the error, the
+          page, your browser, language and time zone, your recent activity on the page (such as clicks),
+          and an approximate location (country and usually city). It can also receive a recording of how
+          the page changed, from about a minute before the error until a few minutes after it, with all
+          on-screen text, form entries and images hidden.
         </li>
       </ul>
 
@@ -94,7 +107,7 @@ const link = "text-navy-light underline hover:text-navy";
         <li><strong>Functional Software, Inc.</strong> (Sentry): error reports. <a href="https://sentry.io/privacy/" class={link} target="_blank" rel="noopener noreferrer">Privacy policy</a></li>
       </ul>
       <p>
-        These providers are based in the United States, so the data described above is processed there.
+        These providers are based in the United States, so the data described above is processed mainly there.
       </p>
 
       <h2 class="text-xl font-bold text-navy mt-8">Why we use this data</h2>
@@ -104,16 +117,20 @@ const link = "text-navy-light underline hover:text-navy";
         <li>To find and fix errors</li>
         <li>To understand which pages are useful, in aggregate</li>
       </ul>
-      <p>We do not use your data for advertising, profiling, or sale to anyone.</p>
+      <p>
+        The last of these is a secondary purpose; the others are needed to run the site and answer you. We
+        do not use your data for advertising, profiling, or sale to anyone, and we do not ask for
+        sensitive personal data.
+      </p>
 
       <h2 class="text-xl font-bold text-navy mt-8">Your rights (ARCO)</h2>
       <p>
         Under Mexico's Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP),
         you can ask to <strong>access</strong>, <strong>rectify</strong> or <strong>cancel</strong>
         (delete) the personal data we hold about you, or <strong>oppose</strong> its use. You can also
-        withdraw your consent. Send your request through the <a href="/contact" class={link}>contact
-        page</a> and tell us which email you used. In practice, the only personal data we hold is
-        contact-form messages; everything else on this page is either on your own device or not linked
+        withdraw your consent or ask us to limit how we use your data. Send your request through the <a href="/contact" class={link}>contact
+        page</a> and tell us which email or number you used. In practice, the only personal data we hold is
+        the messages you send us; everything else on this page is either on your own device or not linked
         to you.
       </p>
 
@@ -147,9 +164,12 @@ const link = "text-navy-light underline hover:text-navy";
         </p>
         <p>
           <strong>Datos que tratamos.</strong> Si nos escribe por el formulario de contacto: su nombre, correo
-          electrónico, asunto y mensaje. Su avance de estudio se guarda solo en su navegador y no lo recibimos. Para
-          operar el sitio, nuestros proveedores reciben datos técnicos como su dirección IP y el tipo de navegador. No
-          tratamos datos personales sensibles.
+          electrónico, asunto y mensaje. Si nos escribe por correo o WhatsApp: su mensaje y su correo, o su número y
+          nombre de perfil. Su avance de estudio se guarda en su navegador; solo si usted solicita ayuda de
+          inteligencia artificial se envían la pregunta y su respuesta, o sus resultados, para generarla. Para operar
+          el sitio, nuestros proveedores reciben datos técnicos como su dirección IP, el tipo de navegador y su
+          ubicación aproximada. Si ocurre un error, también pueden recibir una grabación de los cambios en la página,
+          con los textos, formularios e imágenes ocultos. No tratamos datos personales sensibles.
         </p>
         <p>
           <strong>Finalidades.</strong> Necesarias: responder sus mensajes; operar el sitio, generar las explicaciones
@@ -158,13 +178,13 @@ const link = "text-navy-light underline hover:text-navy";
         </p>
         <p>
           <strong>Proveedores y transferencias.</strong> Vercel, Formspree, Anthropic, Microsoft, Neon (Databricks) y Sentry
-          procesan datos por cuenta nuestra, en Estados Unidos, únicamente para los fines descritos en esta página.
+          procesan datos por cuenta nuestra, principalmente en Estados Unidos, únicamente para los fines descritos en esta página.
         </p>
         <p>
           <strong>Derechos ARCO.</strong> Conforme a la Ley Federal de Protección de Datos Personales en Posesión de
           los Particulares, usted puede solicitar el acceso, la rectificación o la cancelación de sus datos personales,
           u oponerse a su tratamiento. También puede revocar su consentimiento o limitar el uso de sus datos. Envíe su
-          solicitud por la <a href="/contact" class={link}>página de contacto</a> e indique el correo que utilizó y lo
+          solicitud por la <a href="/contact" class={link}>página de contacto</a> e indique el correo o número que utilizó y lo
           que solicita.
         </p>
         <p>

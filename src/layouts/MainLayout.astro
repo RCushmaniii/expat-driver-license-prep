@@ -28,5 +28,9 @@ const { title, description, noindex = false, jsonLd, preloadData } = Astro.props
       <slot />
     </main>
     <Footer />
+    <script>
+      import { watchForErase } from "@lib/erase-watch";
+      watchForErase(window);
+    </script>
   </body>
 </html>

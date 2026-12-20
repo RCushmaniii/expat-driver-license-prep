@@ -5,7 +5,7 @@ import { recommendNext, type NextAction } from "@lib/next-step";
 
 /**
  * "Your next step" panel for the region hub. Everything is read from this
- * browser's localStorage — nothing is sent anywhere.
+ * browser's localStorage. This card sends nothing anywhere.
  */
 /** What a first-time visitor sees; also holds the card's height until saved progress is read. */
 const FIRST_VISIT = recommendNext({ totalExams: 0, recentScores: [], cardsDue: 0, cardsStudied: 0, mistakes: 0 });

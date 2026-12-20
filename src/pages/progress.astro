@@ -2,6 +2,7 @@
 import MainLayout from "@layouts/MainLayout.astro";
 import ProgressDashboard from "@components/react/ProgressDashboard";
 import ProgressBackup from "@components/react/ProgressBackup";
+import ClearData from "@components/react/ClearData";
 ---
 
 <MainLayout
@@ -31,6 +32,10 @@ import ProgressBackup from "@components/react/ProgressBackup";
 
     <div class="mt-8">
       <ProgressBackup client:idle />
+    </div>
+
+    <div class="mt-8">
+      <ClearData client:idle />
     </div>
   </div>
 </MainLayout>
